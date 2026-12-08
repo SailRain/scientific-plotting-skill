@@ -130,7 +130,7 @@ Supply the matching verified `categories.codes` and `categories.labels` before c
 
 ## Requirements
 
-- **A vector editor and PDF exporter** for Scientific Diagrams. Author the SVG using the included instructions and examples. Inkscape or Adobe Illustrator can open the source and export the PDF.
+- **An SVG-to-PDF exporter** for Scientific Diagrams. Inkscape can export the saved SVG page from the command line. Adobe Illustrator can also export the page as a vector PDF.
 - **MATLAB R2020a or later** is the compatibility target for the five quantitative plot types. This is a target, not a claim that every release has been tested; see the release-specific verification status below.
 - **Times New Roman** installed for figure text. Use the selected placement's main-text size (8 pt by default, 7 pt for a compact pair within one column). The slice renderer reports an error if the requested font is unavailable.
 - **MATLAB's JVM and native SVG export** for measured structured text in MATLAB figures. The compositor uses built-in XML reading to measure temporary native references. It accepts mapped text nodes or strictly matched original-glyph outlines and does not require an external SVG or PDF editor. Its calibration must be validated for the installed release and actual export settings. Temporary references stay outside the installed skill.
@@ -171,7 +171,7 @@ Running the `print` backend on R2025a checks that export path on R2025a; it does
 
 ### Environment Checks
 
-Before rendering a diagram, check Times New Roman in the vector editor or export environment. For quantitative plots, check the font in MATLAB:
+Before rendering a diagram, check Times New Roman in the export environment. For quantitative plots, check the font in MATLAB:
 
 ```matlab
 assert(any(strcmpi(listfonts, 'Times New Roman')), ...
@@ -494,7 +494,7 @@ See the [Slice Plots reference](scientific-plotting/references/plot-types/slice-
 
 - Treat original files as read-only and preserve their verified sample order, category definitions, and provenance. Default rendering uses the original samples without interpolation, smoothing, or downsampling.
 - Confirm variables, units, coordinate orientation, and category meanings from the actual source. Keep unit conversions and display mappings explicit in the task-specific adapter.
-- For Scientific Diagrams, verify steps, components, edges, and labels against the supplied material. Reopen an SVG edit copy to test its groups, text, and paths, then inspect a 600 dpi proof rendered from the corresponding PDF.
+- For Scientific Diagrams, verify steps, components, connections, and labels against the supplied material. Inspect the saved SVG for named layers, correctly grouped parts, live text, and individually selectable paths. Check the single-page vector PDF at its intended size and inspect a proof rendered from it at 600 dpi or higher. Test a copy in the relevant editor only for a requested compatibility check or a specific editing issue.
 - Use existing data for quantitative plotting. Simulation, model changes, numerical solving, classification design, and dynamical interpretation fall outside the current workflows.
 - Check the selected samples or category cells, figure dimensions, fonts, labels, colors, and output files. Inspect a high-resolution rendering for clipping, overlap, and unnecessary whitespace. Explicit millimeter dimensions have a 0.1 mm tolerance.
 - Follow the selected plot type's export checks: inspect the final vector PDF and its derived preview for independent plots, time series, phase/waveform composites, and bifurcation/Lyapunov comparisons; inspect the exported PNG and reopened editable FIG for slices.

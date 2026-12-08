@@ -17,7 +17,7 @@ For each task, determine the plot type first, then the final placement, and read
    - Pure time series: read the [pure time-series workflow](references/plot-types/pure-time-series.md).
    - Paired plots with a phase trajectory on the left and a waveform on the right: read the [phase-trajectory-and-waveform workflow](references/plot-types/phase-waveform.md).
    - Slice Plots of existing discrete categorical planes, including bifurcation maps and basins of attraction: read the [Slice Plots workflow](references/plot-types/slice-plots.md).
-   - For flowcharts and explanatory schematics, draw the editable SVG directly using this skill's [Scientific Diagrams reference](references/plot-types/scientific-diagrams.md) and the supplied steps, components, or relationships. Complete diagram authoring and verification within this skill, calling the renderer and vector editor directly. Select a quantitative route above when the requested figure plots numerical or categorical data.
+   - For flowcharts and explanatory schematics, draw the editable SVG directly using this skill's [Scientific Diagrams reference](references/plot-types/scientific-diagrams.md) and the supplied steps, components, or relationships. Inspect the saved SVG and export the PDF directly within this workflow. Select a quantitative route above when the requested figure plots numerical or categorical data.
 2. **Placement**
    - When the user explicitly specifies a placement, read the corresponding file.
    - When no placement is specified, default to [full width in a one-column document](references/placements/one-column-document-full-width.md).
@@ -47,7 +47,7 @@ Color schemes are shared configuration across these two dimensions. Read the [co
 
 ## 4. Verification and Delivery
 
-1. For quantitative plots, run MATLAB to completion. Check input sources, display mappings, sample or classification-cell counts, and ranges against the original data. For diagrams, check each label, grouping, connection, and direction against the supplied material and verify editability in the final SVG.
+1. For quantitative plots, run MATLAB to completion. Check input sources, display mappings, sample or classification-cell counts, and ranges against the original data. For diagrams, check labels, grouping, connections, and direction against the supplied material. Verify editability by inspecting the layer hierarchy, text, and vector objects in the saved SVG source.
 2. Verify positions and physical dimensions against the current plot type, placement, and user configuration. Explicitly specified millimeter dimensions must be accurate within `0.1 mm`. Perform the output, data, and visual checks required by the selected plot-type file; do not substitute another plot type's export formats.
 3. Inspect a high-resolution rendering of the final acceptance files for fonts, font sizes, mathematical minus glyphs, subscript baseline corrections, unchanged superscripts, colors, line widths, labels, boundaries, clipping, overlap, and unnecessary whitespace. Correct any issues, then export and inspect again.
 4. Deliver the source and final files required by the selected plot type, including the reproducible program for quantitative plots. Briefly describe the plot type, placement, input and display mappings, user overrides, and output location. Report the tools used and the dimension, file, and visual checks completed. For MATLAB workflows, report whether MATLAB ran successfully. Clearly disclose any verification that was not completed.
