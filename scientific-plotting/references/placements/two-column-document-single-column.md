@@ -1,6 +1,6 @@
 # Single-Column Placement in a Two-Column Document
 
-This file applies to figures that occupy one column in a two-column document without spanning both columns. Exact dimensions or complete coordinate positions provided by the user take precedence over the corresponding defaults in this file. Apart from the pure time-series, independent coordinate-plot, bifurcation and Lyapunov exponent comparison, and Slice Plots presets below, no default physical dimensions currently exist for other plot types; do not borrow the canvas, plot boxes, or coordinate positions from the full-width placement for a one-column document.
+This file applies to figures that occupy one column in a two-column document without spanning both columns. Exact dimensions or complete coordinate positions provided by the user take precedence over the corresponding defaults in this file. The presets below cover pure time series, independent coordinate plots, bifurcation and Lyapunov exponent comparisons, and Slice Plots. Scientific Diagrams use the document's actual column width. For other plot types, obtain the missing dimensions for this placement.
 
 ## 1. Pure Time-Series Plots
 
@@ -49,7 +49,7 @@ This rule applies only to the standard layouts for pure time-series plots, indep
 
 ## 5. Other Plot Types
 
-For plot types without a preset in this file, the following information sufficient to determine the layout must be obtained from the user's current instructions or a confirmed configuration before plotting:
+For plot types without placement guidance in this file, the following information sufficient to determine the layout must be obtained from the user's current instructions or a confirmed configuration before plotting:
 
 - Canvas width and height;
 - Internal width and height of each type of plot box;
@@ -67,7 +67,7 @@ Applies to [Slice Plots](../plot-types/slice-plots.md). Pass `two-column-documen
 
 ## 7. Dimension Overrides and Missing Information
 
-Ask only about fields that remain undetermined and affect the layout. When the user provides exact dimensions or complete coordinate positions, follow the user's current requirements; once the dimensions are obtained, apply both the main workflow and the selected plot-type file's rules. Unless otherwise specified, pure time-series plots, independent coordinate plots, and bifurcation and Lyapunov exponent comparisons use their respective standard presets in this file, with the remaining dimensions calculated from the actual text. Use the compact arrangement only on request. Use Section 6 for Slice Plots. When dimensions for plot types without a preset are incomplete, do not borrow another placement's presets to proceed with plotting.
+Ask only about fields that remain undetermined and affect the layout. When the user provides exact dimensions or complete coordinate positions, follow the user's current requirements; once the dimensions are obtained, apply both the main workflow and the selected plot-type file's rules. Unless otherwise specified, pure time-series plots, independent coordinate plots, and bifurcation and Lyapunov exponent comparisons use their respective standard presets in this file, with the remaining dimensions calculated from the actual text. Use the compact arrangement only on request. Use Section 6 for Slice Plots. Use Section 9 for Scientific Diagrams. When dimensions for plot types without a preset are incomplete, do not borrow another placement's presets to proceed with plotting.
 
 ## 8. Compact Side-by-Side Arrangement
 
@@ -80,3 +80,7 @@ Ask only about fields that remain undetermined and affect the layout. When the u
 - With independent y-axes, try equal frame widths of `33 mm` and then `29 mm`. With confirmed shared y on at least one corresponding row, try `35 mm`, `33 mm`, and then `29 mm`. Choose the first width that fits and preserves readable text and the required alignment. An explicit common frame width is locked; check that width without trying alternatives. A height-only override does not lock the width.
 - Use the `89 mm` complete-canvas threshold and explicit-user-override rule from Section 4. For each candidate, derive the full canvas and inter-unit gap from actual text extents and safety padding, including labels, ticks, legends, and external annotations. Rebuild the layout at each width without changing the data, confirmed ranges and ticks, or sharing mode. Check the actual native PDF page width including export rounding. The accepted page width must not exceed the threshold, and each internal frame measured between frame-line centers must be within `0.1 mm` of its configured dimensions. Inspect the final PDF-derived high-resolution preview for readability, alignment, clipping, and overlap.
 - If no permitted width fits, report the attempted widths and measured page widths, the threshold, and the reason for the conflict. Do not try narrower widths, reduce the font or heights, hide other labels, scale the PDF, or change the arrangement or placement without a user instruction. Record the selected dimensions, candidate measurements, threshold and its source, y-axis sharing, and explicit overrides in the task configuration and results.
+
+## 9. Scientific Diagrams
+
+For [Scientific Diagrams](../plot-types/scientific-diagrams.md), use the requested figure width if supplied. Otherwise use the width of one column in the two-column document from the manuscript or a confirmed configuration. Ask for the width if it is unknown. Derive the height from the labeled elements, connection paths, and margins unless the user specifies it. Arrange the diagram at its native text size and check the entire SVG against the available space. Report a fit conflict if the diagram still requires more space after reflow.

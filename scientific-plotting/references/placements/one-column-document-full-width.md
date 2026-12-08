@@ -71,3 +71,7 @@ Applies to the [one-dimensional bifurcation and Lyapunov exponent comparison wor
 - For bifurcation and Lyapunov exponent comparisons, retain each configured upper and lower internal box and calculate the surrounding geometry under Section 5. Do not apply the phase/waveform workflow's fixed-canvas rule to this plot type.
 - Any revised layout must preserve the structural requirements in the selected plot-type file and the font, readability, and no-clipping requirements in the main workflow.
 - If phase/waveform plots cannot achieve a clear layout without overlap or clipping within the preset canvas, report the conflict and ask the user for new dimensions; do not silently enlarge or shrink the canvas.
+
+## 7. Scientific Diagrams
+
+For [Scientific Diagrams](../plot-types/scientific-diagrams.md), use the requested figure width if supplied. Otherwise use the full text width of the one-column document from the manuscript or a confirmed configuration. Ask for the width if it is unknown. Derive the height from the labeled elements, connection paths, and margins unless the user specifies it. Arrange the diagram at its native text size and check the entire SVG against the available space. Report a fit conflict if the diagram still requires more space after reflow.

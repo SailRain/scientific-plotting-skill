@@ -1,0 +1,53 @@
+# Scientific Diagrams
+
+Draw an editable flowchart, architecture diagram, or explanatory illustration from the user's text, sketch, or confirmed relationships. Author the SVG directly using the guidance here and the selected placement. The SVG is the editable master. Export the publication PDF from that saved master.
+
+## From source to drawing
+
+- Identify what the reader should be able to trace or recognize. Match each visible step, condition, component, connection, and label to the supplied material. A sketch can establish connectivity or spatial order without establishing dimensions. Resolve ambiguity that would change the scientific meaning.
+- For a workflow, lay out the principal sequence in one reading direction. Put the condition at a decision and label its exits close to the split. Show parallel operations and alternatives distinctly. Rejoin paths at their actual common successor. Route a feedback path through free space to the step it affects. Trace each possible path in the finished figure.
+- For a structure or principle, use enclosure for membership, a labeled arrow for a directed relationship, and a plain leader to identify a part. Align comparable modules. When a small feature needs explanation, mark its location in the overview and connect that location to the detail. A callout leader should be visually distinct from an arrow that denotes transport or causation.
+- Illustrate an object when its silhouette, relative position, or internal structure explains the point. Draw the outer contour first, then the few internal features needed for identification. Use editable shapes for regular parts and Bézier paths for organic contours, placing anchors at meaningful changes of curvature. Keep touching and overlapping parts individually selectable. Show a scale bar, measured proportions, values, or mechanistic detail only when the source supports them.
+- Place labels at final publication size while arranging the drawing. Keep port locations and arrowheads clear of text, route around unrelated structures, and minimize ambiguous crossings. Use the [shared colors](../color-schemes.md) for task-defined roles. Repeat a role consistently and use labels, line styles, or shape as appropriate so that reading the relationships does not depend on color alone.
+
+## Build the editable SVG
+
+1. Set the root SVG namespace, physical `width` and `height` in millimeters, and a matching `viewBox`. A convenient coordinate system makes the viewBox width and height equal to the physical dimensions converted to points (`mm × 72 / 25.4`). In that coordinate system use `font-size="8"` for 8 pt text and unitless point values for geometry. Keep parent scale transforms out of type and stroke measurements, or account for them explicitly.
+2. Create named top-level groups for the parts a reader will hide or lock. Inside each, group the objects the reader will move or copy together. Keep background fills behind the art, cross-module connections clear of the nodes, and annotations readable. Use the fewest layers that make editing clear. A step owns its box and editable label. An inset owns its border, local labels, and local leaders. A connection spanning two movable modules can live in a separate named group. Recheck its endpoints after a module moves.
+3. Give major groups and important paths unique, readable IDs. Mark top-level groups with both `inkscape:groupmode="layer"` and `i:layer="yes"` using the namespaces below. Set `inkscape:label` and `data-name` to the human-readable name. This lets Inkscape and Illustrator expose actual layers, while the underlying SVG groups remain portable. Check the names, group ownership, and visibility controls in the target editor after opening the saved source.
+4. Write actual `<text>` and, for mixed styling, `<tspan>` elements. Use [shared typography](../typography.md) for mathematical signs, baselines, and italics. Use native paths, circles, polygons, and other vector primitives for the drawing. Keep connectors separately selectable, with their arrowheads attached or grouped. Keep the file self-contained. Rendering from an embedded screenshot or outlining every glyph loses the requested editability.
+
+This fragment places a step and its live label inside a layer. The root dimensions are an example of the point-based coordinate system. Size the actual page to the selected placement.
+
+```xml
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:i="http://ns.adobe.com/AdobeIllustrator/10.0/"
+     xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+     width="50.8mm" height="25.4mm" viewBox="0 0 144 72">
+  <g id="Process_steps" data-name="Process steps" i:layer="yes"
+     inkscape:groupmode="layer" inkscape:label="Process steps">
+    <g id="Review_record" inkscape:label="Review record">
+      <rect x="35" y="24" width="74" height="24" rx="3" fill="white" stroke="black"/>
+      <text x="72" y="39" text-anchor="middle"
+            font-family="Times New Roman" font-size="8">Review record</text>
+    </g>
+  </g>
+</svg>
+```
+
+Open the [research flowchart](../../assets/examples/research_flowchart.svg) to inspect how its two branches rejoin. Open the [neuron and synapse illustration](../../assets/examples/neuron_synapse.svg) to inspect an overview and its separately movable detail. Both are original conceptual examples. Adapt the structure to the user's material.
+
+## Export and acceptance
+
+- Save the editable `.svg` first. Export its **page** as a single vector PDF at native size using Inkscape or Illustrator. In Illustrator, open a copy of the SVG, retain the artboard, and save a PDF with live fonts. Keep the SVG master available for future edits. The default delivery consists of the SVG and its matching PDF.
+- With Inkscape and Poppler, these commands export the saved SVG and produce a disposable proof. Use the task's actual filenames. Store the proof in a temporary or task output directory.
+
+  ```sh
+  inkscape figure.svg --export-area-page --export-type=pdf --export-filename=figure.pdf
+  pdfinfo -box figure.pdf
+  pdftoppm -r 600 -png -singlefile figure.pdf figure_proof
+  ```
+
+- Check the SVG for unique IDs, named layers and component groups, editable text, local references, and native geometry. Open a disposable copy in the target editor. Find a component by name, hide and restore a group, move a complete module, edit a label, and adjust a path. Save and reopen the copy. Check the altered objects and adjacent content to confirm the scope of each edit. Record the editor and operations actually tested.
+- When saving an edited SVG from Illustrator, enable **Preserve Illustrator Editing Capabilities** to retain native layers on reopen. Verify the root still declares the intended physical width and height. Illustrator 29.4 can retain the artboard in its editing data while exporting only a portable `viewBox`. Restore missing millimeter dimensions on the edited SVG before using it for the next PDF export.
+- Confirm a single PDF page, its physical dimensions (within `0.1 mm` of explicit targets), vector paths, and fonts. Inspect the actual PDF fonts and objects, then inspect a rendering from that PDF at 600 dpi or higher. Trace every branch and callout, compare the SVG and PDF, and check line ends, glyphs, clipping, overlaps, and legibility at intended size. Correct the master and regenerate the PDF if a change is needed. Report source mappings, placement, overrides, output paths, and checks completed.

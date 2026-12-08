@@ -25,6 +25,10 @@ Confirm category definitions and display order independently. Choose a distingui
 
 The slice demo explicitly selects rows `[1, 2, 12]` to retain its gray, bright cyan, and magenta example colors. This subset is not a default for every three-category dataset.
 
+### Scientific Diagrams
+
+Use a white canvas with dark text and connectors by default. If color distinguishes confirmed stages, components, or groups, select a small distinguishable subset of the scheme's `categorical_colors` directly from the JSON definition. Apply each color consistently to that role and record the mapping. Preserve user-specified colors. Pair meaningful colors with labels, shapes, or line styles so that the relationships also read in grayscale.
+
 ### Waveforms
 
 The waveform palette has three rows in red, blue, then black priority. Assign the first required curve identity red, the next distinct identity blue, and the next black, using the task's confirmed curve order. Configure identities explicitly and retain their colors across panels, including panels where only some identities appear. Do not restart the palette for each panel or bind a color to a fixed physical variable name.

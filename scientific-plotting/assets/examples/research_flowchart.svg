@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:i="http://ns.adobe.com/AdobeIllustrator/10.0/"
+     xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+     width="88.9mm" height="63.5mm" viewBox="0 0 252 180">
+  <desc>Illustrative workflow for auditing a synthetic sample record. If the sample
+    identifier is present, retain it and mark the record complete. Otherwise mark
+    the record incomplete. Both routes write one audit row.</desc>
+  <metadata>Original synthetic layout example. No measured data. One drawing unit
+    equals one typographic point. SailRain categorical row 9, RGB (0.05, 0.55, 0.55),
+    identifies complete records. Row 6, RGB (0.93, 0.55, 0.13), identifies incomplete
+    records. The fills use the same accents at partial opacity over white. Branch
+    labels and record status text also identify the outcomes.</metadata>
+  <g id="Page" data-name="Page" i:layer="yes" inkscape:groupmode="layer" inkscape:label="Page">
+    <rect id="Paper" width="252" height="180" fill="#fff"/>
+  </g>
+  <g id="Connections" data-name="Connections" i:layer="yes" inkscape:groupmode="layer" inkscape:label="Connections"
+     fill="none" stroke="#333" stroke-width="0.85" stroke-linejoin="round">
+    <g id="Read_to_decision" data-name="Read to decision" inkscape:label="Read to decision">
+      <path d="M126 29 V39"/>
+      <path d="M123.6 36.5 L126 40.5 L128.4 36.5" fill="#333" stroke="none"/>
+    </g>
+    <g id="Identifier_present" data-name="Identifier present" inkscape:label="Identifier present">
+      <path d="M66 65 H57 V86"/>
+      <path d="M54.6 83.5 L57 87.5 L59.4 83.5" fill="#333" stroke="none"/>
+      <text x="50" y="77" text-anchor="end" font-family="Times New Roman" font-size="8"
+            fill="#111" stroke="none">Yes</text>
+    </g>
+    <g id="Identifier_missing" data-name="Identifier missing" inkscape:label="Identifier missing">
+      <path d="M186 65 H195 V86"/>
+      <path d="M192.6 83.5 L195 87.5 L197.4 83.5" fill="#333" stroke="none"/>
+      <text x="202" y="77" font-family="Times New Roman" font-size="8"
+            fill="#111" stroke="none">No</text>
+    </g>
+    <g id="Audit_merge" data-name="Audit merge" inkscape:label="Audit merge">
+      <path id="Complete-to-merge" d="M57 118 V130 H126"/>
+      <path id="Incomplete-to-merge" d="M195 118 V130 H126"/>
+      <circle id="Merge-junction" cx="126" cy="130" r="1.65" fill="#333" stroke="none"/>
+      <path id="Merge-to-audit" d="M126 130 V142"/>
+      <path d="M123.6 139.5 L126 143.5 L128.4 139.5" fill="#333" stroke="none"/>
+    </g>
+  </g>
+  <g id="Audit_steps" data-name="Audit steps" i:layer="yes" inkscape:groupmode="layer" inkscape:label="Audit steps">
+    <g id="Read_record" data-name="Read sample record" inkscape:label="Read sample record">
+      <rect x="74" y="7" width="104" height="22" rx="3" fill="#f4f4f4" stroke="#333" stroke-width=".85"/>
+      <text x="126" y="20.7" text-anchor="middle" font-family="Times New Roman"
+            font-size="8" font-weight="bold">Read a sample record</text>
+    </g>
+    <g id="Identifier_decision" data-name="Identifier decision" inkscape:label="Identifier decision">
+      <path d="M126 41 L186 65 L126 89 L66 65 Z" fill="white" stroke="#333" stroke-width=".95"/>
+      <text x="126" y="67.7" text-anchor="middle" font-family="Times New Roman"
+            font-size="8" font-weight="bold">Identifier present?</text>
+    </g>
+    <g id="Complete_record" data-name="Complete record" inkscape:label="Complete record">
+      <rect x="8" y="88" width="98" height="30" rx="3" fill="#0d8c8c" fill-opacity=".08"
+            stroke="#0d8c8c" stroke-width=".85"/>
+      <text x="57" y="100.5" text-anchor="middle" font-family="Times New Roman"
+            font-size="8" font-weight="bold">Keep supplied identifier</text>
+      <text x="57" y="111.2" text-anchor="middle" font-family="Times New Roman"
+            font-size="8">Mark record complete</text>
+    </g>
+    <g id="Incomplete_record" data-name="Incomplete record" inkscape:label="Incomplete record">
+      <rect x="146" y="88" width="98" height="30" rx="3" fill="#ed8c21" fill-opacity=".10"
+            stroke="#ed8c21" stroke-width=".85"/>
+      <text x="195" y="100.5" text-anchor="middle" font-family="Times New Roman"
+            font-size="8" font-weight="bold">Leave identifier blank</text>
+      <text x="195" y="111.2" text-anchor="middle" font-family="Times New Roman"
+            font-size="8">Mark record incomplete</text>
+    </g>
+    <g id="Write_audit_row" data-name="Write audit row" inkscape:label="Write audit row">
+      <rect x="61" y="144" width="130" height="30" rx="3" fill="#f4f4f4" stroke="#333" stroke-width=".85"/>
+      <text x="126" y="156.5" text-anchor="middle" font-family="Times New Roman"
+            font-size="8" font-weight="bold">Write audit row</text>
+      <text x="126" y="167.2" text-anchor="middle" font-family="Times New Roman"
+            font-size="8">Store identifier field and status</text>
+    </g>
+  </g>
+</svg>

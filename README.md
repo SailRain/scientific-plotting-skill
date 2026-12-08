@@ -1,7 +1,7 @@
 <h1 align="center">Scientific Plotting</h1>
 
 <p align="center">
-  Publication-ready scientific figures from existing numerical data in MATLAB.
+  Publication-ready MATLAB plots and editable vector diagrams for scientific papers.
 </p>
 
 <p align="center">
@@ -15,7 +15,7 @@
 
 ## Overview
 
-A MATLAB-based scientific plotting skill for creating publication-ready figures from existing numerical data. It combines instructions for interpreting and drawing a particular plot type with instructions for arranging that figure in its intended placement.
+Use Scientific Plotting to plot existing numerical data in MATLAB or to draw editable scientific diagrams from a manuscript passage, sketch, or confirmed set of relationships. Each figure uses the instructions for its plot type and its intended placement in the paper.
 
 The skill is organized along two independent dimensions: **plot type** and **placement**. Each dimension can grow as new scientific figures and output contexts are added.
 
@@ -23,7 +23,7 @@ The skill is organized along two independent dimensions: **plot type** and **pla
 
 | Dimension | Responsibility | Current options |
 | --- | --- | --- |
-| Plot type | Input interpretation, plotting behavior, data checks, and export requirements | Independent 2D coordinate plots; pure time series; paired phase trajectory and waveform; one-dimensional bifurcation and Lyapunov exponent comparison; Slice Plots |
+| Plot type | Input interpretation, plotting behavior, data checks, and export requirements | Independent 2D coordinate plots; pure time series; paired phase trajectory and waveform; one-dimensional bifurcation and Lyapunov exponent comparison; Slice Plots; Scientific Diagrams |
 | Placement | Target document context, physical dimensions, panel arrangement, margins, and spacing | Full width in a one-column document; one column in a two-column document; spanning both columns in a two-column document |
 
 For each task, select one plot type and one placement. The agent reads the corresponding reference from each dimension and applies both together with the common rules in [SKILL.md](scientific-plotting/SKILL.md). For example, the same time-series workflow can produce a full-width figure for a one-column article or a vertically stacked figure occupying one column of a two-column article.
@@ -35,6 +35,8 @@ The default placement is full width in a one-column document. Explicit user dime
 | [One-column document, full width](scientific-plotting/references/placements/one-column-document-full-width.md) | Pure time series: 65 × 12 mm for one panel with one waveform; otherwise every frame is 65 × 15 mm. One vertical plot column by default, or two on request. Independent plots with a 65 × 45 mm internal box each: one plot by default, or two side by side when requested. Bifurcation/Lyapunov comparisons with a 65 × 30 mm upper box and 65 × 15 mm lower box per group: one group by default, or two groups side by side when requested. These workflows use a text-derived canvas. Four phase/waveform pairs with shared vertical axes within each pair on a 148 × 55 mm canvas. Slice Plots fit the fewest rows within the available full text width. |
 | [Two-column document, one column](scientific-plotting/references/placements/two-column-document-single-column.md) | Standard layout: 65 × 12 mm for one time-series panel with one waveform, or 65 × 15 mm per frame otherwise; one 65 × 45 mm independent plot; or one comparison group with 65 × 30 mm and 65 × 15 mm frames. Standard widths may fall back to 60 mm. On request, a compact 1×2 layout places two plots, two time-series panels, or two comparison groups side by side at 7 pt. Slice Plots allow up to three slices per row within 89 mm or the specified column width. Plot types without a preset require explicit layout dimensions. |
 | [Two-column document, spanning both columns](scientific-plotting/references/placements/two-column-document-spanning.md) | Pure time series: 65 × 12 mm for one panel with one waveform; otherwise every frame is 65 × 15 mm. One vertical plot column by default, or two on request. Independent plots with a 65 × 45 mm internal box each: one plot by default, or two side by side when requested. Bifurcation/Lyapunov comparisons with a 65 × 30 mm upper box and 65 × 15 mm lower box per group: one group by default, or two groups side by side when requested. These workflows use a text-derived canvas. Slice Plots fit the fewest rows within the available width across both columns. Plot types without a preset require explicit layout dimensions. |
+
+Scientific Diagrams use the available text width, column width, or width across both columns for the selected placement. The labels and drawing determine the height unless the user specifies it.
 
 These presets are this skill's bundled defaults. Confirm any additional journal requirements and resolve missing dimensions before plotting.
 
@@ -72,8 +74,9 @@ Request this layout explicitly for two independent 2D plots, two pure time-serie
 | [Pure time series](scientific-plotting/references/plot-types/pure-time-series.md) | Workflow instructions for a task-specific MATLAB script, including time windows, panel labels, and single or explicitly requested split vertical axes | Single-page vector PDF and a preview rendered from that PDF at 600 dpi or higher |
 | [Paired phase trajectory and waveform](scientific-plotting/references/plot-types/phase-waveform.md) | Workflow instructions for a task-specific MATLAB script, with a phase trajectory on the left and a waveform on the right, independently configured time windows, and shared or independent vertical axes | Single-page vector PDF and a preview rendered from that PDF at 600 dpi or higher |
 | [Slice Plots](scientific-plotting/references/plot-types/slice-plots.md) | A reusable MATLAB renderer and a synthetic demo for existing discrete categorical planes, including bifurcation maps and basins of attraction | Editable FIG and a native 600 dpi PNG by default; an optional smaller PNG preview |
+| [Scientific Diagrams](scientific-plotting/references/plot-types/scientific-diagrams.md) | Direct SVG authoring for flowcharts, architecture diagrams, and explanatory illustrations, with named groups, selectable paths, and live text | Editable SVG and a single-page vector PDF exported from that SVG |
 
-Of the five plot types, the independent-plot, time-series, phase/waveform, and bifurcation/Lyapunov workflows guide the agent in writing a reproducible task-specific MATLAB script for the supplied data; they do not bundle general renderers. A one-panel count alone does not select the independent-plot route or change an existing specialized workflow's presets. A pure bifurcation scatter request remains an Independent 2D scenario; a request to compare it with Lyapunov exponents selects the dedicated comparison workflow. The bundled slice renderer supports FIG and PNG export.
+Of the five quantitative plot types, the independent-plot, time-series, phase/waveform, and bifurcation/Lyapunov workflows guide the agent in writing a reproducible task-specific MATLAB script for the supplied data; they do not bundle general renderers. A one-panel count alone does not select the independent-plot route or change an existing specialized workflow's presets. A pure bifurcation scatter request remains an Independent 2D scenario; a request to compare it with Lyapunov exponents selects the dedicated comparison workflow. The bundled slice renderer supports FIG and PNG export.
 
 The comparison workflow plots existing data without computing bifurcations or Lyapunov exponents. Its upper scatter plot starts with 0.20 pt filled circles, no edges, and no connecting lines, preserving all samples. Its lower plot includes all confirmed exponent curves by default and a black short-dashed zero reference line, starting at approximately 0.8 mm dashes and 0.5 mm gaps with a 0.35 pt line width at native size; ordinary grids are off. A shared horizontal axis is used only when the two views have the same parameter meaning, units, transformation, and scale. Their parameter sampling grids may differ without interpolation or forced row pairing.
 
@@ -83,13 +86,22 @@ Label the exponent axis `LLE` when drawing only the confirmed largest exponent, 
 
 *The bundled preview uses an 89 mm example column and three colors selected from the SailRain palette. The synthetic category names and colors illustrate the layout.*
 
+### Editable scientific diagram examples
+
+Open the SVG originals in a vector editor to explore the layers and modify the drawing.
+
+- [Research flowchart](scientific-plotting/assets/examples/research_flowchart.svg) follows both outcomes of a decision to a common next step. Each step owns its box and label. Its connecting arrows can be edited separately.
+- [Neuron and synapse](scientific-plotting/assets/examples/neuron_synapse.svg) pairs a conceptual neuron overview with a local detail. Hide the overview, expand the soma or axon group, or move the detail together with its labels and leaders. The geometry is schematic. The vesicles, transmitter release, and postsynaptic receptor follow the description in [Purves et al., *Chemical Synapses*](https://www.ncbi.nlm.nih.gov/books/NBK11009/).
+
+Both examples were edited, saved, and reopened in Inkscape 1.4.4 and Illustrator 29.4.0. Illustrator opened three native layers in the flowchart and four in the neuron drawing. Its SVG save with **Preserve Illustrator Editing Capabilities** kept those layers after reopening. Inkscape exported the single-page vector PDFs at 88.9 × 63.5 mm and 152.4 × 57.15 mm, respectively. All 21 labels were retained as 8 pt text with embedded Times New Roman fonts. The 600 dpi proofs were rendered from those PDFs.
+
 ## Shared Typography
 
 Every plot type and placement uses the mathematical minus sign `−` (`U+2212`) for displayed negatives and subtraction, including negative ticks, unit exponents such as `s^{−1}`, scientific exponents such as `10^{−3}`, formulas, legends, and annotations. The common font remains Times New Roman with 8 pt main text by default, or 7 pt in the compact side-by-side layout within one column.
 
 This is display formatting: original numerical data and MATLAB arithmetic operators remain unchanged. Preserve English hyphens, filenames, identifiers, and range punctuation. Task scripts construct verified mathematical display strings explicitly; the slice renderer normalizes the numeric ticks it generates, while adapters prepare mathematical content in caller-provided labels and display aliases. Do not replace hyphens throughout arbitrary text. See the [shared typography reference](scientific-plotting/references/typography.md) for numeric rulers, scientific multipliers, mixed text, and export checks.
 
-Mathematical subscripts also receive a fixed `1 pt` upward correction from their native placement, independent of figure width or font-size scaling. The [measured text compositor](scientific-plotting/scripts/draw_scientific_text.m) uses explicitly declared mathematical fragments and a native SVG reference, then draws editable MATLAB text parts. Main text, units, superscripts, and all font sizes and styles retain their native placement and settings. The shared rule applies to all five plot types and all placements. Task scripts use composed labels and source-matched editable legend icons; slice adapters use optional `options.text_layouts` for mathematical labels and category aliases. Ordinary strings and literal underscores remain backward compatible. Unsupported structures or calibration output must be reported rather than silently approximated.
+Mathematical subscripts also receive a fixed `1 pt` upward correction from their native placement, independent of figure width or font-size scaling. The [measured text compositor](scientific-plotting/scripts/draw_scientific_text.m) uses explicitly declared mathematical fragments and a native SVG reference, then draws editable MATLAB text parts. Main text, units, superscripts, and all font sizes and styles retain their native placement and settings. Scientific Diagrams apply the same physical correction to live SVG text, relative to an unmodified SVG reference. Task scripts use composed labels and source-matched editable legend icons; slice adapters use optional `options.text_layouts` for mathematical labels and category aliases. Ordinary strings and literal underscores remain backward compatible. Unsupported structures or calibration output must be reported rather than silently approximated.
 
 ## Color Schemes
 
@@ -102,6 +114,7 @@ Color schemes are shared configuration alongside the two workflow dimensions. Th
 | Independent 2D series | Reuse the ordered waveform palette for general series, without assigning time-domain meaning |
 | Bifurcation samples and Lyapunov exponent curves | Reuse the ordered waveform palette across confirmed bifurcation and exponent series, keeping each identity's color consistent across groups; the black zero reference line is separate from the series palette |
 | Phase trajectories | A darker cyan, defined separately from the categorical palette's bright cyan |
+| Diagram components and roles | Use distinguishable categorical colors where color conveys a confirmed distinction. Record each selected row and its drawing role. |
 
 Explicit user colors and confirmed task configuration take precedence. Without a specified color configuration, use SailRain. Record the selected palette rows and their mapping to the verified category display order or curve identities. The source category labels in the scheme are provenance only and must not be used to infer category meanings or numeric codes. If more distinct colors are needed than the relevant palette provides, confirm additional colors or another scheme; do not silently cycle, interpolate, or invent colors.
 
@@ -117,10 +130,11 @@ Supply the matching verified `categories.codes` and `categories.labels` before c
 
 ## Requirements
 
-- **MATLAB R2020a or later** is the compatibility target. This is a target, not a claim that every release has been tested; see the release-specific verification status below.
+- **A vector editor and PDF exporter** for Scientific Diagrams. Author the SVG using the included instructions and examples. Inkscape or Adobe Illustrator can open the source and export the PDF.
+- **MATLAB R2020a or later** is the compatibility target for the five quantitative plot types. This is a target, not a claim that every release has been tested; see the release-specific verification status below.
 - **Times New Roman** installed for figure text. Use the selected placement's main-text size (8 pt by default, 7 pt for a compact pair within one column). The slice renderer reports an error if the requested font is unavailable.
-- **MATLAB's JVM and native SVG export** for measured structured text. The compositor uses built-in XML reading to measure temporary native references. It accepts mapped text nodes or strictly matched original-glyph outlines and does not require an external SVG or PDF editor. Its calibration must be validated for the installed release and actual export settings. Temporary references stay outside the installed skill.
-- **Poppler tools**, including `pdfinfo` and `pdftoppm`, for page-size checks and PDF-derived previews in the independent-plot, time-series, phase/waveform, and bifurcation/Lyapunov workflows. The slice demo does not require them.
+- **MATLAB's JVM and native SVG export** for measured structured text in MATLAB figures. The compositor uses built-in XML reading to measure temporary native references. It accepts mapped text nodes or strictly matched original-glyph outlines and does not require an external SVG or PDF editor. Its calibration must be validated for the installed release and actual export settings. Temporary references stay outside the installed skill.
+- **Poppler tools**, including `pdfinfo` and `pdftoppm`, for page-size checks and PDF-derived previews in the independent-plot, time-series, phase/waveform, and bifurcation/Lyapunov workflows, and for verification proofs from Scientific Diagram PDFs. The slice demo does not require them.
 - **An agent that supports local skills**, such as Codex, when using the guided workflow. The MATLAB slice scripts can also be called directly.
 
 The skill instructions, detailed workflow references, MATLAB code comments, and usage examples use American English.
@@ -157,7 +171,7 @@ Running the `print` backend on R2025a checks that export path on R2025a; it does
 
 ### Environment Checks
 
-Before rendering, check the font in MATLAB:
+Before rendering a diagram, check Times New Roman in the vector editor or export environment. For quantitative plots, check the font in MATLAB:
 
 ```matlab
 assert(any(strcmpi(listfonts, 'Times New Roman')), ...
@@ -185,9 +199,28 @@ cp LICENSE /path/to/your/project/.agents/skills/scientific-plotting/
 
 For a user-wide installation, use `~/.agents/skills/` as the destination and include the license in the installed skill folder. Keep its `SKILL.md`, `references/`, `scripts/`, `assets/`, and `agents/` files together. See the [official Codex skill documentation](https://developers.openai.com/codex/skills/) for discovery locations and invocation details. If the newly installed skill does not appear, restart Codex.
 
-For an agent without local skill discovery, provide `scientific-plotting/SKILL.md` as the workflow instructions, with access to the supplied data and a MATLAB runtime.
+For an agent without local skill discovery, provide `scientific-plotting/SKILL.md` as the workflow instructions, with access to the source material and the tools for the chosen plot type.
 
-Invoke `$scientific-plotting` and specify the plot type, placement, source files, variable mappings, units, desired ranges, and output location. Include file order, colors, category definitions, and physical dimensions when relevant. For example:
+Invoke `$scientific-plotting` and specify the plot type, placement, source, and output location. For quantitative plots, include variable mappings, units, ranges, file order, and category definitions where relevant.
+
+**Editable research flowchart**
+
+```text
+Use $scientific-plotting to draw this review process as a flowchart for
+an 85 mm column. A record with complete metadata goes straight to review.
+For an incomplete record, request the missing fields before review.
+Label both branches and group each step with its text. Save the editable
+SVG and its matching vector PDF to results/review_process/.
+```
+
+**Scientific illustration with a detail view**
+
+```text
+Use $scientific-plotting to draw a schematic neuron and a magnified view
+of one axon terminal from my annotated sketch. Use 150 mm of text width.
+Preserve the supplied labels and keep the overview and detail separately
+selectable. Save the SVG and its vector PDF to results/synapse/.
+```
 
 **One independent plot**
 
@@ -461,7 +494,8 @@ See the [Slice Plots reference](scientific-plotting/references/plot-types/slice-
 
 - Treat original files as read-only and preserve their verified sample order, category definitions, and provenance. Default rendering uses the original samples without interpolation, smoothing, or downsampling.
 - Confirm variables, units, coordinate orientation, and category meanings from the actual source. Keep unit conversions and display mappings explicit in the task-specific adapter.
-- Use existing data for plotting. Simulation, model changes, numerical solving, classification design, and dynamical interpretation fall outside the current workflows.
+- For Scientific Diagrams, verify steps, components, edges, and labels against the supplied material. Reopen an SVG edit copy to test its groups, text, and paths, then inspect a 600 dpi proof rendered from the corresponding PDF.
+- Use existing data for quantitative plotting. Simulation, model changes, numerical solving, classification design, and dynamical interpretation fall outside the current workflows.
 - Check the selected samples or category cells, figure dimensions, fonts, labels, colors, and output files. Inspect a high-resolution rendering for clipping, overlap, and unnecessary whitespace. Explicit millimeter dimensions have a 0.1 mm tolerance.
 - Follow the selected plot type's export checks: inspect the final vector PDF and its derived preview for independent plots, time series, phase/waveform composites, and bifurcation/Lyapunov comparisons; inspect the exported PNG and reopened editable FIG for slices.
 
@@ -473,7 +507,7 @@ Extend the two dimensions independently:
 2. **Add a placement** under `scientific-plotting/references/placements/`, defining the target context, dimensions, arrangement, and required user inputs. Presentation slides and other output contexts are possible future placements.
 3. Register the new route in `SKILL.md` and document any compatibility requirements between the new reference and existing references. Update examples and verification as needed.
 
-The current package supplies the five plot types and three article placements listed above. Additional plot families and presentation-oriented placements remain future extensions.
+The current package supplies the six plot types and three article placements listed above. Additional plot families and presentation-oriented placements remain future extensions.
 
 To add a color scheme, add its JSON definition and document it in the shared [color-scheme reference](scientific-plotting/references/color-schemes.md), with appropriate verification. Only SailRain is bundled; additional authors' schemes can be added when their colors are supplied.
 
@@ -506,7 +540,10 @@ Tests require Times New Roman and write outputs to new temporary directories. Th
     ├── assets/
     │   ├── color-schemes/
     │   │   └── sailrain.json
-    │   └── default-three-slice-preview.png
+    │   ├── default-three-slice-preview.png
+    │   └── examples/
+    │       ├── neuron_synapse.svg
+    │       └── research_flowchart.svg
     ├── references/
     │   ├── color-schemes.md
     │   ├── placements/
