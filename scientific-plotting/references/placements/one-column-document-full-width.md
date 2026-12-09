@@ -75,3 +75,7 @@ Applies to the [one-dimensional bifurcation and Lyapunov exponent comparison wor
 ## 7. Scientific Diagrams
 
 Use the full text width of the one-column document as the available space when known. Apply the [diagram canvas sizing rules](../plot-types/scientific-diagrams.md#size-the-canvas) to set the figure dimensions.
+
+## 8. 2D Color Maps
+
+Center a single [2D Color Map](../plot-types/2d-color-maps.md) at a starting **100 mm** complete width. Two panels side by side start at **170 mm** total. Use **8 pt** Times New Roman and keep each panel’s colorbar at its right. An explicit figure width sets the native export width. Use a known text width as the upper limit and derive the height from the panels and their labels.

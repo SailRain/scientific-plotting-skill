@@ -25,6 +25,12 @@ Confirm category definitions and display order independently. Choose a distingui
 
 The slice demo explicitly selects rows `[1, 2, 12]` to retain its gray, bright cyan, and magenta example colors. This subset is not a default for every three-category dataset.
 
+### Numeric 2D Color Maps
+
+The approved 2D Color Maps examples provide two sets of sRGB stops. Use `sequential_colors` for an ordered magnitude such as firing rate. A meaningful reference supplied with the data or task selects `diverging_colors`. The middle color falls at the reference value on a linear colorbar, including when the distances from the reference to the two limits differ. The renderer interpolates RGB between color stops while retaining the original sample cells. The low and high ends are blue and brown, with a light reference color.
+
+An explicit panel ramp takes precedence over the selected scheme. For a flat categorical grid, use the verified code, label, and RGB mapping or explicitly select rows from `categorical_colors`. Missing cells have a separate color key. The renderer chooses another neutral if the default gray coincides with a data color. An explicitly chosen missing color must remain distinguishable from those data colors.
+
 ### Scientific Diagrams
 
 Use a white canvas with dark text and connectors by default. If color distinguishes confirmed stages, components, or groups, select a small distinguishable subset of the scheme's `categorical_colors` directly from the JSON definition. Apply each color consistently to that role and record the mapping. Preserve user-specified colors. Pair meaningful colors with labels, shapes, or line styles so that the relationships also read in grayscale.
@@ -72,6 +78,7 @@ The loader returns a scalar struct with these fields:
 | `display_name`, `author`, `source_note` | Display name, attribution, and source description |
 | `categorical_source_labels` | Optional source labels in palette-row order, retained only as provenance; supplied for SailRain |
 | `categorical_colors` | Categorical RGB table, one color per row |
+| `sequential_colors`, `diverging_colors` | Optional ordered RGB stops for numeric color maps. Sequential ramps require at least two stops. Diverging ramps require an odd number of at least three stops. |
 | `waveform_colors` | Ordered waveform RGB table, one color per row |
 | `phase_trajectory_color` | One phase-trajectory RGB row |
 

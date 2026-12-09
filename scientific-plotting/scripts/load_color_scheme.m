@@ -9,6 +9,8 @@ function scheme = load_color_scheme(scheme_id)
 %   categorical_colors (N-by-3), waveform_colors (N-by-3), and
 %   phase_trajectory_color (1-by-3). Optional categorical_source_labels
 %   record provenance only and do not assign meanings to other datasets.
+%   Optional sequential_colors and diverging_colors supply ordered RGB
+%   stops for 2D Color Maps. The middle diverging stop marks the reference.
 %   Colors are finite, real RGB values between 0 and 1. Task scripts select
 %   colors and pass explicit RGB values to the plotting functions; this
 %   loader does not allocate, interpolate, or cycle colors.
@@ -73,6 +75,21 @@ for k = 1:numel(color_fields)
 end
 if size(scheme.phase_trajectory_color, 1) ~= 1
     error('ColorScheme:InvalidColors', 'phase_trajectory_color must contain exactly one RGB row.');
+end
+
+ramps = {'sequential_colors', 'diverging_colors'};
+for k = 1:numel(ramps)
+    name = ramps{k};
+    if isfield(scheme, name)
+        stops = scheme.(name);
+        if ~is_rgb_table(stops) || size(stops, 1) < 2
+            error('ColorScheme:InvalidColors', '%s requires at least two valid RGB rows.', name);
+        end
+        if strcmp(name, 'diverging_colors') && mod(size(stops, 1), 2) == 0
+            error('ColorScheme:InvalidColors', 'diverging_colors requires an odd number of RGB rows with a central reference color.');
+        end
+        scheme.(name) = double(stops);
+    end
 end
 
 if isfield(scheme, 'categorical_source_labels')

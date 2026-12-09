@@ -1,6 +1,6 @@
 # Spanning Placement in a Two-Column Document
 
-This file applies to figures spanning both columns in a two-column document. Pure time-series plots, independent coordinate plots, bifurcation and Lyapunov exponent comparisons, and Slice Plots have the scoped presets below. Section 7 covers sizing for Scientific Diagrams. Other plot types have no default physical dimensions. Do not use the canvas or any coordinate positions from the full-width placement for a one-column document as defaults for this placement.
+This file applies to figures spanning both columns in a two-column document. Pure time-series plots, independent coordinate plots, bifurcation and Lyapunov exponent comparisons, Slice Plots, and 2D Color Maps have the scoped presets below. Section 7 covers sizing for Scientific Diagrams. Other plot types have no default physical dimensions. Do not use the canvas or any coordinate positions from the full-width placement for a one-column document as defaults for this placement.
 
 Pure time-series plots, independent coordinate plots, and bifurcation and Lyapunov exponent comparisons use the `65 mm` default frame widths below. This placement has no automatic `60 mm` fallback when a canvas is too wide. An explicit user width of `60 mm` or another value still overrides the corresponding default.
 
@@ -56,8 +56,12 @@ Applies to [Slice Plots](../plot-types/slice-plots.md). Pass `two-column-documen
 
 ## 6. Dimension Overrides and Missing Information
 
-Ask only about fields that remain undetermined and affect the layout. When the user provides complete coordinate positions, use those positions; once the dimensions are obtained, apply both the main workflow and the selected plot-type file's rules. Unless otherwise specified, pure time-series plots, independent coordinate plots, and bifurcation and Lyapunov exponent comparisons use their respective internal plot-box presets in this file, with the remaining dimensions calculated from the actual text. Use Section 5 for Slice Plots. Use Section 7 for Scientific Diagrams. When dimensions for plot types without a preset are incomplete, do not borrow another placement's presets to proceed with plotting.
+Ask only about fields that remain undetermined and affect the layout. When the user provides complete coordinate positions, use those positions; once the dimensions are obtained, apply both the main workflow and the selected plot-type file's rules. Unless otherwise specified, pure time-series plots, independent coordinate plots, and bifurcation and Lyapunov exponent comparisons use their respective internal plot-box presets in this file, with the remaining dimensions calculated from the actual text. Use Section 5 for Slice Plots. Use Section 7 for Scientific Diagrams and Section 8 for 2D Color Maps. When dimensions for plot types without a preset are incomplete, do not borrow another placement's presets to proceed with plotting.
 
 ## 7. Scientific Diagrams
 
 Use the text width across both columns, including the gutter, as the available space when known. Apply the [diagram canvas sizing rules](../plot-types/scientific-diagrams.md#size-the-canvas) to set the figure dimensions.
+
+## 8. 2D Color Maps
+
+Center a single [2D Color Map](../plot-types/2d-color-maps.md) across the column gutter at a starting **100 mm** complete width. A pair placed side by side across the columns starts at **170 mm** total. Use **8 pt** Times New Roman and a right-side colorbar per panel. Honor an explicit figure width, check the complete canvas against the available width across both columns, and report the native width and height.

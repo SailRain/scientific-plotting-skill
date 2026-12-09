@@ -35,6 +35,22 @@ verifyEqual(testCase, scheme.categorical_source_labels, ...
     {'RS', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'P9', 'MP', 'CH', 'UB'});
 end
 
+function testColorMapRampsAndLegacySchemes(testCase)
+scheme = load_color_scheme();
+verifyEqual(testCase, uint8(255*scheme.sequential_colors), uint8([243 248 242; 202 231 214; ...
+    145 208 193; 82 176 173; 38 133 146; 25 89 111; 20 53 77]));
+verifyEqual(testCase, uint8(255*scheme.diverging_colors), uint8([50 82 136; 98 140 181; ...
+    167 195 214; 245 246 243; 232 188 162; 202 123 91; 143 66 51]));
+legacy = rmfield(scheme, {'sequential_colors','diverging_colors'});
+verifyEqual(testCase, load_fixture(testCase,jsonencode(legacy)),legacy);
+bad = scheme;
+bad.diverging_colors = zeros(4,3);
+verifyError(testCase, @() load_fixture(testCase,jsonencode(bad)), 'ColorScheme:InvalidColors');
+bad.sequential_colors = [2 0 0; 0 0 0];
+bad.diverging_colors = scheme.diverging_colors;
+verifyError(testCase, @() load_fixture(testCase,jsonencode(bad)), 'ColorScheme:InvalidColors');
+end
+
 function testIndependentOfWorkingDirectory(testCase)
 expected = load_color_scheme();
 previous_dir = pwd;

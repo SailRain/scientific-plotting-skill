@@ -1,6 +1,6 @@
 # Slice Plots
 
-Use this workflow to render existing two-dimensional discrete categorical planes as sheared slices. Bifurcation maps and basins of attraction are examples; other categorical planes can use the same input structure. Also apply the [scientific plotting workflow](../../SKILL.md) and the selected placement file. This plot type includes a [placement-aware renderer](../../scripts/render_slice_plots.m), a [synthetic demo](../../scripts/demo_bifurcation_slices.m), and a [three-slice preview](../../assets/default-three-slice-preview.png).
+Use this workflow to render existing two-dimensional discrete categorical planes as sheared slices. Bifurcation maps and basins of attraction are examples. For a flat map of the same parameter grid, use [2D Color Maps](2d-color-maps.md). Also apply the [scientific plotting workflow](../../SKILL.md) and the selected placement file. This plot type includes a [placement-aware renderer](../../scripts/render_slice_plots.m), a [synthetic demo](../../scripts/demo_bifurcation_slices.m), and a [three-slice preview](../../assets/default-three-slice-preview.png).
 
 The current workflow focuses on faithfully displaying existing data. Do not run simulations, reclassify data, design classification criteria, or infer dynamical mechanisms. The compatibility target is MATLAB R2020a or later. The renderer selects a full-canvas export backend for the installed release, as described in Section 8; this target does not imply that every release has been tested. See the repository README for the releases actually tested.
 

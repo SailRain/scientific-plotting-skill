@@ -23,7 +23,7 @@ The skill is organized along two independent dimensions: **plot type** and **pla
 
 | Dimension | Responsibility | Current options |
 | --- | --- | --- |
-| Plot type | Input interpretation, plotting behavior, data checks, and export requirements | Independent 2D coordinate plots; pure time series; paired phase trajectory and waveform; one-dimensional bifurcation and Lyapunov exponent comparison; Slice Plots; Scientific Diagrams |
+| Plot type | Input interpretation, plotting behavior, data checks, and export requirements | Independent 2D coordinate plots; pure time series; paired phase trajectory and waveform; one-dimensional bifurcation and Lyapunov exponent comparison; 2D Color Maps; Slice Plots; Scientific Diagrams |
 | Placement | Target document context, physical dimensions, panel arrangement, margins, and spacing | Full width in a one-column document; one column in a two-column document; spanning both columns in a two-column document |
 
 For each task, select one plot type and one placement. The agent reads the corresponding reference from each dimension and applies both together with the common rules in [SKILL.md](scientific-plotting/SKILL.md). For example, the same time-series workflow can produce a full-width figure for a one-column article or a vertically stacked figure occupying one column of a two-column article.
@@ -35,6 +35,16 @@ The default placement is full width in a one-column document. Explicit user dime
 | [One-column document, full width](scientific-plotting/references/placements/one-column-document-full-width.md) | Pure time series: 65 × 12 mm for one panel with one waveform; otherwise every frame is 65 × 15 mm. One vertical plot column by default, or two on request. Independent plots with a 65 × 45 mm internal box each: one plot by default, or two side by side when requested. Bifurcation/Lyapunov comparisons with a 65 × 30 mm upper box and 65 × 15 mm lower box per group: one group by default, or two groups side by side when requested. These workflows use a text-derived canvas. Four phase/waveform pairs with shared vertical axes within each pair on a 148 × 55 mm canvas. Slice Plots fit the fewest rows within the available full text width. |
 | [Two-column document, one column](scientific-plotting/references/placements/two-column-document-single-column.md) | Standard layout: 65 × 12 mm for one time-series panel with one waveform, or 65 × 15 mm per frame otherwise; one 65 × 45 mm independent plot; or one comparison group with 65 × 30 mm and 65 × 15 mm frames. Standard widths may fall back to 60 mm. On request, a compact 1×2 layout places two plots, two time-series panels, or two comparison groups side by side at 7 pt. Slice Plots allow up to three slices per row within 89 mm or the specified column width. Quantitative plot types without a preset require explicit layout dimensions. |
 | [Two-column document, spanning both columns](scientific-plotting/references/placements/two-column-document-spanning.md) | Pure time series: 65 × 12 mm for one panel with one waveform; otherwise every frame is 65 × 15 mm. One vertical plot column by default, or two on request. Independent plots with a 65 × 45 mm internal box each: one plot by default, or two side by side when requested. Bifurcation/Lyapunov comparisons with a 65 × 30 mm upper box and 65 × 15 mm lower box per group: one group by default, or two groups side by side when requested. These workflows use a text-derived canvas. Slice Plots fit the fewest rows within the available width across both columns. Quantitative plot types without a preset require explicit layout dimensions. |
+
+For [2D Color Maps](scientific-plotting/references/plot-types/2d-color-maps.md), the starting widths include axes, labels, and each panel’s right-side colorbar. Set an explicit figure width or supply the available width from the template.
+
+| Figure placement | Starting canvas width | Figure type size |
+| --- | ---: | ---: |
+| One-column article, single centered map | 100 mm | 8 pt |
+| Two-column article, single map centered across both columns | 100 mm | 8 pt |
+| Full text width, two maps side by side in either article format | 170 mm | 8 pt |
+| Two-column article, one map in one column | 82.5 mm | 8 pt |
+| Two-column article, two maps side by side in one column | 82.5 mm | 7 pt |
 
 For [Scientific Diagrams](scientific-plotting/references/plot-types/scientific-diagrams.md#size-the-canvas), an explicitly requested figure width sets the SVG and PDF page width. Otherwise, the drawing, labels at publication size, and margins determine the canvas within the available space. A compact single-column illustration can be drawn at its natural size even when the exact column width is unknown. The delivered dimensions are reported in millimeters.
 
@@ -73,10 +83,11 @@ Request this layout explicitly for two independent 2D plots, two pure time-serie
 | [One-Dimensional Bifurcation and Lyapunov Exponent Comparison](scientific-plotting/references/plot-types/bifurcation-lyapunov.md) | Workflow instructions for a task-specific MATLAB script with existing bifurcation samples above one or more confirmed exponent curves, conditional shared horizontal axes, and a visible zero reference line | Single-page vector PDF and a preview rendered from that PDF at 600 dpi or higher |
 | [Pure time series](scientific-plotting/references/plot-types/pure-time-series.md) | Workflow instructions for a task-specific MATLAB script, including time windows, panel labels, and single or explicitly requested split vertical axes | Single-page vector PDF and a preview rendered from that PDF at 600 dpi or higher |
 | [Paired phase trajectory and waveform](scientific-plotting/references/plot-types/phase-waveform.md) | Workflow instructions for a task-specific MATLAB script, with a phase trajectory on the left and a waveform on the right, independently configured time windows, and shared or independent vertical axes | Single-page vector PDF and a preview rendered from that PDF at 600 dpi or higher |
+| [2D Color Maps](scientific-plotting/references/plot-types/2d-color-maps.md) | A reusable MATLAB renderer for flat parameter grids and labeled matrices with numerical or categorical colorbars. The source metadata determines the color mapping. | MATLAB adapter, SVG, single-page vector PDF, and 600 dpi preview rendered from the PDF |
 | [Slice Plots](scientific-plotting/references/plot-types/slice-plots.md) | A reusable MATLAB renderer and a synthetic demo for existing discrete categorical planes, including bifurcation maps and basins of attraction | Editable FIG and a native 600 dpi PNG by default; an optional smaller PNG preview |
 | [Scientific Diagrams](scientific-plotting/references/plot-types/scientific-diagrams.md) | Direct SVG authoring for flowcharts, architecture diagrams, and explanatory illustrations, with named groups, selectable paths, and live text | Editable SVG and a single-page vector PDF exported from that SVG |
 
-Of the five quantitative plot types, the independent-plot, time-series, phase/waveform, and bifurcation/Lyapunov workflows guide the agent in writing a reproducible task-specific MATLAB script for the supplied data; they do not bundle general renderers. A one-panel count alone does not select the independent-plot route or change an existing specialized workflow's presets. A pure bifurcation scatter request remains an Independent 2D scenario; a request to compare it with Lyapunov exponents selects the dedicated comparison workflow. The bundled slice renderer supports FIG and PNG export.
+Of the six quantitative plot types, the independent-plot, time-series, phase/waveform, and bifurcation/Lyapunov workflows guide the agent in writing a reproducible task-specific MATLAB script for the supplied data; they do not bundle general renderers. A one-panel count alone does not select the independent-plot route or change an existing specialized workflow's presets. A pure bifurcation scatter request remains an Independent 2D scenario; a request to compare it with Lyapunov exponents selects the dedicated comparison workflow. The bundled slice renderer supports FIG and PNG export.
 
 The comparison workflow plots existing data without computing bifurcations or Lyapunov exponents. Its upper scatter plot starts with 0.20 pt filled circles, no edges, and no connecting lines, preserving all samples. Its lower plot includes all confirmed exponent curves by default and a black short-dashed zero reference line, starting at approximately 0.8 mm dashes and 0.5 mm gaps with a 0.35 pt line width at native size; ordinary grids are off. A shared horizontal axis is used only when the two views have the same parameter meaning, units, transformation, and scale. Their parameter sampling grids may differ without interpolation or forced row pairing.
 
@@ -109,7 +120,8 @@ Color schemes are shared configuration alongside the two workflow dimensions. Th
 
 | Plot role | SailRain colors |
 | --- | --- |
-| Categorical slices | A 13-color palette adapted from SailRain's two-dimensional bifurcation plots; choose distinguishable colors for the task rather than automatically taking the first N rows |
+| Numerical color maps | Pale green to deep blue for ordered magnitude. Blue through a light neutral to reddish brown for values on either side of a confirmed reference. |
+| Categorical maps and slices | A 13-color palette adapted from SailRain's two-dimensional bifurcation plots; choose distinguishable colors for the task rather than automatically taking the first N rows |
 | Time-domain waveforms | Red, blue, and black, in that priority order; keep each configured curve's color consistent across panels |
 | Independent 2D series | Reuse the ordered waveform palette for general series, without assigning time-domain meaning |
 | Bifurcation samples and Lyapunov exponent curves | Reuse the ordered waveform palette across confirmed bifurcation and exponent series, keeping each identity's color consistent across groups; the black zero reference line is separate from the series palette |
@@ -126,16 +138,17 @@ selected_palette_rows = [1, 2, 12]; % Explicit selection used by the synthetic d
 categories.colors = scheme.categorical_colors(selected_palette_rows, :);
 ```
 
-Supply the matching verified `categories.codes` and `categories.labels` before calling the renderer. The loader also returns `waveform_colors` and `phase_trajectory_color` for task-specific PDF plot scripts. The renderer continues to accept explicit RGB arrays and does not load a scheme itself. Fonts, line widths, axes, colorbar placement, and export settings retain their existing rules. See the [color-scheme reference](scientific-plotting/references/color-schemes.md) for the interface, selection rules, and instructions for adding a scheme.
+Supply the matching verified `categories.codes` and `categories.labels` before calling the renderer. The loader also returns `waveform_colors` and `phase_trajectory_color` for task-specific PDF plot scripts. The slice renderer continues to accept explicit RGB arrays and does not load a scheme itself. Fonts, line widths, axes, colorbar placement, and export settings retain their existing rules. See the [color-scheme reference](scientific-plotting/references/color-schemes.md) for the interface, selection rules, and instructions for adding a scheme.
 
 ## Requirements
 
 - **An SVG-to-PDF exporter** for Scientific Diagrams. Inkscape can export the saved SVG page from the command line. Adobe Illustrator can also export the page as a vector PDF.
-- **MATLAB R2020a or later** is the compatibility target for the five quantitative plot types. This is a target, not a claim that every release has been tested; see the release-specific verification status below.
+- **MATLAB** for 2D Color Maps, with **Inkscape** for vector PDF export and **Poppler** (`pdftoppm`) for the 600 dpi proof.
+- **MATLAB R2020a or later** is the compatibility target for the five earlier quantitative workflows. This is a target, not a claim that every release has been tested; see the release-specific verification status below.
 - **Times New Roman** installed for figure text. Use the selected placement's main-text size (8 pt by default, 7 pt for a compact pair within one column). The slice renderer reports an error if the requested font is unavailable.
 - **MATLAB's JVM and native SVG export** for measured structured text in MATLAB figures. The compositor uses built-in XML reading to measure temporary native references. It accepts mapped text nodes or strictly matched original-glyph outlines and does not require an external SVG or PDF editor. Its calibration must be validated for the installed release and actual export settings. Temporary references stay outside the installed skill.
 - **Poppler tools**, including `pdfinfo` and `pdftoppm`, for page-size checks and PDF-derived previews in the independent-plot, time-series, phase/waveform, and bifurcation/Lyapunov workflows, and for verification proofs from Scientific Diagram PDFs. The slice demo does not require them.
-- **An agent that supports local skills**, such as Codex, when using the guided workflow. The MATLAB slice scripts can also be called directly.
+- **An agent that supports local skills**, such as Codex, when using the guided workflow. The MATLAB slice and color map renderers can also be called directly.
 
 The skill instructions, detailed workflow references, MATLAB code comments, and usage examples use American English.
 
@@ -168,6 +181,8 @@ Slice Plot placement verification on 2026-11-17 used synthetic categorical grids
 The renderer uses `ax.CLim` rather than the newer `clim` function name. It selects an export path that preserves the full physical canvas, including margins. The sizing and padding options used by [`exportgraphics`](https://www.mathworks.com/help/matlab/ref/exportgraphics.html) require R2025a or later; older releases use [`print`](https://www.mathworks.com/help/matlab/ref/print.html) instead. Explicit `export_backend = 'exportgraphics'` therefore requires R2025a or later. `export_backend = 'print'` is available for compatibility checks and manual selection on newer releases too.
 
 Running the `print` backend on R2025a checks that export path on R2025a; it does not constitute an execution test on R2020a–R2024b. The task-specific PDF workflows, including bifurcation/Lyapunov comparisons, also permit full-canvas vector PDF export through `print` when the installed release cannot preserve the required canvas with `exportgraphics`. Final PDF page dimensions and internal plot-box dimensions still require separate measurement and, where necessary, correction for MATLAB coordinate rounding; choosing a backend alone does not establish dimensional acceptance.
+
+2D Color Maps were tested on macOS with MATLAB R2025a, Inkscape 1.4.4, and Poppler 26.11.0. Five manuscript placements used the same synthetic rate grid and connection matrix. PDF checks covered the first and last cells of 500 × 500 numerical and categorical grids, descending nonuniform coordinates, zero and missing entries, and a diverging scale with asymmetric limits.
 
 ### Environment Checks
 
@@ -395,6 +410,19 @@ are voltages in volts; use 1 to 2 s for both views and black curves.
 Write the reproducible script and final figures to results/phase/.
 ```
 
+**2D Color Maps**
+
+```text
+Use $scientific-plotting to place the firing-rate grid and connection matrix
+side by side across both columns at 170 mm. Read the parameter edges and
+rate units from the MAT file. Keep the CSV row and column labels in order.
+Weights are directed from row to column, with zero as the reference and NA
+as missing. Export the MATLAB adapter, SVG, vector PDF, and PDF-derived
+600 dpi preview to results/color_maps/.
+```
+
+For a flat 500 × 500 bifurcation map, supply the parameter coordinates and the verified category definitions with their color order. Request Slice Plots when the intended figure uses sheared planes. To reproduce the five map layouts with synthetic data, add the skill’s `scripts` directory to the MATLAB path and run `demo_2d_color_maps(output_directory)`. See the [2D Color Maps interface and example](scientific-plotting/references/plot-types/2d-color-maps.md#render-from-matlab).
+
 **Slice Plots**
 
 ```text
@@ -494,6 +522,7 @@ See the [Slice Plots reference](scientific-plotting/references/plot-types/slice-
 
 - Treat original files as read-only and preserve their verified sample order, category definitions, and provenance. Default rendering uses the original samples without interpolation, smoothing, or downsampling.
 - Confirm variables, units, coordinate orientation, and category meanings from the actual source. Keep unit conversions and display mappings explicit in the task-specific adapter.
+- For 2D Color Maps, check outer cells, orientation, missing values, and the colorbar against the source. Inspect the SVG, vector PDF, and PDF-derived 600 dpi proof at native placement size.
 - For Scientific Diagrams, verify steps, components, connections, and labels against the supplied material. Inspect the saved SVG for named layers, correctly grouped parts, live text, and individually selectable paths. Check the single-page vector PDF at its intended size and inspect a proof rendered from it at 600 dpi or higher. Test a copy in the relevant editor only for a requested compatibility check or a specific editing issue.
 - Use existing data for quantitative plotting. Simulation, model changes, numerical solving, classification design, and dynamical interpretation fall outside the current workflows.
 - Check the selected samples or category cells, figure dimensions, fonts, labels, colors, and output files. Inspect a high-resolution rendering for clipping, overlap, and unnecessary whitespace. Explicit millimeter dimensions have a 0.1 mm tolerance.
@@ -507,13 +536,13 @@ Extend the two dimensions independently:
 2. **Add a placement** under `scientific-plotting/references/placements/`, defining the target context, dimensions, arrangement, and required user inputs. Presentation slides and other output contexts are possible future placements.
 3. Register the new route in `SKILL.md` and document any compatibility requirements between the new reference and existing references. Update examples and verification as needed.
 
-The current package supplies the six plot types and three article placements listed above. Additional plot families and presentation-oriented placements remain future extensions.
+The current package supplies the seven plot types and three article placements listed above. Additional plot families and presentation-oriented placements remain future extensions.
 
 To add a color scheme, add its JSON definition and document it in the shared [color-scheme reference](scientific-plotting/references/color-schemes.md), with appropriate verification. Only SailRain is bundled; additional authors' schemes can be added when their colors are supplied.
 
 ## Run the Regression Checks
 
-The repository includes MATLAB checks for color-scheme data and loading, explicit color overrides, both PNG export backends, layouts, category-cell preservation, FIG editability, invalid inputs, and demo output directories:
+The MATLAB tests cover the shared color scheme, slice layouts and export, measured text, and [2D Color Maps](tests/test_2d_color_maps.m). Run the suite from the repository checkout.
 
 ```matlab
 repo_root = '/absolute/path/to/scientific-plotting-skill';
@@ -531,8 +560,10 @@ Tests require Times New Roman and write outputs to new temporary directories. Th
 ├── LICENSE
 ├── README.md
 ├── tests/
+│   ├── test_2d_color_maps.m
 │   ├── test_bifurcation_slices.m
-│   └── test_color_schemes.m
+│   ├── test_color_schemes.m
+│   └── test_scientific_text.m
 └── scientific-plotting/
     ├── SKILL.md
     ├── agents/
@@ -542,6 +573,9 @@ Tests require Times New Roman and write outputs to new temporary directories. Th
     │   │   └── sailrain.json
     │   ├── default-three-slice-preview.png
     │   └── examples/
+    │       ├── color_maps/
+    │       │   ├── synthetic_connection_weights.csv
+    │       │   └── synthetic_firing_rate.csv
     │       ├── neuron_synapse.svg
     │       └── research_flowchart.svg
     ├── references/
@@ -549,11 +583,16 @@ Tests require Times New Roman and write outputs to new temporary directories. Th
     │   ├── placements/
     │   └── plot-types/
     └── scripts/
+        ├── demo_2d_color_maps.m
         ├── demo_bifurcation_slices.m
+        ├── draw_scientific_text.m
         ├── load_color_scheme.m
+        ├── render_2d_color_maps.m
         ├── render_bifurcation_slices.m
         ├── render_slice_plots.m
         └── private/
+            ├── draw_color_map_cells.m
+            ├── prepare_color_map_panel.m
             ├── render_slice_plot_figure.m
             └── space_slice_plot_panels.m
 ```
