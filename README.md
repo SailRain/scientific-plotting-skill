@@ -4,20 +4,69 @@
   Publication-ready MATLAB plots and editable vector diagrams for scientific papers.
 </p>
 
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-97CA00?style=flat" alt="License: MIT" /></a>
-  <a href="#requirements"><img src="https://img.shields.io/badge/MATLAB-plotting-FE7D37?style=flat" alt="MATLAB: plotting" /></a>
-  <a href="scientific-plotting/SKILL.md"><img src="https://img.shields.io/badge/AI%20agent-skill-007EC6?style=flat" alt="AI agent: skill" /></a>
-  <a href="https://sailrain.github.io/"><img src="https://img.shields.io/badge/A%20SailRain-work-00897B?style=flat" alt="A SailRain work" /></a>
-</p>
-
----
-
 ## Overview
 
-Use Scientific Plotting to plot existing numerical data in MATLAB or to draw editable scientific diagrams from a manuscript passage, sketch, or confirmed set of relationships. Each figure uses the instructions for its plot type and its intended placement in the paper.
+Use Scientific Plotting to plot existing numerical data in MATLAB or draw an editable scientific diagram from a manuscript passage, sketch, or set of relationships. Choose a **plot type** for what you want to show and a **placement** for where the figure will appear in your paper, such as within one column or across both columns.
 
-The skill is organized along two independent dimensions: **plot type** and **placement**. Each dimension can grow as new scientific figures and output contexts are added.
+## Plot Types
+
+The first four examples use numerical data from the [symmetric map of Field and Golubitsky](https://www.asc.ohio-state.edu/golubitsky.4/reprintweb-0.5/output/papers/symmetric_chaos.pdf), the [Lorenz system](https://cmp.phys.ufl.edu/PHZ4710/files/unit5/Lorenz-system.html), and the [logistic map](https://web.physics.rutgers.edu/grad/509/Logistic%20map.html). The color maps and slices use synthetic grids and a sample matrix. Select a plot name for its workflow.
+
+<table>
+  <thead>
+    <tr><th width="19%">Plot type</th><th width="45%">Description</th><th width="36%">Example&nbsp;(view&nbsp;full&nbsp;size)</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="scientific-plotting/references/plot-types/independent-2d.md">Independent 2D Plots</a></td>
+      <td>Plot successive points of a discrete map in the plane. The Field–Golubitsky attractor shows six lobes around the origin.</td>
+      <td align="center"><a href="docs/gallery/independent_2d.png"><img src="docs/gallery/independent_2d.png" width="290" alt="Blue orbit points trace a sixfold attractor with six curved lobes around the center." /></a></td>
+    </tr>
+    <tr>
+      <td><a href="scientific-plotting/references/plot-types/pure-time-series.md">Pure Time Series</a></td>
+      <td>Track the Lorenz coordinate <i>x</i> over time. Its sign changes as the orbit switches between the two lobes of the attractor.</td>
+      <td align="center"><a href="docs/gallery/pure_time_series.png"><img src="docs/gallery/pure_time_series.png" width="290" alt="Lorenz x oscillates on either side of zero over an interval of dimensionless time." /></a></td>
+    </tr>
+    <tr>
+      <td><a href="scientific-plotting/references/plot-types/phase-waveform.md">Phase Trajectory + Waveform</a></td>
+      <td>Read the same Lorenz orbit in two views. The <i>x</i>–<i>z</i> projection shows both lobes, and the waveform shows when the orbit moves between them.</td>
+      <td align="center"><a href="docs/gallery/phase_waveform.png"><img src="docs/gallery/phase_waveform.png" width="290" alt="Two lobes of a Lorenz trajectory in the x–z plane beside the same x time series shown above." /></a></td>
+    </tr>
+    <tr>
+      <td><a href="scientific-plotting/references/plot-types/bifurcation-lyapunov.md">Bifurcation + Lyapunov Exponents</a></td>
+      <td>Compare period doubling and periodic windows in the logistic map with the sign of its Lyapunov exponent at the same parameter value.</td>
+      <td align="center"><a href="docs/gallery/bifurcation_lyapunov.png"><img src="docs/gallery/bifurcation_lyapunov.png" width="290" alt="Logistic-map iterates branch as r increases from 2.8 to 4. The Lyapunov exponent is plotted below against a dashed zero line." /></a></td>
+    </tr>
+    <tr>
+      <td><a href="scientific-plotting/references/plot-types/2d-color-maps.md">2D Color Maps</a></td>
+      <td>Use color to show values or categories on a flat grid or matrix. The examples map firing rates and signed connection weights.</td>
+      <td align="center"><a href="docs/gallery/color_maps.png"><img src="docs/gallery/color_maps.png" width="290" alt="A firing-rate heatmap beside a connection-weight matrix with one missing entry." /></a></td>
+    </tr>
+    <tr>
+      <td><a href="scientific-plotting/references/plot-types/slice-plots.md">Slice Plots</a></td>
+      <td>Compare categorical regions across parameter slices. The three tilted planes use the same color for each category.</td>
+      <td align="center"><a href="docs/gallery/slice_plots.png"><img src="docs/gallery/slice_plots.png" width="290" alt="Three inclined parameter planes with one shared categorical colorbar." /></a></td>
+    </tr>
+    <tr>
+      <td><a href="scientific-plotting/references/plot-types/scientific-diagrams.md">Scientific Diagrams</a></td>
+      <td>Show how parts fit together or how a process unfolds. Explore the editable <a href="scientific-plotting/assets/examples/neuron_synapse.svg">neuron schematic</a> and <a href="scientific-plotting/assets/examples/research_flowchart.svg">decision flowchart</a>.</td>
+      <td align="center"><a href="docs/gallery/scientific_diagrams.png"><img src="docs/gallery/scientific_diagrams.png" width="290" alt="A neuron with a callout from the axon terminal to an enlarged synapse." /></a></td>
+    </tr>
+  </tbody>
+</table>
+
+## Quick Start
+
+[Install the skill in Codex](#use-as-a-codex-skill), then attach the [sample connection weights](scientific-plotting/assets/examples/color_maps/synthetic_connection_weights.csv) and try this prompt.
+
+```text
+Use $scientific-plotting to draw the attached weights as a 2D color map
+for one 82.5 mm column. Rows are source neurons and columns are targets.
+Center the color scale at zero, mark NA as missing, and save the figure
+and MATLAB script to results/weights/.
+```
+
+For other plot types, see the [example prompts](#use-as-a-codex-skill).
 
 ## Two-Dimensional Design
 
@@ -28,7 +77,10 @@ The skill is organized along two independent dimensions: **plot type** and **pla
 
 For each task, select one plot type and one placement. The agent reads the corresponding reference from each dimension and applies both together with the common rules in [SKILL.md](scientific-plotting/SKILL.md). For example, the same time-series workflow can produce a full-width figure for a one-column article or a vertically stacked figure occupying one column of a two-column article.
 
-The default placement is full width in a one-column document. Explicit user dimensions override the corresponding preset fields. The available physical presets are:
+The default placement is full width in a one-column document. Explicit user dimensions override the corresponding preset fields.
+
+<details>
+<summary>Placement presets and native figure dimensions</summary>
 
 | Placement | Available presets |
 | --- | --- |
@@ -48,9 +100,14 @@ For [2D Color Maps](scientific-plotting/references/plot-types/2d-color-maps.md),
 
 For [Scientific Diagrams](scientific-plotting/references/plot-types/scientific-diagrams.md#size-the-canvas), an explicitly requested figure width sets the SVG and PDF page width. Otherwise, the drawing, labels at publication size, and margins determine the canvas within the available space. A compact single-column illustration can be drawn at its natural size even when the exact column width is unknown. The delivered dimensions are reported in millimeters.
 
+</details>
+
 These presets are this skill's bundled defaults. Confirm any additional journal requirements and resolve missing dimensions required by the selected workflow.
 
 ### Frame Width and Column Fit
+
+<details>
+<summary>Frame dimensions and width checks by plot type</summary>
 
 In standard layouts, independent 2D plots, pure time series, and bifurcation/Lyapunov comparisons start with 65 mm internal frame widths. Only the nonspanning two-column placement may automatically select the 60 mm alternative. Its complete-canvas threshold is 89 mm unless the user explicitly specifies a different threshold; do not replace it with a width inferred from a screenshot or template.
 
@@ -68,34 +125,36 @@ For bifurcation/Lyapunov comparisons, each group aligns the left and right edges
 
 For Slice Plots, each slice defaults to 23 mm wide with 27 mm vertical edges and an 8 mm downward drop to the right. Its silhouette is 35 mm high before labels. All three placements default to 8 pt Times New Roman and fill each row from left to right in input order. Wider placements break ties between layouts with the same row count by choosing the fewest columns. Measured text and the shared colorbar determine spacing and the complete canvas. If the layout cannot fit, report its required and available widths while retaining the configured slice dimensions, labels, and font size.
 
+</details>
+
 ### Compact Side-by-Side Layout Within One Column
+
+<details>
+<summary>Compact panel dimensions and shared-axis rules</summary>
 
 Request this layout explicitly for two independent 2D plots, two pure time-series panels, or two bifurcation/Lyapunov comparison groups within one column of a two-column article. Place them left to right in input order at native **7 pt Times New Roman**. Default inner heights are 22 mm for standalone frames (11 mm on request) and 22 mm above 11 mm for comparison groups.
 
 - With independent y-axes, try **33 → 29 mm** inner widths. With confirmed compatible shared y, try **35 → 33 → 29 mm**. Rebuild and measure each candidate, including labels and padding, against the default **89 mm** complete PDF page width or the explicitly specified limit. Keep explicit dimensions fixed and report a conflict if no candidate fits legibly.
 - Shared y suppresses only duplicate right-panel y text when the variable, units, scale, display multiplier, limits, and ticks agree. Keep the right frame and ticks. Time-series `split-y` retains both labeled rulers. In comparisons, share only corresponding rows across groups; one shared row is enough to try 35 mm. Each group retains its own horizontal axis and its existing within-group x-sharing rule.
 
+</details>
+
 ## Current Plotting Workflows
 
-| Plot type | Included implementation | Final outputs |
-| --- | --- | --- |
-| [Independent 2D coordinate plots](scientific-plotting/references/plot-types/independent-2d.md) | Workflow instructions for a task-specific MATLAB script using existing paired coordinates, complete independent axes, and a single or explicitly requested side-by-side arrangement, including scenario guidance for high-density bifurcation scatter plots | Single-page vector PDF and a preview rendered from that PDF at 600 dpi or higher |
-| [One-Dimensional Bifurcation and Lyapunov Exponent Comparison](scientific-plotting/references/plot-types/bifurcation-lyapunov.md) | Workflow instructions for a task-specific MATLAB script with existing bifurcation samples above one or more confirmed exponent curves, conditional shared horizontal axes, and a visible zero reference line | Single-page vector PDF and a preview rendered from that PDF at 600 dpi or higher |
-| [Pure time series](scientific-plotting/references/plot-types/pure-time-series.md) | Workflow instructions for a task-specific MATLAB script, including time windows, panel labels, and single or explicitly requested split vertical axes | Single-page vector PDF and a preview rendered from that PDF at 600 dpi or higher |
-| [Paired phase trajectory and waveform](scientific-plotting/references/plot-types/phase-waveform.md) | Workflow instructions for a task-specific MATLAB script, with a phase trajectory on the left and a waveform on the right, independently configured time windows, and shared or independent vertical axes | Single-page vector PDF and a preview rendered from that PDF at 600 dpi or higher |
-| [2D Color Maps](scientific-plotting/references/plot-types/2d-color-maps.md) | A reusable MATLAB renderer for flat parameter grids and labeled matrices with numerical or categorical colorbars. The source metadata determines the color mapping. | MATLAB adapter, SVG, single-page vector PDF, and 600 dpi preview rendered from the PDF |
-| [Slice Plots](scientific-plotting/references/plot-types/slice-plots.md) | A reusable MATLAB renderer and a synthetic demo for existing discrete categorical planes, including bifurcation maps and basins of attraction | Editable FIG and a native 600 dpi PNG by default; an optional smaller PNG preview |
-| [Scientific Diagrams](scientific-plotting/references/plot-types/scientific-diagrams.md) | Direct SVG authoring for flowcharts, architecture diagrams, and explanatory illustrations, with named groups, selectable paths, and live text | Editable SVG and a single-page vector PDF exported from that SVG |
+| Workflow | Source and default outputs |
+| --- | --- |
+| Independent 2D, time series, phase trajectory with waveform, and bifurcation with Lyapunov exponents | Task-specific MATLAB script, single-page vector PDF, and a preview rendered from the PDF at 600 dpi or higher. |
+| 2D Color Maps | MATLAB adapter for the bundled renderer, SVG, single-page vector PDF, and a 600 dpi preview rendered from the PDF. |
+| Slice Plots | MATLAB script using the bundled renderer, editable FIG, and native 600 dpi PNG. A smaller PNG preview is optional. |
+| Scientific Diagrams | Editable SVG with named groups, selectable paths, and live text, plus a single-page vector PDF exported from the SVG. |
 
-Of the six quantitative plot types, the independent-plot, time-series, phase/waveform, and bifurcation/Lyapunov workflows guide the agent in writing a reproducible task-specific MATLAB script for the supplied data; they do not bundle general renderers. A one-panel count alone does not select the independent-plot route or change an existing specialized workflow's presets. A pure bifurcation scatter request remains an Independent 2D scenario; a request to compare it with Lyapunov exponents selects the dedicated comparison workflow. The bundled slice renderer supports FIG and PNG export.
+A standalone bifurcation scatter plot uses the Independent 2D workflow. Pairing the scatter plot with Lyapunov exponents selects the comparison workflow. Other specialized plots keep their own placement presets even when the figure has only one panel.
 
 The comparison workflow plots existing data without computing bifurcations or Lyapunov exponents. Its upper scatter plot starts with 0.20 pt filled circles, no edges, and no connecting lines, preserving all samples. Its lower plot includes all confirmed exponent curves by default and a black short-dashed zero reference line, starting at approximately 0.8 mm dashes and 0.5 mm gaps with a 0.35 pt line width at native size; ordinary grids are off. A shared horizontal axis is used only when the two views have the same parameter meaning, units, transformation, and scale. Their parameter sampling grids may differ without interpolation or forced row pairing.
 
 Label the exponent axis `LLE` when drawing only the confirmed largest exponent, or `LEs` when drawing multiple exponents; do not infer that an arbitrary single series is the largest. Unless the user specifies a scale, choose a display multiplier only when it improves readability and append it to the label, such as `LEs, ×10^3`, with superscript typesetting. The tick values and multiplier must recover the original values, without changing source data or duplicating the multiplier elsewhere on the axis. Explicit user labels and scales take precedence.
 
-![Three synthetic slice plots within a column of a two-column document](scientific-plotting/assets/default-three-slice-preview.png)
-
-*The bundled preview uses an 89 mm example column and three colors selected from the SailRain palette. The synthetic category names and colors illustrate the layout.*
+The [bundled three-slice preview](scientific-plotting/assets/default-three-slice-preview.png) shows the original slice demo in an 89 mm column with three colors from the SailRain palette.
 
 ### Editable scientific diagram examples
 
@@ -154,6 +213,9 @@ The skill instructions, detailed workflow references, MATLAB code comments, and 
 
 ### MATLAB Compatibility
 
+<details>
+<summary>Tested MATLAB releases, export backends, and verification records</summary>
+
 Each dated verification record describes the presets and width policy used for that run. Earlier 60 mm results remain historical evidence rather than verification of the later 65 mm defaults.
 
 | MATLAB release | Slice PNG export with `export_backend = 'auto'` | Verification status |
@@ -183,6 +245,8 @@ The renderer uses `ax.CLim` rather than the newer `clim` function name. It selec
 Running the `print` backend on R2025a checks that export path on R2025a; it does not constitute an execution test on R2020a–R2024b. The task-specific PDF workflows, including bifurcation/Lyapunov comparisons, also permit full-canvas vector PDF export through `print` when the installed release cannot preserve the required canvas with `exportgraphics`. Final PDF page dimensions and internal plot-box dimensions still require separate measurement and, where necessary, correction for MATLAB coordinate rounding; choosing a backend alone does not establish dimensional acceptance.
 
 2D Color Maps were tested on macOS with MATLAB R2025a, Inkscape 1.4.4, and Poppler 26.11.0. Five manuscript placements used the same synthetic rate grid and connection matrix. PDF checks covered the first and last cells of 500 × 500 numerical and categorical grids, descending nonuniform coordinates, zero and missing entries, and a diverging scale with asymmetric limits.
+
+</details>
 
 ### Environment Checks
 
@@ -598,5 +662,12 @@ Tests require Times New Roman and write outputs to new temporary directories. Th
 ```
 
 ## License
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-97CA00?style=flat" alt="License: MIT" /></a>
+  <a href="#requirements"><img src="https://img.shields.io/badge/MATLAB-plotting-FE7D37?style=flat" alt="MATLAB: plotting" /></a>
+  <a href="scientific-plotting/SKILL.md"><img src="https://img.shields.io/badge/AI%20agent-skill-007EC6?style=flat" alt="AI agent: skill" /></a>
+  <a href="https://sailrain.github.io/"><img src="https://img.shields.io/badge/A%20SailRain-work-00897B?style=flat" alt="A SailRain work" /></a>
+</p>
 
 Copyright (c) 2026 Pierson Bian. Released under the [MIT License](LICENSE).
