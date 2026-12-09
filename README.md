@@ -8,12 +8,14 @@
 </p>
 
 <p align="center">
-  Publication-ready MATLAB plots and editable vector diagrams for scientific papers.
+  Quantitative plots and editable scientific diagrams for research papers.
 </p>
 
 ## Overview
 
-Use Scientific Plotting to plot existing numerical data in MATLAB or draw an editable scientific diagram from a manuscript passage, sketch, or set of relationships. Choose a **plot type** for what you want to show and a **placement** for where the figure will appear in your paper, such as within one column or across both columns.
+Use existing numerical data to plot time series, phase trajectories, or parameter maps. From a sketch or written description, draw a flowchart of a process or a schematic of how a system works.
+
+Choose a **plot type** for what you want to show. Then choose a **placement** to fit the figure within one column or across both columns of your paper.
 
 ## Plot Types
 
@@ -70,7 +72,7 @@ The first four examples use numerical data from the [symmetric map of Field and 
 Use $scientific-plotting to draw the attached weights as a 2D color map
 for one 82.5 mm column. Rows are source neurons and columns are targets.
 Center the color scale at zero, mark NA as missing, and save the figure
-and MATLAB script to results/weights/.
+and plotting script to results/weights/.
 ```
 
 For other plot types, see the [example prompts](#use-as-a-codex-skill).
