@@ -1,6 +1,13 @@
 <h1 align="center">Scientific Plotting</h1>
 
 <p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-97CA00?style=flat" alt="License: MIT" /></a>
+  <a href="#plot-types"><img src="https://img.shields.io/badge/scientific-plotting-FE7D37?style=flat" alt="Scientific plotting" /></a>
+  <a href="scientific-plotting/SKILL.md"><img src="https://img.shields.io/badge/AI%20agent-skill-007EC6?style=flat" alt="AI agent: skill" /></a>
+  <a href="https://sailrain.github.io/"><img src="https://img.shields.io/badge/A%20SailRain-work-00897B?style=flat" alt="A SailRain work" /></a>
+</p>
+
+<p align="center">
   Publication-ready MATLAB plots and editable vector diagrams for scientific papers.
 </p>
 
@@ -662,12 +669,5 @@ Tests require Times New Roman and write outputs to new temporary directories. Th
 ```
 
 ## License
-
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-97CA00?style=flat" alt="License: MIT" /></a>
-  <a href="#requirements"><img src="https://img.shields.io/badge/MATLAB-plotting-FE7D37?style=flat" alt="MATLAB: plotting" /></a>
-  <a href="scientific-plotting/SKILL.md"><img src="https://img.shields.io/badge/AI%20agent-skill-007EC6?style=flat" alt="AI agent: skill" /></a>
-  <a href="https://sailrain.github.io/"><img src="https://img.shields.io/badge/A%20SailRain-work-00897B?style=flat" alt="A SailRain work" /></a>
-</p>
 
 Copyright (c) 2026 Pierson Bian. Released under the [MIT License](LICENSE).
