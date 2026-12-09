@@ -75,7 +75,7 @@ Center the color scale at zero, mark NA as missing, and save the figure
 and plotting script to results/weights/.
 ```
 
-For other plot types, see the [example prompts](#use-as-a-codex-skill).
+For a Python task, add “Use Python with Matplotlib” to the prompt. Quantitative plots default to MATLAB and use Python automatically if MATLAB is missing or its license is unavailable. An explicit language choice takes precedence. See the [backend guide](scientific-plotting/references/quantitative-backends.md) and [example prompts](#use-as-a-codex-skill).
 
 ## Two-Dimensional Design
 
@@ -152,9 +152,9 @@ Request this layout explicitly for two independent 2D plots, two pure time-serie
 
 | Workflow | Source and default outputs |
 | --- | --- |
-| Independent 2D, time series, phase trajectory with waveform, and bifurcation with Lyapunov exponents | Task-specific MATLAB script, single-page vector PDF, and a preview rendered from the PDF at 600 dpi or higher. |
-| 2D Color Maps | MATLAB adapter for the bundled renderer, SVG, single-page vector PDF, and a 600 dpi preview rendered from the PDF. |
-| Slice Plots | MATLAB script using the bundled renderer, editable FIG, and native 600 dpi PNG. A smaller PNG preview is optional. |
+| Independent 2D, time series, phase trajectory with waveform, and bifurcation with Lyapunov exponents | Task-specific MATLAB or Python script, single-page vector PDF, and a preview rendered from the PDF at 600 dpi or higher. |
+| 2D Color Maps | MATLAB or Python adapter, live-text SVG, single-page vector PDF exported from that SVG, and a 600 dpi preview rendered from the PDF. |
+| Slice Plots | MATLAB or Python script and native 600 dpi PNG. MATLAB also delivers an editable FIG. A smaller PNG preview is optional. |
 | Scientific Diagrams | Editable SVG with named groups, selectable paths, and live text, plus a single-page vector PDF exported from the SVG. |
 
 A standalone bifurcation scatter plot uses the Independent 2D workflow. Pairing the scatter plot with Lyapunov exponents selects the comparison workflow. Other specialized plots keep their own placement presets even when the figure has only one panel.
@@ -178,9 +178,9 @@ Both examples were edited, saved, and reopened in Inkscape 1.4.4 and Illustrator
 
 Every plot type and placement uses the mathematical minus sign `−` (`U+2212`) for displayed negatives and subtraction, including negative ticks, unit exponents such as `s^{−1}`, scientific exponents such as `10^{−3}`, formulas, legends, and annotations. The common font remains Times New Roman with 8 pt main text by default, or 7 pt in the compact side-by-side layout within one column.
 
-This is display formatting: original numerical data and MATLAB arithmetic operators remain unchanged. Preserve English hyphens, filenames, identifiers, and range punctuation. Task scripts construct verified mathematical display strings explicitly; the slice renderer normalizes the numeric ticks it generates, while adapters prepare mathematical content in caller-provided labels and display aliases. Do not replace hyphens throughout arbitrary text. See the [shared typography reference](scientific-plotting/references/typography.md) for numeric rulers, scientific multipliers, mixed text, and export checks.
+This is display formatting: original numerical data and arithmetic operators remain unchanged. Preserve English hyphens, filenames, identifiers, and range punctuation. Task scripts construct verified mathematical display strings explicitly; the slice renderer normalizes the numeric ticks it generates, while adapters prepare mathematical content in caller-provided labels and display aliases. Do not replace hyphens throughout arbitrary text. See the [shared typography reference](scientific-plotting/references/typography.md) for numeric rulers, scientific multipliers, mixed text, and export checks.
 
-Mathematical subscripts also receive a fixed `1 pt` upward correction from their native placement, independent of figure width or font-size scaling. The [measured text compositor](scientific-plotting/scripts/draw_scientific_text.m) uses explicitly declared mathematical fragments and a native SVG reference, then draws editable MATLAB text parts. Main text, units, superscripts, and all font sizes and styles retain their native placement and settings. Scientific Diagrams apply the same physical correction to live SVG text, relative to an unmodified SVG reference. Task scripts use composed labels and source-matched editable legend icons; slice adapters use optional `options.text_layouts` for mathematical labels and category aliases. Ordinary strings and literal underscores remain backward compatible. Unsupported structures or calibration output must be reported rather than silently approximated.
+MATLAB raises mathematical subscripts by 2 pt from their native positions at every figure size. The [measured text compositor](scientific-plotting/scripts/draw_scientific_text.m) moves each declared subscript in the label’s local upward direction. Matplotlib uses native math placement, including for rotated labels. The 8 pt main-text and 6 pt subscript comparison is a visual reference. Directly authored Scientific Diagrams retain a 1 pt upward adjustment in live SVG text. Main symbols, units, and superscripts keep their positions. See the [typography reference](scientific-plotting/references/typography.md) for the export checks.
 
 ## Color Schemes
 
@@ -210,15 +210,18 @@ Supply the matching verified `categories.codes` and `categories.labels` before c
 
 ## Requirements
 
+Install the runtime you intend to use. Both quantitative backends use the same plot types, placement presets, and color definitions.
+
 - **An SVG-to-PDF exporter** for Scientific Diagrams. Inkscape can export the saved SVG page from the command line. Adobe Illustrator can also export the page as a vector PDF.
-- **MATLAB** for 2D Color Maps, with **Inkscape** for vector PDF export and **Poppler** (`pdftoppm`) for the 600 dpi proof.
+- **Python backend.** The verified environment uses Python 3.12.16, NumPy 2.3.5, and Matplotlib 3.11.2. Install NumPy and Matplotlib in the environment that will run the task script (`python -m pip install numpy matplotlib`). Add an appropriate reader for the input format when needed.
+- **2D Color Maps in either language** use Inkscape to convert the saved SVG to a vector PDF and Poppler (`pdftoppm`) to render the 600 dpi proof. The dense-grid regression uses Poppler's `pdfimages -list` to check that the cells and colorbar remain vector objects.
 - **MATLAB R2020a or later** is the compatibility target for the five earlier quantitative workflows. This is a target, not a claim that every release has been tested; see the release-specific verification status below.
 - **Times New Roman** installed for figure text. Use the selected placement's main-text size (8 pt by default, 7 pt for a compact pair within one column). The slice renderer reports an error if the requested font is unavailable.
 - **MATLAB's JVM and native SVG export** for measured structured text in MATLAB figures. The compositor uses built-in XML reading to measure temporary native references. It accepts mapped text nodes or strictly matched original-glyph outlines and does not require an external SVG or PDF editor. Its calibration must be validated for the installed release and actual export settings. Temporary references stay outside the installed skill.
 - **Poppler tools**, including `pdfinfo` and `pdftoppm`, for page-size checks and PDF-derived previews in the independent-plot, time-series, phase/waveform, and bifurcation/Lyapunov workflows, and for verification proofs from Scientific Diagram PDFs. The slice demo does not require them.
-- **An agent that supports local skills**, such as Codex, when using the guided workflow. The MATLAB slice and color map renderers can also be called directly.
+- **An agent that supports local skills**, such as Codex, when using the guided workflow. The slice and color map renderers also have direct MATLAB and Python interfaces.
 
-The skill instructions, detailed workflow references, MATLAB code comments, and usage examples use American English.
+The skill instructions, detailed workflow references, code comments, and usage examples use American English.
 
 ### MATLAB Compatibility
 
@@ -257,9 +260,13 @@ Running the `print` backend on R2025a checks that export path on R2025a; it does
 
 </details>
 
+### Cross-backend verification
+
+MATLAB R2025a and Matplotlib 3.11.2 rendered all six quantitative plot types from paired inputs on macOS. The Lorenz time series and the Logistic bifurcation and Lyapunov panels used the same samples in both languages. Measurements in the exported PDFs confirmed the specified inner frames within 0.1 mm. At both 7 and 8 pt, individual PDF glyphs showed the 2 pt MATLAB subscript adjustment and native Matplotlib placement for horizontal and rotated labels. Both color map renderers produced all five placements from the same fixtures. Both slice renderers preserved the boundary cells of five nonuniform grids in two rows, and the MATLAB FIG reopened with five editable surfaces.
+
 ### Environment Checks
 
-Before rendering a diagram, check Times New Roman in the export environment. For quantitative plots, check the font in MATLAB:
+Before rendering a diagram, check Times New Roman in the SVG export environment. For Python, the shared `plotting_style()` checks the font before drawing. For MATLAB, check it in the active session.
 
 ```matlab
 assert(any(strcmpi(listfonts, 'Times New Roman')), ...
@@ -319,7 +326,8 @@ Use input_V and response_V as paired coordinates, both in volts, and
 connect the samples in their original order. Use 88.5 mm as this task's
 explicit complete-canvas width threshold. Apply the placement's default
 65 mm frame width and conditional 60 mm fallback, preserving the text size.
-Write the MATLAB script, vector PDF, and PDF-derived preview to results/independent/.
+Use Python with Matplotlib. Write the .py script, vector PDF, and
+PDF-derived preview to results/independent/.
 ```
 
 **Two independent plots side by side**
@@ -330,7 +338,7 @@ and data/second.csv side by side, in that order, spanning both columns
 of a two-column article. Each file has paired position_mm and force_N
 columns. Keep complete axes and independent ranges on both plots.
 Use the default internal frame for each plot and calculate the canvas
-from the actual labels. Write the MATLAB script, vector PDF, and
+from the actual labels. Write the plotting script, vector PDF, and
 PDF-derived preview to results/independent_pair/.
 ```
 
@@ -348,7 +356,7 @@ Choose seriesColor using the existing shared color rules. Retain every
 original sample and its parameter pairing. Inspect the actual frame and
 local density in the exported figure; adjust the starting marker size
 when needed rather than determining it from the total point count.
-Write the reproducible MATLAB script, single-page vector PDF, and PNG
+Write the reproducible plotting script, single-page vector PDF, and PNG
 rendered from that same PDF at 600 dpi or higher to results/bifurcation_scatter/.
 ```
 
@@ -369,7 +377,7 @@ styles and retain all original samples.
 Share the horizontal axis if both sources describe the same parameter,
 units, transformation, and scale; their sampling grids may differ.
 Use the shared color rules, show the zero reference line, and keep grids off.
-Write the reproducible MATLAB script, single-page vector PDF, and PNG
+Write the reproducible plotting script, single-page vector PDF, and PNG
 rendered from that same PDF at 600 dpi or higher to results/bifurcation_lyapunov/.
 ```
 
@@ -389,7 +397,7 @@ groups and retain each identity's color across both groups.
 Align the corresponding default 65 × 30 mm upper and 65 × 15 mm lower frames.
 Calculate gaps, margins, and the canvas from actual labels and padding;
 report any conflict with the available width without resizing frames or text.
-Write the reproducible MATLAB script, single-page vector PDF, and PNG
+Write the reproducible plotting script, single-page vector PDF, and PNG
 rendered from that same PDF at 600 dpi or higher to results/comparison_pair/.
 ```
 
@@ -490,11 +498,11 @@ Use $scientific-plotting to place the firing-rate grid and connection matrix
 side by side across both columns at 170 mm. Read the parameter edges and
 rate units from the MAT file. Keep the CSV row and column labels in order.
 Weights are directed from row to column, with zero as the reference and NA
-as missing. Export the MATLAB adapter, SVG, vector PDF, and PDF-derived
+as missing. Use Python and export the adapter, SVG, vector PDF, and PDF-derived
 600 dpi preview to results/color_maps/.
 ```
 
-For a flat 500 × 500 bifurcation map, supply the parameter coordinates and the verified category definitions with their color order. Request Slice Plots when the intended figure uses sheared planes. To reproduce the five map layouts with synthetic data, add the skill’s `scripts` directory to the MATLAB path and run `demo_2d_color_maps(output_directory)`. See the [2D Color Maps interface and example](scientific-plotting/references/plot-types/2d-color-maps.md#render-from-matlab).
+For a flat 500 × 500 bifurcation map, supply the parameter coordinates and the verified category definitions with their color order. Request Slice Plots when the intended figure uses sheared planes. To reproduce the five map layouts with synthetic data, add the skill’s `scripts` directory to the MATLAB path and run `demo_2d_color_maps(output_directory)`. See the [2D Color Maps interface and example](scientific-plotting/references/plot-types/2d-color-maps.md#render-with-the-selected-backend).
 
 **Slice Plots**
 
@@ -504,7 +512,7 @@ data/map_3.mat as Slice Plots, in that order, within one 89 mm column of a
 two-column article. Use the coordinate vectors, matrix orientation, category
 definitions, and colors documented in data/metadata.txt. Share horizontal
 text by column if the horizontal axes have the same meaning, units, scale,
-display range, and ticks. Write the adapter script, editable FIG, and
+display range, and ticks. Use MATLAB and write the adapter, editable FIG, and
 600 dpi PNG to results/slices/.
 ```
 
@@ -599,13 +607,13 @@ See the [Slice Plots reference](scientific-plotting/references/plot-types/slice-
 - For Scientific Diagrams, verify steps, components, connections, and labels against the supplied material. Inspect the saved SVG for named layers, correctly grouped parts, live text, and individually selectable paths. Check the single-page vector PDF at its intended size and inspect a proof rendered from it at 600 dpi or higher. Test a copy in the relevant editor only for a requested compatibility check or a specific editing issue.
 - Use existing data for quantitative plotting. Simulation, model changes, numerical solving, classification design, and dynamical interpretation fall outside the current workflows.
 - Check the selected samples or category cells, figure dimensions, fonts, labels, colors, and output files. Inspect a high-resolution rendering for clipping, overlap, and unnecessary whitespace. Explicit millimeter dimensions have a 0.1 mm tolerance.
-- Follow the selected plot type's export checks: inspect the final vector PDF and its derived preview for independent plots, time series, phase/waveform composites, and bifurcation/Lyapunov comparisons; inspect the exported PNG and reopened editable FIG for slices.
+- Follow the selected plot type's export checks: inspect the final vector PDF and its derived preview for independent plots, time series, phase/waveform composites, and bifurcation/Lyapunov comparisons; inspect the native PNG for slices and reopen the editable FIG when using MATLAB.
 
 ## Extending the Skill
 
 Extend the two dimensions independently:
 
-1. **Add a plot type** under `scientific-plotting/references/plot-types/`, defining its input contract, rendering behavior, outputs, and verification. Add reusable MATLAB scripts when the workflow benefits from them.
+1. **Add a plot type** under `scientific-plotting/references/plot-types/`, defining its input contract, rendering behavior, outputs, and verification. Document both quantitative backends and add reusable renderers when the workflow benefits from them.
 2. **Add a placement** under `scientific-plotting/references/placements/`, defining the target context, dimensions, arrangement, and required user inputs. Presentation slides and other output contexts are possible future placements.
 3. Register the new route in `SKILL.md` and document any compatibility requirements between the new reference and existing references. Update examples and verification as needed.
 
@@ -614,6 +622,12 @@ The current package supplies the seven plot types and three article placements l
 To add a color scheme, add its JSON definition and document it in the shared [color-scheme reference](scientific-plotting/references/color-schemes.md), with appropriate verification. Only SailRain is bundled; additional authors' schemes can be added when their colors are supplied.
 
 ## Run the Regression Checks
+
+For the Python runtime, typography, and renderer tests, run from the repository root with the Python plotting and export prerequisites installed.
+
+```bash
+python -m unittest discover -s tests -p 'test_*.py' -v
+```
 
 The MATLAB tests cover the shared color scheme, slice layouts and export, measured text, and [2D Color Maps](tests/test_2d_color_maps.m). Run the suite from the repository checkout.
 
@@ -636,7 +650,10 @@ Tests require Times New Roman and write outputs to new temporary directories. Th
 │   ├── test_2d_color_maps.m
 │   ├── test_bifurcation_slices.m
 │   ├── test_color_schemes.m
-│   └── test_scientific_text.m
+│   ├── test_scientific_text.m
+│   ├── test_python_backend.py
+│   ├── test_slice_plots.py
+│   └── test_2d_color_maps.py
 └── scientific-plotting/
     ├── SKILL.md
     ├── agents/
@@ -653,6 +670,8 @@ Tests require Times New Roman and write outputs to new temporary directories. Th
     │       └── research_flowchart.svg
     ├── references/
     │   ├── color-schemes.md
+    │   ├── quantitative-backends.md
+    │   ├── typography.md
     │   ├── placements/
     │   └── plot-types/
     └── scripts/
@@ -663,6 +682,10 @@ Tests require Times New Roman and write outputs to new temporary directories. Th
         ├── render_2d_color_maps.m
         ├── render_bifurcation_slices.m
         ├── render_slice_plots.m
+        ├── render_slice_plots.py
+        ├── render_2d_color_maps.py
+        ├── scientific_plotting.py
+        ├── select_plot_backend.py
         └── private/
             ├── draw_color_map_cells.m
             ├── prepare_color_map_panel.m

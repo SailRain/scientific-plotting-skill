@@ -1,4 +1,4 @@
 interface:
   display_name: "Scientific Plotting"
-  short_description: "Scientific plots, 2D color maps, and editable diagrams"
-  default_prompt: "Use $scientific-plotting to plot my existing data, create a 2D color map from a parameter grid or labeled matrix, or draw an editable scientific diagram for the specified publication placement."
+  short_description: "MATLAB and Python scientific plots, plus editable diagrams"
+  default_prompt: "Use $scientific-plotting to plot my existing data, create a 2D color map from a parameter grid or labeled matrix, or draw an editable scientific diagram for the specified publication placement. For quantitative plots, use my requested language, or prefer MATLAB and use Python if MATLAB is unavailable."

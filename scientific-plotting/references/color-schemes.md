@@ -84,6 +84,10 @@ The loader returns a scalar struct with these fields:
 
 The loader accepts a character row or string scalar identifying a scheme. IDs start with a lowercase letter and contain only lowercase letters, digits, underscores, or hyphens. It resolves the asset relative to its own file location, independently of MATLAB's current working directory. Keep the skill's `scripts` and `assets` directories together. It reports unknown schemes, invalid JSON, missing required metadata or color fields, and invalid RGB arrays instead of substituting defaults. MATLAB R2020a or later is the compatibility target; distinguish that target from the releases actually used for verification, as documented in the repository README.
 
+### Python loader
+
+Use [`load_color_scheme`](../scripts/scientific_plotting.py) with the same lowercase ID. It reads the same JSON and returns a dictionary. Palette row numbers in the documentation start at one. Python list indices start at zero. For example, `scheme["categorical_colors"][11]` selects documented row 12. Pass the confirmed identity-to-color mapping to the renderer. Line scripts can use `scheme["waveform_colors"]` and `scheme["phase_trajectory_color"]` directly.
+
 ## 4. Adding Another Scheme
 
 Add a JSON definition under `assets/color-schemes/` with its own ID and the same required metadata and color fields as SailRain. Preserve meaningful attribution and source notes. Use finite RGB values in the inclusive range `[0, 1]`. If source labels are supplied, match them to categorical palette rows. Palette sizes may differ between schemes; the loader and task configuration must validate their actual capacities.

@@ -206,7 +206,7 @@ function w=advance(font,frc,s)
 end
 
 function lab=math_label(atoms,fs,frc)
-    % The shared compositor supplies native run baselines and its 1 pt correction.
+    % The shared compositor supplies native run baselines and its default subscript correction.
     fig=figure('Visible','off','HandleVisibility','off','Units','points','Position',[20 20 400 250]);
     cleanup=onCleanup(@() close(fig)); %#ok<NASGU>
     ax=axes('Parent',fig,'Units','points','Position',[0 0 400 250],'Visible','off');

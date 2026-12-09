@@ -490,7 +490,7 @@ for k = 1:3
     verifyEqual(testCase, group.UserData.original_display_text, options.x_label);
     verifyGreaterThan(testCase, numel(findall(group, 'Type', 'text')), 1);
     metrics = getappdata(group, 'ScientificTextMetrics');
-    verifyEqual(testCase, metrics.subscript_raise_pt, 1);
+    verifyEqual(testCase, metrics.subscript_raise_pt, 2);
     verify_run_angle(testCase, group, 'text', 'v', 'italic');
     verify_run_angle(testCase, group, 'subscript', 'C', 'italic');
     verify_run_angle(testCase, group, 'text', ', s', 'normal');

@@ -35,7 +35,7 @@ for k=1:numel(cases)
     for n=1:numel(metrics.runs)
         run=metrics.runs(n);
         expected=[0 0];
-        if strcmp(run.role,'subscript'), expected=[0 1]; end
+        if strcmp(run.role,'subscript'), expected=[0 2]; end
         verifyEqual(testCase,run.rendered_position_pt-run.native_position_pt,expected,'AbsTol',1e-10);
         verifyEqual(testCase,run.rendered_baseline_pt-run.native_baseline_pt,expected,'AbsTol',1e-10);
         verifyEqual(testCase,run.handle.String,run.text);
@@ -51,12 +51,12 @@ end
 
 function testRotationsAndFixedPointShift(testCase)
 [fig,ax]=fixture; cleanup=onCleanup(@() close(fig)); %#ok<NASGU>
-for size=[8 10]
+for size=[7 8 10]
     for rotation=[0 90 -15 30]
         atom=struct('text','v','subscript','C','superscript','2','font_angle','italic','subscript_angle','italic');
         options=struct('rotation',rotation,'font_size_pt',size);
         [group,metrics]=draw_scientific_text(ax,[100 100],atom,options);
-        expected=[-sind(rotation),cosd(rotation)];
+        expected=2*[-sind(rotation),cosd(rotation)];
         sub=metrics.runs(strcmp({metrics.runs.role},'subscript'));
         verifyEqual(testCase,sub.rendered_position_pt-sub.native_position_pt,expected,'AbsTol',1e-10);
         main=metrics.runs(strcmp({metrics.runs.role},'text'));

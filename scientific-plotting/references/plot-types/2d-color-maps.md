@@ -22,7 +22,9 @@ Lay out each right-side colorbar at the same time as its panel, including tick l
 
 Show matrix cell values when they can be read at publication size. Use light or dark type according to the cell background. In the compact pair, prioritize row and column labels, the missing-value mark, and both colorbars. If the user requires every number and there is insufficient room, report the required width so the user can choose a wider placement or fewer annotations.
 
-## Render from MATLAB
+<a id="render-from-matlab"></a>
+
+## Render with the selected backend
 
 Write a reproducible task adapter that loads the original data and supplies the mappings to the [MATLAB renderer](../../scripts/render_2d_color_maps.m). Pass one panel, or two panels in display order. The following example assumes the task adapter already loaded a rate grid and its verified cell edges.
 
@@ -39,9 +41,23 @@ options.output_prefix = fullfile(output_directory, 'firing_rate');
 files = render_2d_color_maps(rate, options);
 ```
 
+The [Python renderer](../../scripts/render_2d_color_maps.py) accepts one panel dictionary or a sequence of two and an options dictionary. Add the skill’s `scripts/` directory to the task adapter’s import path. Use the same verified input fields, panel order, and one-based scheme palette indices in both languages. This adapter plots the rate grid shown above.
+
+```python
+from render_2d_color_maps import render_2d_color_maps
+
+rate = dict(geometry="grid", scale="numeric", values=rate_hz,
+            x_edges=drive_edges, y_edges=gain_edges,
+            x_label="Input drive (a.u.)", y_label="Coupling gain (a.u.)", color_label="Hz")
+files = render_2d_color_maps(rate, {
+    "placement": "two-column-document-single-column",
+    "output_prefix": output_directory / "firing_rate",
+})
+```
+
 For a matrix, set `geometry = 'matrix'` and supply `row_labels` and `column_labels`. Set `reference` for a numerical diverging scale. For a categorical map, set `scale = 'categorical'` and supply matching `categories.codes`, `categories.labels`, and `categories.colors` or explicit `categories.palette_indices`. Set `width_mm` for an exact figure width or `available_width_mm` for a template limit in `options`. For example, `render_2d_color_maps({rate, weights}, options)` places the verified grid and matrix left to right. Set the matrix's `annotate` field to `'on'` when all cell values are required. Use a display format that retains the precision the comparison needs.
 
-For mathematical titles or labels, supply structured text in `panel.display.title`, `x_label`, `y_label`, or `color_label` using the atoms defined in the [typography reference](../typography.md). Plain labels preserve literal characters such as underscores. Use the following optional panel fields when the source or the task specifies them.
+For mathematical titles or labels, supply structured text in `panel.display.title`, `x_label`, `y_label`, or `color_label` using the atoms defined in the [typography reference](../typography.md). MATLAB uses its measured subscript correction and Python uses native Matplotlib math placement. Plain labels preserve literal characters such as underscores. Use the following optional panel fields when the source or the task specifies them.
 
 | Fields | Meaning |
 | --- | --- |
@@ -55,6 +71,6 @@ Use `options.inkscape` or `options.pdftoppm` when the exporter or PDF rasterizer
 
 ## Export and verify
 
-- Deliver the MATLAB task adapter, the saved SVG, the single-page vector PDF exported from that SVG, and the 600 dpi PNG preview rendered from the PDF. The renderer uses Inkscape for SVG-to-PDF export and Poppler's `pdftoppm` for PDF rasterization. The paths are returned in `files.svg`, `files.pdf`, and `files.preview`.
+- Deliver the task adapter for the selected backend, the saved SVG, the single-page vector PDF exported from that SVG, and the 600 dpi PNG preview rendered from the PDF. The renderer uses Inkscape for SVG-to-PDF export and Poppler's `pdftoppm` for PDF rasterization. The MATLAB result uses structure fields and the Python result uses dictionary keys named `svg`, `pdf`, and `preview`.
 - Compare grid dimensions, orientation, edge coordinates, and outermost cells with the source. For a matrix, spot-check an off-diagonal pair in both directions and inspect any missing and zero-valued cells. Check numeric endpoint and reference colors or verify every category label against its band. Inspect dense grids at enough magnification to distinguish adjacent samples.
 - Verify the physical SVG and PDF sizes, one PDF page, vector data and colorbars, live text, and embedded fonts. Inspect the PDF-derived proof for edge seams, clipping, overlaps, and contrast. Check readability at the native manuscript placement and report the final width and height in millimeters, the color mapping, and any annotation choices.

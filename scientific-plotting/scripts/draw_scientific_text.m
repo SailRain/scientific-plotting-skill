@@ -9,7 +9,7 @@ function [group, metrics] = draw_scientific_text(ax, anchor_pt, atoms, options)
 %
 %   OPTIONS fields: font_name ('Times New Roman'), font_size_pt (8), color
 %   ([0 0 0]), rotation (0), horizontal_alignment ('left'),
-%   vertical_alignment ('baseline'), subscript_raise_pt (1), and tag ('').
+%   vertical_alignment ('baseline'), subscript_raise_pt (2), and tag ('').
 %   Only declared subscripts move, along the label's local upward direction.
 %   Native text positions, styles, and sizes are measured in an isolated SVG.
 %   Outlined SVG glyphs require complete translation-only registration against
@@ -43,13 +43,8 @@ old_figure = get(groot, 'CurrentFigure');
 temporary_dir = tempname(tempdir);
 mkdir(temporary_dir);
 cleanup = onCleanup(@() clean_probe(temporary_dir, old_figure)); %#ok<NASGU>
-probe = figure('Visible','off', 'HandleVisibility','off', 'Units','points', ...
-    'Position',[50 50 figure_size_pt], 'Color','w', 'InvertHardcopy','off');
+[probe, probe_axes] = new_probe(figure_size_pt, axes_position_pt);
 probe_cleanup = onCleanup(@() close_if_valid(probe)); %#ok<NASGU>
-% Recreate the actual canvas and axes geometry. Screen and export rounding
-% depend on physical anchors, so no normalized or enlarged calibration is used.
-probe_axes = axes('Parent',probe, 'Units','points', 'Position',axes_position_pt, ...
-    'Visible','off', 'XLim',[0 1], 'YLim',[0 1]);
 native = text('Parent',probe_axes, 'Units','points', ...
     'Position',[anchor_pt 0], 'String',native_tex, ...
     'FontUnits','points', 'FontName',options.font_name, ...
@@ -59,8 +54,6 @@ native = text('Parent',probe_axes, 'Units','points', ...
     'Clipping','off');
 drawnow;
 native_extent = native.Extent;
-set(probe, 'PaperUnits','points', 'PaperSize',figure_size_pt, ...
-    'PaperPosition',[0 0 figure_size_pt], 'PaperPositionMode','manual');
 native_file = fullfile(temporary_dir, 'native.svg');
 print(probe, native_file, '-dsvg');
 native_measurements = read_svg_runs(native_file, runs, figure_size_pt, axes_position_pt);
@@ -72,7 +65,7 @@ if any(outlined)
     % exactly, proving that the measured style reproduces the original glyphs.
     native.String=style_tex;
     style_file=fullfile(temporary_dir,'style.svg');
-    print(probe,style_file,'-dsvg');
+    print(probe, style_file, '-dsvg');
     style_runs=runs;
     for k=1:numel(style_runs), style_runs(k).text='Ag'; end
     styles=read_svg_runs(style_file,style_runs,figure_size_pt,axes_position_pt);
@@ -86,7 +79,11 @@ if any(outlined)
     end
 end
 
-delete(native);
+% print can resize its hidden window by a fraction of a point on HiDPI
+% displays. Calibrate standalone runs in a fresh copy of the source geometry.
+close(probe);
+[probe, probe_axes] = new_probe(figure_size_pt, axes_position_pt);
+standalone_cleanup = onCleanup(@() close_if_valid(probe)); %#ok<NASGU>
 standalone = gobjects(numel(runs),1);
 for k = 1:numel(runs)
     measured = native_measurements(k);
@@ -181,7 +178,7 @@ if ~isstruct(options) || ~isscalar(options)
 end
 defaults = struct('font_name','Times New Roman', 'font_size_pt',8, ...
     'color',[0 0 0], 'rotation',0, 'horizontal_alignment','left', ...
-    'vertical_alignment','baseline', 'subscript_raise_pt',1, 'tag','');
+    'vertical_alignment','baseline', 'subscript_raise_pt',2, 'tag','');
 unknown = setdiff(fieldnames(options), fieldnames(defaults));
 if ~isempty(unknown)
     error('ScientificText:InvalidOptions', 'Unsupported option: %s.', unknown{1});
@@ -286,6 +283,17 @@ if ~ischar(value) || (~isempty(value) && ~isrow(value))
     error('ScientificText:InvalidText', '%s must be a character row or scalar string.',name);
 end
 text_value=value;
+end
+
+function [probe, probe_axes] = new_probe(figure_size_pt, axes_position_pt)
+probe = figure('Visible','off', 'HandleVisibility','off', 'Units','points', ...
+    'Position',[50 50 figure_size_pt], 'Color','w', 'InvertHardcopy','off');
+% Recreate the actual canvas and axes geometry. Screen and export rounding
+% depend on physical anchors, so no normalized or enlarged calibration is used.
+probe_axes = axes('Parent',probe, 'Units','points', 'Position',axes_position_pt, ...
+    'Visible','off', 'XLim',[0 1], 'YLim',[0 1]);
+set(probe, 'PaperUnits','points', 'PaperSize',figure_size_pt, ...
+    'PaperPosition',[0 0 figure_size_pt], 'PaperPositionMode','manual');
 end
 
 function [figure_size, axes_position] = physical_geometry(fig, ax)

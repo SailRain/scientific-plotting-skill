@@ -1,15 +1,15 @@
 # Slice Plots
 
-Use this workflow to render existing two-dimensional discrete categorical planes as sheared slices. Bifurcation maps and basins of attraction are examples. For a flat map of the same parameter grid, use [2D Color Maps](2d-color-maps.md). Also apply the [scientific plotting workflow](../../SKILL.md) and the selected placement file. This plot type includes a [placement-aware renderer](../../scripts/render_slice_plots.m), a [synthetic demo](../../scripts/demo_bifurcation_slices.m), and a [three-slice preview](../../assets/default-three-slice-preview.png).
+Use this workflow to render existing two-dimensional discrete categorical planes as sheared slices. Bifurcation maps and basins of attraction are examples. For a flat map of the same parameter grid, use [2D Color Maps](2d-color-maps.md). Also apply the [scientific plotting workflow](../../SKILL.md) and the selected placement file. This plot type provides placement-aware renderers for [MATLAB](../../scripts/render_slice_plots.m) and [Python](../../scripts/render_slice_plots.py), a [synthetic MATLAB demo](../../scripts/demo_bifurcation_slices.m), and a [three-slice preview](../../assets/default-three-slice-preview.png).
 
-The current workflow focuses on faithfully displaying existing data. Do not run simulations, reclassify data, design classification criteria, or infer dynamical mechanisms. The compatibility target is MATLAB R2020a or later. The renderer selects a full-canvas export backend for the installed release, as described in Section 8; this target does not imply that every release has been tested. See the repository README for the releases actually tested.
+The current workflow focuses on faithfully displaying existing data. Do not run simulations, reclassify data, design classification criteria, or infer dynamical mechanisms. The MATLAB compatibility target is R2020a or later. The MATLAB renderer selects a full-canvas export backend for the installed release, as described in Section 8; this target does not imply that every release has been tested. See the repository README for the releases actually tested.
 
 ## 1. Data Sources and Applicability
 
-- Inspect the user-specified MAT files, metadata, and applicable existing programs first. Do not infer categories, fields, units, parameters, figure count, or grids from reference examples.
-- The current renderer supports numeric category codes and one shared discrete colorbar. Separate colorbars, continuous numerical planes, RGB images, legends, or missing-value masks require selecting or extending the implementation for the specific task. Do not treat each continuous value as a category or infer classifications from RGB colors.
-- Write a small data-adaptation entry point in the user's working directory and save results to an explicit output directory. Treat the original MAT files as read-only. Do not write real data or generated results into the skill directory, and preserve applicable existing program interfaces.
-- Before running, load only this skill's `scripts` directory or one explicitly selected tool directory, and verify the resolved path with `which render_slice_plots`.
+- Inspect the user-specified data files, metadata, and applicable existing programs first. Do not infer categories, fields, units, parameters, figure count, or grids from reference examples.
+- Both renderers support numeric category codes and one shared discrete colorbar. Separate colorbars, continuous numerical planes, RGB images, legends, or missing-value masks require selecting or extending the implementation for the specific task. Do not treat each continuous value as a category or infer classifications from RGB colors.
+- Write a small data-adaptation entry point in the user's working directory and save results to an explicit output directory. Treat the original data files as read-only. Do not write real data or generated results into the skill directory, and preserve applicable existing program interfaces.
+- Before running, load only this skill's `scripts` directory or one explicitly selected tool directory, and verify the resolved path with MATLAB's `which render_slice_plots` or the Python module's `__file__`.
 
 ## 2. Verify Data and Display Semantics
 
@@ -20,13 +20,27 @@ The current workflow focuses on faithfully displaying existing data. Do not run 
 5. Perform coordinate conversions in the adapter. Slices may use different grid sizes and nonuniform sampling; each axis must have at least two finite, strictly increasing points. After confirming orientation, reverse descending coordinates together with the corresponding matrix rows or columns; do not sort only the coordinate vectors.
 6. Before plotting, check required fields, matrix dimensions, and category-code coverage. The renderer rejects NaN, Inf, and codes absent from the category table. To display missing data, verify its meaning first, then explicitly configure a separate category or extend mask handling; do not fold it into an arbitrary existing category.
 
-## 3. MATLAB Interface
+<a id="3-matlab-interface"></a>
+
+## 3. Renderer Interfaces
 
 ```matlab
 [fig, ax, cb] = render_slice_plots(slices, categories, placement, available_width_mm, options);
 ```
 
-`slices` is a nonempty struct vector whose elements contain:
+The [Python renderer](../../scripts/render_slice_plots.py) takes the same four data and placement arguments and an optional options dictionary. Put the skill's `scripts` directory on the task script's import path.
+
+```python
+from render_slice_plots import render_slice_plots
+
+fig, ax, cb = render_slice_plots(
+    slices, categories, "two-column-document-single-column",
+    options={"x_label": "Input drive", "y_label": "Gain",
+             "output_prefix": output_dir / "parameter_slices"},
+)
+```
+
+`slices` is a nonempty MATLAB struct vector or Python sequence of dictionaries with these fields:
 
 | Field | Contents |
 |---|---|
@@ -36,13 +50,13 @@ The current workflow focuses on faithfully displaying existing data. Do not run 
 | `source_file` | Optional source path for traceability |
 | `metadata` | Optional scalar struct recording unit conversions, parameters, or source information |
 
-`categories` is a scalar struct:
+`categories` is a scalar struct or dictionary:
 
 - `codes`: a vector of unique numeric codes, which may be nonconsecutive;
 - `labels`: display labels with the same length as the code vector;
 - `colors`: an `N×3` RGB table in the same order as the codes.
 
-`placement` is the base name of the selected placement file without `.md`: `one-column-document-full-width`, `two-column-document-single-column`, or `two-column-document-spanning`. Supply the available width for the entire canvas in millimeters. For `two-column-document-single-column`, omit the width or pass `[]` to use `89 mm`. Supply the actual available width for either other placement. `options` is optional.
+`placement` is the base name of the selected placement file without `.md`: `one-column-document-full-width`, `two-column-document-single-column`, or `two-column-document-spanning`. Supply the available width for the entire canvas in millimeters. For `two-column-document-single-column`, omit the width or pass `[]` (MATLAB) or `None` (Python) to use `89 mm`. Supply the actual available width for either other placement. `options` is optional.
 
 The returned `fig` is an editable figure, `ax` is one shared physical drawing axis containing all slices, and `cb` is the shared colorbar. Established MATLAB scripts can also call `render_bifurcation_slices(slices, categories, options)` directly for manual layout. Both entry points use the same default slice dimensions.
 
@@ -50,7 +64,7 @@ The returned `fig` is an editable figure, `ax` is one shared physical drawing ax
 
 - Determine category counts, names, and order from the user's requirements and verified data. Do not prescribe specific categories or a maximum period. Resolve colors through the [shared color-scheme rules](../color-schemes.md): preserve explicit user colors and confirmed mappings; otherwise, select distinguishable colors from the selected scheme, with SailRain as the default. Do not require the first N colors or match scheme provenance labels to data categories. Record the selected palette indices and actual RGB values against the confirmed category display order.
 - The colorbar may retain the complete verified category definition or list only the categories actually present in the current data. When the user does not specify, retain complete category metadata if available to support comparison; otherwise, use the verified categories actually present. Both approaches must cover every plotted sample.
-- `codes`, `labels`, and `colors` correspond one to one, with their order determining the colorbar order from bottom to top. The renderer explicitly maps original codes to `1:N`, using `CLim = [0.5, N+0.5]` and `Ticks = 1:N` to align labels with the centers of color blocks.
+- `codes`, `labels`, and `colors` correspond one to one, with their order determining the colorbar order from bottom to top. MATLAB assigns consecutive display indices from 1 to N, and Python uses 0 through N−1. Both place the colorbar boundaries half an index from the centers and retain the category order and source codes in the adapter.
 - When the user specifies display aliases, retain source names for data verification and change only `labels`. Reorder codes, labels, and colors together.
 - A shared colorbar is appropriate only when category semantics and color mappings are consistent across slices. Equivalent meanings with different codes may be explicitly mapped in the adapter. Do not force different meanings into one definition to share a colorbar.
 - By default, place the colorbar on the right, center labels on the color blocks, omit short tick marks, and fix `AxisLocation = 'out'`. For many categories or long labels, increase colorbar space, margins, or canvas height without reducing the default font size.
@@ -69,7 +83,7 @@ The adapter selects colors and passes the explicit RGB array to the renderer. Th
 
 ## 5. Complete Cells and Slice Rendering
 
-- Render discrete categories as flat colored cells without interpolation, smoothing, or downsampling. The renderer uses `surface`, `FaceColor = 'flat'`, and `EdgeColor = 'none'`, converting `ny×nx` samples to `(ny+1)×(nx+1)` vertices so that every sample has its own colored face and the last row and column are retained.
+- Render discrete categories as flat colored cells without interpolation, smoothing, or downsampling. MATLAB uses flat, edgeless surfaces and Python uses flat, edgeless `pcolormesh` cells. Both convert `ny×nx` samples to `(ny+1)×(nx+1)` vertices so that every sample has its own colored face and the last row and column are retained.
 - Place cell boundaries at the midpoints between adjacent coordinate samples, with the outermost boundaries stopping at the original coordinate endpoints. Generate sheared slices with a two-dimensional affine shear; configure coordinate ranges separately from physical geometry.
 - When display ranges are unspecified, use the exact endpoints of the union of coordinates across all slices. Do not apply the `3%` padding used for line plots. Explicit ranges may be larger but must not silently crop any slice samples.
 - By default, generate panel labels such as `(a)` and `(b)` in input order. Place them above the slices together with any optional slice parameter text, rotated to match the shear angle. Continue with labels such as `(aa)` after 26 slices.
@@ -81,7 +95,7 @@ The [one-column](../placements/one-column-document-full-width.md), [nonspanning 
 
 Confirm that the slices use the same horizontal variable meaning, units, scale, display range, and ticks before setting `options.x_text_mode = 'bottom-per-column'`. This mode shows the horizontal tick labels and axis label on the lowest occupied slice in each column, including the slice above an empty position in the last row. Each slice retains its horizontal tick marks. Use the default `each-slice` to draw full horizontal text on every slice when sharing has not been confirmed. The vertical label and tick text appear on the leftmost slice of each row.
 
-`options` is a scalar struct. Omitted fields use defaults or are resolved by the placement-aware renderer. Unknown fields produce an error. Common fields are:
+`options` is a MATLAB struct or Python dictionary. Omitted fields use defaults or are resolved by the placement-aware renderer. Unknown fields produce an error. Common fields are:
 
 | Field | Purpose |
 |---|---|
@@ -97,13 +111,15 @@ Confirm that the slices use the same horizontal variable meaning, units, scale, 
 | `font_name`, `font_size_pt` | Font and font size; defaults follow the main workflow |
 | `panel_labels` | Panel-label list; empty values generate labels automatically in input order |
 | `text_layouts` | Optional explicit scientific text layouts for selected labels; see below |
-| `title_interpreter`, `label_interpreter` | `none` or `tex` |
+| `title_interpreter`, `label_interpreter` (MATLAB) | `none` or `tex`. Python uses literal strings or explicit `text_layouts` entries |
 | `x_label_offset_mm`, `y_label_offset_mm`, `x_tick_offset_mm`, `y_tick_offset_mm`, `title_offset_mm`, `tick_length_mm` | Independent millimeter offsets for horizontal and vertical labels, tick text, titles, and tick marks |
 | `border_color`, `line_width_pt` | Parallelogram border color and line width |
 | `output_prefix` | Output path and filename without an extension; an empty value creates a figure only |
-| `formats`, `resolution` | `fig`, `png`, and export resolution |
-| `export_backend` | `auto` (default), `exportgraphics`, or `print`; selects full-canvas PNG export as described in Section 8 |
-| `visible`, `preview_width_px` | Figure visibility and optional preview width |
+| `resolution` | PNG export resolution, 600 dpi by default |
+| `formats` (MATLAB) | `fig`, `png`, or both |
+| `export_backend` (MATLAB) | `auto` (default), `exportgraphics`, or `print`; selects full-canvas PNG export as described in Section 8 |
+| `preview_width_px` | Optional preview width in pixels |
+| `visible`, `figure_name` (MATLAB) | MATLAB figure visibility and window name |
 
 The placement-aware renderer treats specified gaps and margins as minimums. Explicit `figure_mm` and `colorbar_mm` values are fixed and must fit the plot, text, and available width.
 
@@ -111,17 +127,17 @@ Keep the configured slice dimensions, typography, and labels when resolving fit.
 
 ### Explicit Scientific Text Layouts
 
-Apply the [shared typography rules](../typography.md) to all displayed mathematics, including the fixed 1 pt upward shift of subscripts. The adapter must supply structured mathematical content to the shared [text compositor](../../scripts/draw_scientific_text.m) through `options.text_layouts`; the renderer does not infer subscripts from an underscore, category name, filename, or arbitrary TeX string. Existing string inputs and the renderer signature remain supported. Empty layouts retain the original string display, so adapters must explicitly configure any mathematical subscripts in those labels.
+Apply the [shared typography rules](../typography.md) to all displayed mathematics, using declared mathematical fragments in `text_layouts`. The [MATLAB compositor](../../scripts/draw_scientific_text.m) raises subscripts by 2 pt relative to native placement. Python uses Matplotlib's native math layout and performs no subsequent baseline adjustment. Ordinary underscores remain literal in Python labels. Existing string inputs and the renderer signature remain supported. Empty layouts retain the original string display, so adapters must explicitly configure any mathematical subscripts in those labels.
 
-`text_layouts` is an optional scalar struct with only the following fields:
+`text_layouts` is an optional MATLAB struct or Python dictionary with the following fields:
 
 | Field | Value |
 | --- | --- |
 | `x_label`, `y_label` | A scientific text atom vector, used for each displayed label on that coordinate; empty means the original string |
 | `panel_labels`, `slice_titles` | Cell vectors with one entry per slice; each nonempty entry is an atom vector, and an empty entry retains the original panel label or title |
-| `category_labels` | A cell vector with one entry per category in the verified code/display order; empty entries retain the original colorbar label |
+| `category_labels` | One entry per category in the verified code/display order; empty entries retain the original colorbar label |
 
-An atom has a literal `text` field and optional `subscript`, `superscript`, font-angle, and point-size fields described in the typography reference. The compositor measures the same native expression, retains its font sizes and body/superscript positions, and moves only declared subscripts by 1 pt in the label's local upward direction. This applies equally to sheared horizontal labels, 90-degree vertical labels, titles, and category labels. Do not replace text with Unicode subscript glyphs or raster images.
+An atom has a literal `text` field and optional `subscript`, `superscript`, font-angle, and point-size fields described in the typography reference. The MATLAB compositor measures the native expression and moves each subscript in the label's local upward direction. Python accepts lists of atom dictionaries through the [shared math label formatter](../../scripts/scientific_plotting.py). Its bundled formatter uses native script sizing; explicit per-run sizes require a task-specific native math layout. This applies equally to sheared horizontal labels, 90-degree vertical labels, titles, and category labels. Do not replace text with Unicode subscript glyphs or raster images.
 
 For example, after verifying that the coordinate is `v_C` and its unit is `s` to the power of mathematical minus one, prepare its displayed form explicitly:
 
@@ -173,19 +189,21 @@ output_dir = tempname(tempdir);
 [fig, ax, cb] = demo_bifurcation_slices(3, output_dir);
 ```
 
+The Python adapter can read the same verified fields with an appropriate MAT reader, or load NumPy arrays from other data formats. Set `x_text_mode="bottom-per-column"` only after confirming that horizontal semantics match. Keep the task's plotting script and the shared category mapping reproducible. When extending or saving a returned Matplotlib figure, wrap the subsequent drawing and export in the same `plotting_style` context.
+
 By default, the demo draws five small synthetic categorical planes within an `89 mm` example column and displays horizontal text on the lowest occupied slice in each column. It loads SailRain and selects categorical palette rows `[1, 2, 12]` for the gray, bright cyan, and magenta colors of the bundled preview. The slice count and output directory may also be specified. When no output directory is provided, it creates a unique directory under MATLAB's `tempdir`, outside the installed skill directory, and reports that path. An explicitly supplied output directory is used as provided. The synthetic inputs illustrate the plotting interface and layout.
 
 ## 8. Export, Acceptance Checks, and Reporting
 
-- When `output_prefix` is empty, create a figure only. Otherwise, the default exports are an editable FIG and a native MATLAB `600 dpi` PNG. The current renderer supports only `fig`, `png`, or both. This plot type does not require a PDF, and its PNG does not originate from a PDF.
+- Deliver the task's runnable `.m` or `.py` script. Both renderers create a figure when `output_prefix` is empty. With a prefix, both export a native 600 dpi PNG directly from the figure. MATLAB also provides editable FIG by default and accepts `formats` to select FIG, PNG, or both. Python has no FIG dependency.
 - Export at the resolved canvas width and height with a white background. Optional `preview_width_px` generates a lower-resolution copy with the same physical dimensions. Use the full-resolution PNG for acceptance.
-- `export_backend = 'auto'` uses `exportgraphics` with explicit dimensions and padding on R2025a or later, and full-canvas `print` export on R2020a–R2024b. `export_backend = 'print'` explicitly selects the compatibility path, including on newer releases. `export_backend = 'exportgraphics'` requires R2025a or later because older releases lack the required sizing controls. The main PNG and optional preview use the same selected backend. The `print` path explicitly sets `PaperUnits`, `PaperSize`, `PaperPosition`, and `PaperPositionMode` to preserve the configured canvas; it does not substitute tight cropping for physical dimensions.
+- In MATLAB, `export_backend = 'auto'` uses `exportgraphics` with explicit dimensions and padding on R2025a or later, and full-canvas `print` export on R2020a–R2024b. `export_backend = 'print'` explicitly selects the compatibility path, including on newer releases. `export_backend = 'exportgraphics'` requires R2025a or later because older releases lack the required sizing controls. The main PNG and optional preview use the same selected backend. The `print` path explicitly sets `PaperUnits`, `PaperSize`, `PaperPosition`, and `PaperPositionMode` to preserve the configured canvas; it does not substitute tight cropping for physical dimensions.
 - Check file order, sources, matrix orientation, original-code-to-display-index mappings, and all samples, with particular attention to nonuniform grids and the last row and column. Invalid codes, incorrect dimensions, and cropping display ranges must produce explicit errors.
 - Verify category names, aliases, colors, order, and alignment with colorbar centers. Do not validate real data against the example category table.
-- Check consistency between exported pixels, physical dimensions, and DPI, allowing small differences from integer DPI and pixel rounding. Reopen the FIG to confirm that slices, text, and the colorbar remain editable.
+- Check consistency between exported pixels, physical dimensions, and DPI, allowing small differences from integer DPI and pixel rounding. For MATLAB, reopen the FIG to confirm that slices, text, and the colorbar remain editable.
 - Check the native canvas against the available width and the displayed slice dimensions against the configured geometry within `0.1 mm`. Verify the selected layout, including the placement of horizontal axis text in a partial final row.
-- Inspect the high-resolution PNG and reopened FIG for clipped or overlapping text, the longest colorbar labels, boundary samples, and spacing between rows. Adjust any issues, then export and inspect again.
-- For structured labels, verify the 1 pt local upward subscript correction against the native expression while keeping main text and superscripts unchanged. Check sheared and vertical labels, combined panel/title text, colorbar centers, original label/code metadata, and editability after reopening the FIG. Literal underscores and ordinary hyphens must remain literal when configured that way.
+- Inspect the high-resolution PNG and, for MATLAB, the reopened FIG for clipped or overlapping text, the longest colorbar labels, boundary samples, and spacing between rows. Adjust any issues, then export and inspect again.
+- For structured labels, verify MATLAB's 2 pt local upward correction or Matplotlib's native placement against the corresponding native expression. Main text and superscripts retain their positions. Check sheared and vertical labels, combined panel/title text, colorbar centers, original label/code metadata, and MATLAB editability after reopening the FIG. Literal underscores and ordinary hyphens must remain literal when configured that way.
 - When modifying the general renderer, cover single-slice, three-slice, multirow, different-grid, and custom-category cases. When changing only the layout or adapter entry point, run the relevant checks. Provide program and output links, and distinguish plotting checks from numerical verification of dynamics.
 
 The [synthetic three-slice preview](../../assets/default-three-slice-preview.png) shows the demo's example column layout and example category names, codes, and colors.
