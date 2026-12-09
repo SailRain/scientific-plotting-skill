@@ -74,4 +74,4 @@ Applies to the [one-dimensional bifurcation and Lyapunov exponent comparison wor
 
 ## 7. Scientific Diagrams
 
-For [Scientific Diagrams](../plot-types/scientific-diagrams.md), use the requested figure width if supplied. Otherwise use the full text width of the one-column document from the manuscript or a confirmed configuration. Ask for the width if it is unknown. Derive the height from the labeled elements, connection paths, and margins unless the user specifies it. Arrange the diagram at its native text size and check the entire SVG against the available space. Report a fit conflict if the diagram still requires more space after reflow.
+Use the full text width of the one-column document as the available space when known. Apply the [diagram canvas sizing rules](../plot-types/scientific-diagrams.md#size-the-canvas) to set the figure dimensions.

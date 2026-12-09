@@ -1,6 +1,6 @@
 # Spanning Placement in a Two-Column Document
 
-This file applies to figures spanning both columns in a two-column document. Pure time-series plots, independent coordinate plots, bifurcation and Lyapunov exponent comparisons, and Slice Plots have the scoped presets below. Scientific Diagrams use the document's actual spanning width. Other plot types have no default physical dimensions. Do not use the canvas or any coordinate positions from the full-width placement for a one-column document as defaults for this placement.
+This file applies to figures spanning both columns in a two-column document. Pure time-series plots, independent coordinate plots, bifurcation and Lyapunov exponent comparisons, and Slice Plots have the scoped presets below. Section 7 covers sizing for Scientific Diagrams. Other plot types have no default physical dimensions. Do not use the canvas or any coordinate positions from the full-width placement for a one-column document as defaults for this placement.
 
 Pure time-series plots, independent coordinate plots, and bifurcation and Lyapunov exponent comparisons use the `65 mm` default frame widths below. This placement has no automatic `60 mm` fallback when a canvas is too wide. An explicit user width of `60 mm` or another value still overrides the corresponding default.
 
@@ -60,4 +60,4 @@ Ask only about fields that remain undetermined and affect the layout. When the u
 
 ## 7. Scientific Diagrams
 
-For [Scientific Diagrams](../plot-types/scientific-diagrams.md), use the requested figure width if supplied. Otherwise use the manuscript's full text width across both columns, including the gutter, or the confirmed width for that placement. Ask for the width if it is unknown. Derive the height from the labeled elements, connection paths, and margins unless the user specifies it. Arrange the diagram at its native text size and check the entire SVG against the available space. Report a fit conflict if the diagram still requires more space after reflow.
+Use the text width across both columns, including the gutter, as the available space when known. Apply the [diagram canvas sizing rules](../plot-types/scientific-diagrams.md#size-the-canvas) to set the figure dimensions.

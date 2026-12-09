@@ -1,6 +1,6 @@
 # Single-Column Placement in a Two-Column Document
 
-This file applies to figures that occupy one column in a two-column document without spanning both columns. Exact dimensions or complete coordinate positions provided by the user take precedence over the corresponding defaults in this file. The presets below cover pure time series, independent coordinate plots, bifurcation and Lyapunov exponent comparisons, and Slice Plots. Scientific Diagrams use the document's actual column width. For other plot types, obtain the missing dimensions for this placement.
+This file applies to figures that occupy one column in a two-column document without spanning both columns. Exact dimensions or complete coordinate positions provided by the user take precedence over the corresponding defaults in this file. The presets below cover pure time series, independent coordinate plots, bifurcation and Lyapunov exponent comparisons, and Slice Plots. Section 9 covers sizing for Scientific Diagrams. For other plot types, obtain the missing dimensions for this placement.
 
 ## 1. Pure Time-Series Plots
 
@@ -83,4 +83,4 @@ Ask only about fields that remain undetermined and affect the layout. When the u
 
 ## 9. Scientific Diagrams
 
-For [Scientific Diagrams](../plot-types/scientific-diagrams.md), use the requested figure width if supplied. Otherwise use the width of one column in the two-column document from the manuscript or a confirmed configuration. Ask for the width if it is unknown. Derive the height from the labeled elements, connection paths, and margins unless the user specifies it. Arrange the diagram at its native text size and check the entire SVG against the available space. Report a fit conflict if the diagram still requires more space after reflow.
+Use the width of one article column as the available space when known. Apply the [diagram canvas sizing rules](../plot-types/scientific-diagrams.md#size-the-canvas) to set the figure dimensions.

@@ -20,10 +20,10 @@ For each task, determine the plot type first, then the final placement, and read
    - For flowcharts and explanatory schematics, draw the editable SVG directly using this skill's [Scientific Diagrams reference](references/plot-types/scientific-diagrams.md) and the supplied steps, components, or relationships. Inspect the saved SVG and export the PDF directly within this workflow. Select a quantitative route above when the requested figure plots numerical or categorical data.
 2. **Placement**
    - When the user explicitly specifies a placement, read the corresponding file.
-   - When no placement is specified, default to [full width in a one-column document](references/placements/one-column-document-full-width.md).
+   - When no placement is specified, default to [full width in a one-column document](references/placements/one-column-document-full-width.md). For Scientific Diagrams, confirm the placement only if that choice affects the composition or legibility.
    - For a figure occupying one column in a two-column document, read [one column in a two-column document](references/placements/two-column-document-single-column.md).
    - For a figure spanning both columns in a two-column document, read [spanning both columns in a two-column document](references/placements/two-column-document-spanning.md).
-3. Physical dimensions explicitly provided in the user's current request override the corresponding default fields in the placement file; fields without overrides retain their existing presets. If the selected placement has no default dimensions, confirm the missing dimensions. Do not borrow values from another placement.
+3. Physical dimensions explicitly provided in the user's current request override the corresponding default fields in the placement file; fields without overrides retain their existing presets. For Scientific Diagrams, [size unspecified dimensions from the drawing](references/plot-types/scientific-diagrams.md#size-the-canvas). For other plot types, confirm missing dimensions if the selected placement has no default dimensions. Do not borrow values from another placement.
 
 Color schemes are shared configuration across these two dimensions. Read the [color-scheme reference](references/color-schemes.md) when selecting curve, category, or diagram role colors. Use the selected scheme, or SailRain by default, unless explicit user colors or a confirmed task configuration override it. A scheme changes colors only; it does not change typography, geometry, colorbar placement, or export requirements.
 

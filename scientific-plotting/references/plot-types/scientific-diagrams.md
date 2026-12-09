@@ -13,6 +13,13 @@ Draw an editable flowchart, architecture diagram, or explanatory illustration fr
 - Place labels at final publication size while arranging the drawing. Keep port locations and arrowheads clear of text, route around unrelated structures, and minimize ambiguous crossings. Give elements at the same level with the same role a consistent style. Use local lightness contrast, stroke weight, or white space to draw attention to a focal structure. For example, accent the thalamus while keeping the surrounding brain contours recognizable and preserving their relative proportions. Use the [shared colors](../color-schemes.md) for task-defined roles and pair meaningful colors with labels, line styles, or shapes.
 - When a schematic accompanies a quantitative result, link the relevant feature and data panel with a consistent variable name, symbol, or panel reference. For example, label a circuit node $V_m$ and its membrane potential trace $V_m(t)$. Prepare the data panel separately, using the supplied data and the existing rules for its quantitative plot type. If the source describes only the circuit, the schematic stands on its own.
 
+## Size the canvas
+
+- Use each explicitly requested figure dimension for both the SVG page and the exported PDF. For example, “make it 170 mm wide” sets the page width. If only the width is specified, derive the height from the drawing.
+- Lay out the artwork and labels at their final publication size. Set each unspecified page dimension from the full extent of the artwork, text, leaders, and arrowheads, with enough margin to keep them clear of the page edge.
+- Treat the space available at the selected placement as an upper limit. Use the width from the manuscript, template, or confirmed instructions when available. A compact drawing can occupy less than the available width. If the column width is unknown and the diagram is clearly readable in a single column, proceed at its natural size. A brain section with a single thalamus callout is one example.
+- If the drawing exceeds a known limit, first adjust spacing or wrap labels while preserving the final font size and reading order. Ask about placement only when the remaining choice affects the composition or legibility. For example, if a five-stage flowchart fits across two columns in one row but fitting it into one column would change the reading order, describe the two layouts and ask which the user needs.
+
 ## Build the editable SVG
 
 1. Set the root SVG namespace, physical `width` and `height` in millimeters, and a matching `viewBox`. A convenient coordinate system makes the viewBox width and height equal to the physical dimensions converted to points (`mm × 72 / 25.4`). In that coordinate system use `font-size="8"` for 8 pt text and unitless point values for geometry. Keep parent scale transforms out of type and stroke measurements, or account for them explicitly.
@@ -20,7 +27,7 @@ Draw an editable flowchart, architecture diagram, or explanatory illustration fr
 3. Give major groups and important paths unique, readable IDs. Mark top-level groups with both `inkscape:groupmode="layer"` and `i:layer="yes"` using the namespaces below. Set `inkscape:label` and `data-name` to the human-readable name. These attributes identify the layers in Inkscape and Illustrator.
 4. Write actual `<text>` and, for mixed styling, `<tspan>` elements. Use [shared typography](../typography.md) for mathematical signs, baselines, and italics. Use native paths, circles, polygons, and other vector primitives for the drawing. Keep connectors separately selectable, with their arrowheads attached or grouped. Keep the file self-contained. Rendering from an embedded screenshot or outlining every glyph loses the requested editability.
 
-This fragment places a step and its live label inside a layer. The root dimensions are an example of the point-based coordinate system. Size the actual page to the selected placement.
+This fragment places a step and its live label inside a layer. The root dimensions illustrate the point-based coordinate system.
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg"
@@ -52,7 +59,7 @@ Open the [research flowchart](../../assets/examples/research_flowchart.svg) to i
   ```
 
 - Inspect the saved SVG source. Check that layer names describe their contents, IDs are unique, and local references resolve. Follow the group hierarchy to confirm that each component owns the parts that should move together, including its labels. Verify that labels use `<text>` (with `<tspan>` as needed) and that contours and connectors are individually selectable native vector elements.
-- Confirm a single PDF page, its physical dimensions (within `0.1 mm` of explicit targets), vector paths, and fonts. Inspect the actual PDF fonts and objects, then inspect a rendering from that PDF at 600 dpi or higher. Trace every branch and callout, compare the SVG and PDF, and check line ends, glyphs, clipping, overlaps, and legibility at intended size. Correct the master and regenerate the PDF if a change is needed. Report source mappings, placement, overrides, output paths, and checks completed.
+- Confirm a single PDF page, its physical dimensions (within `0.1 mm` of explicit targets), vector paths, and fonts. Inspect the actual PDF fonts and objects, then inspect a rendering from that PDF at 600 dpi or higher. Trace every branch and callout, compare the SVG and PDF, and check line ends, glyphs, clipping, overlaps, and legibility at intended size. Correct the master and regenerate the PDF if a change is needed. Report the final page width and height in millimeters along with source mappings, placement, overrides, output paths, and checks completed.
 
 ### Editor compatibility checks
 
