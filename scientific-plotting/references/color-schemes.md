@@ -33,7 +33,9 @@ An explicit panel ramp takes precedence over the selected scheme. For a flat cat
 
 ### Scientific Diagrams
 
-Use a white canvas with dark text and connectors by default. If color distinguishes confirmed stages, components, or groups, select a small distinguishable subset of the scheme's `categorical_colors` directly from the JSON definition. Apply each color consistently to that role and record the mapping. Preserve user-specified colors. Pair meaningful colors with labels, shapes, or line styles so that the relationships also read in grayscale.
+For a [circuit schematic](plot-types/circuit-schematics.md#connect-layer-and-color-the-circuit), use black ink on white. A supplied circuit reference establishes colors by object, and explicit user instructions override those assignments for the named objects.
+
+For other diagrams, use a white canvas with dark text and connectors by default. If color distinguishes confirmed stages, components, or groups, select a small distinguishable subset of the scheme's `categorical_colors` directly from the JSON definition. Apply each color consistently to that role and record the mapping. Preserve user-specified colors. Pair meaningful colors with labels, shapes, or line styles so that the relationships also read in grayscale.
 
 ### Waveforms
 

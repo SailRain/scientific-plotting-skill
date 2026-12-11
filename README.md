@@ -13,7 +13,7 @@
 
 ## Overview
 
-Use existing numerical data to plot time series, phase trajectories, or parameter maps. From a sketch or written description, draw a flowchart of a process or a schematic of how a system works.
+Use existing numerical data to plot time series, phase trajectories, or parameter maps. From a sketch or written description, draw a process flowchart, an explanatory illustration, or a circuit schematic with editable components and wires.
 
 Choose a **plot type** for what you want to show. Then choose a **placement** to fit the figure within one column or across both columns of your paper.
 
@@ -58,7 +58,7 @@ The first four examples use numerical data from the [symmetric map of Field and 
     </tr>
     <tr>
       <td><a href="scientific-plotting/references/plot-types/scientific-diagrams.md">Scientific Diagrams</a></td>
-      <td>Show how parts fit together or how a process unfolds. Explore the editable <a href="scientific-plotting/assets/examples/neuron_synapse.svg">neuron schematic</a> and <a href="scientific-plotting/assets/examples/research_flowchart.svg">decision flowchart</a>.</td>
+      <td>Show how parts fit together or how a process unfolds. Explore the editable <a href="scientific-plotting/assets/examples/neuron_synapse.svg">neuron schematic</a> and <a href="scientific-plotting/assets/examples/research_flowchart.svg">decision flowchart</a>, or draw a <a href="scientific-plotting/references/plot-types/circuit-schematics.md">layered circuit schematic</a>.</td>
       <td align="center"><a href="docs/gallery/scientific_diagrams.png"><img src="docs/gallery/scientific_diagrams.png" width="290" alt="A neuron with a callout from the axon terminal to an enlarged synapse." /></a></td>
     </tr>
   </tbody>
@@ -86,7 +86,7 @@ For a Python task, add “Use Python with Matplotlib” to the prompt. Quantitat
 
 For each task, select one plot type and one placement. The agent reads the corresponding reference from each dimension and applies both together with the common rules in [SKILL.md](scientific-plotting/SKILL.md). For example, the same time-series workflow can produce a full-width figure for a one-column article or a vertically stacked figure occupying one column of a two-column article.
 
-The default placement is full width in a one-column document. Explicit user dimensions override the corresponding preset fields.
+The default placement is full width in a one-column document. For a circuit with unspecified placement, check its complete width before applying that default. Explicit user dimensions override the corresponding preset fields.
 
 <details>
 <summary>Placement presets and native figure dimensions</summary>
@@ -107,7 +107,7 @@ For [2D Color Maps](scientific-plotting/references/plot-types/2d-color-maps.md),
 | Two-column article, one map in one column | 82.5 mm | 8 pt |
 | Two-column article, two maps side by side in one column | 82.5 mm | 7 pt |
 
-For [Scientific Diagrams](scientific-plotting/references/plot-types/scientific-diagrams.md#size-the-canvas), an explicitly requested figure width sets the SVG and PDF page width. Otherwise, the drawing, labels at publication size, and margins determine the canvas within the available space. A compact single-column illustration can be drawn at its natural size even when the exact column width is unknown. The delivered dimensions are reported in millimeters.
+For [Scientific Diagrams](scientific-plotting/references/plot-types/scientific-diagrams.md#size-the-canvas), an explicitly requested figure width sets the SVG and PDF page width. Otherwise, the drawing, labels at publication size, and margins determine the canvas within the available space. A compact single-column illustration can be drawn at its natural size even when the exact column width is unknown. For a [circuit schematic](scientific-plotting/references/plot-types/circuit-schematics.md#choose-the-page-width) with unspecified placement, compare its natural width with the actual column width, or with 82.5 mm if the template is unknown. A circuit that fits goes straight to delivery. A wider circuit needs confirmation first.
 
 </details>
 
@@ -174,6 +174,8 @@ Open the SVG originals in a vector editor to explore the layers and modify the d
 
 Both examples were edited, saved, and reopened in Inkscape 1.4.4 and Illustrator 29.4.0. Illustrator opened three native layers in the flowchart and four in the neuron drawing. Its SVG save with **Preserve Illustrator Editing Capabilities** kept those layers after reopening. Inkscape exported the single-page vector PDFs at 88.9 × 63.5 mm and 152.4 × 57.15 mm, respectively. All 21 labels were retained as 8 pt text with embedded Times New Roman fonts. The 600 dpi proofs were rendered from those PDFs.
 
+The [circuit symbol library](scientific-plotting/assets/circuits/circuit_symbols.svg) supplies editable parts and named pin positions. Its symbols have a 10 pt design size. At 8 pt, scale them to 80% and place the finished SVG or PDF in the paper at 100%.
+
 ## Shared Typography
 
 Every plot type and placement uses the mathematical minus sign `−` (`U+2212`) for displayed negatives and subtraction, including negative ticks, unit exponents such as `s^{−1}`, scientific exponents such as `10^{−3}`, formulas, legends, and annotations. The common font remains Times New Roman with 8 pt main text by default, or 7 pt in the compact side-by-side layout within one column.
@@ -194,7 +196,7 @@ Color schemes are shared configuration alongside the two workflow dimensions. Th
 | Independent 2D series | Reuse the ordered waveform palette for general series, without assigning time-domain meaning |
 | Bifurcation samples and Lyapunov exponent curves | Reuse the ordered waveform palette across confirmed bifurcation and exponent series, keeping each identity's color consistent across groups; the black zero reference line is separate from the series palette |
 | Phase trajectories | A darker cyan, defined separately from the categorical palette's bright cyan |
-| Diagram components and roles | Use distinguishable categorical colors where color conveys a confirmed distinction. Record each selected row and its drawing role. |
+| Diagram components and roles | Use distinguishable colors for confirmed roles. Circuits default to black on white and match the supplied circuit reference or requested colors by object. |
 
 Explicit user colors and confirmed task configuration take precedence. Without a specified color configuration, use SailRain. Record the selected palette rows and their mapping to the verified category display order or curve identities. The source category labels in the scheme are provenance only and must not be used to infer category meanings or numeric codes. If more distinct colors are needed than the relevant palette provides, confirm additional colors or another scheme; do not silently cycle, interpolate, or invent colors.
 
@@ -212,7 +214,7 @@ Supply the matching verified `categories.codes` and `categories.labels` before c
 
 Install the runtime you intend to use. Both quantitative backends use the same plot types, placement presets, and color definitions.
 
-- **An SVG-to-PDF exporter** for Scientific Diagrams. Inkscape can export the saved SVG page from the command line. Adobe Illustrator can also export the page as a vector PDF.
+- **An SVG-to-PDF exporter** for Scientific Diagrams. Inkscape can export the saved SVG page from the command line. Adobe Illustrator can also export the page as a vector PDF. The [layered circuit PDF exporter](scientific-plotting/scripts/export_circuit_pdf.py) uses Inkscape and PyMuPDF (`python -m pip install pymupdf`) to preserve separate visibility controls for components, wires, and optional frames.
 - **Python backend.** The verified environment uses Python 3.12.16, NumPy 2.3.5, and Matplotlib 3.11.2. Install NumPy and Matplotlib in the environment that will run the task script (`python -m pip install numpy matplotlib`). Add an appropriate reader for the input format when needed.
 - **2D Color Maps in either language** use Inkscape to convert the saved SVG to a vector PDF and Poppler (`pdftoppm`) to render the 600 dpi proof. The dense-grid regression uses Poppler's `pdfimages -list` to check that the cells and colorbar remain vector objects.
 - **MATLAB R2020a or later** is the compatibility target for the five earlier quantitative workflows. This is a target, not a claim that every release has been tested; see the release-specific verification status below.
@@ -315,6 +317,14 @@ Use $scientific-plotting to draw a schematic neuron and a magnified view
 of one axon terminal from my annotated sketch. Use 150 mm of text width.
 Preserve the supplied labels and keep the overview and detail separately
 selectable. Save the SVG and its vector PDF to results/synapse/.
+```
+
+**Circuit schematic from a sketch**
+
+```text
+Use $scientific-plotting to redraw the attached amplifier circuit at 8 pt.
+Use the component library, put the op-amp IDs inside the triangles, and
+make only the external wires blue. Save the layered SVG and PDF.
 ```
 
 **One independent plot**

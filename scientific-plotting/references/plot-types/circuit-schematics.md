@@ -1,0 +1,50 @@
+# Circuit schematics
+
+Use this [Scientific Diagrams](scientific-diagrams.md) workflow to turn a circuit sketch, reference figure, or description of the connections into an editable, layered SVG and a matching single-page vector PDF. A circuit may use any of the three manuscript placements.
+
+## Select and size the symbols
+
+Use the user's specified template when provided. Otherwise, use the [bundled circuit symbol library](../../assets/circuits/circuit_symbols.svg). Its nominal lettering is **10 pt**, and one local coordinate unit is one point. Each component group has an SVG `id` and a `data-pins` attribute containing a JSON object that maps pin names to local `[x, y]` coordinates.
+
+1. Select the group with the required symbol and pin arrangement. Copy the group into the drawing with a unique instance ID, leaving its catalog placement behind. For example, `opamp-minus-top` has named `minus`, `plus`, and `out` pins. For a specialized block, match the symbol's geometric ports and live pin labels to the circuit material. A block with the right outline can have a different input order.
+2. Set the scale to **final main-text size / template main-text size**. At the default 8 pt, a symbol from this library uses `scale(0.8)`. At 10 pt it uses its native size. For example, `translate(40 25) scale(0.8)` places a copy in page coordinates measured in points. Apply the same transform to pin coordinates when attaching wires. This scales the body, original strokes, pin stubs, and junction diameters together. Match external wire widths to the scaled template wiring.
+3. Group the scaled symbol and its live instance labels together. Set newly added labels in page points outside the symbol's scale transform so an 8 pt label prints at 8 pt. Keep labels legible when rotating a symbol. Use [Scientific Diagrams typography](../typography.md#subscript-placement-by-rendering-backend) for mathematical signs and subscripts.
+4. Put each **op-amp designator inside its triangle**. Position the visible glyphs between the polarity marks and sloping edges, and check two-digit subscripts at print size. Put a function block's designator below its body so its pin names remain identifiable.
+
+## Choose the page width
+
+First lay out the circuit at its final type size. Measure the entire drawing, including strokes, terminal labels, routing, frames, and necessary margins. This gives the natural page width. For a one-column fit in a two-column article, use the template's actual column width when known. Otherwise use **82.5 mm** as the decision threshold for this circuit workflow. A drawing smaller than the available space keeps its natural width.
+
+| User's placement or width | Action |
+|---|---|
+| Explicit figure width | Set both output pages to that width and derive any unspecified height from the layout. Ask only if that width conflicts with another explicit placement requirement. |
+| One-column article, or permission to span both columns | Draw directly at natural width within the known text width. Adjust the layout at final type size if necessary. |
+| Unspecified placement, or two-column article with spanning unspecified | If the natural width is at or below the column limit, deliver directly, without a sizing question or a separate width notice. If wider, tell the user the estimated width and **wait for confirmation** before producing the figure. |
+| Explicitly confined to one column of a two-column article | Fit the circuit by adjusting spacing, rerouting wires, or rearranging modules at the requested type size. If it still exceeds the limit, report the width needed and ask whether to change the arrangement or span columns. |
+
+An 86 mm circuit fits a known 90 mm column directly. For a circuit measuring 108 mm with unspecified placement and template, ask “At 8 pt, this circuit is about 108 mm wide. May I use that width?” Once the user agrees, proceed at that width.
+
+## Connect, layer, and color the circuit
+
+Trace each input, output, and feedback path to the actual component pins. Preserve input polarity, terminal names, connection dots, and crossing conventions. Repeated signal or ground labels can establish electrical continuity across separate parts of the page. Resolve a source ambiguity with the user when it changes which pins connect.
+
+Build the top-level groups in back-to-front order using the [SVG layer attributes](scientific-diagrams.md#build-the-editable-svg).
+
+| Layer | Contents |
+|---|---|
+| `Frames` (when present) | Module backgrounds, outlines, dividers, and frame captions. Group each module's frame and caption together. |
+| `Wires` | External conductors and solid junction dots. Keep the paths selectable, and place the dots above their conductors. |
+| `Components` | Symbols, attached pin stubs, hollow terminals, and their labels. Group each instance with its own labels for copying or moving. |
+
+Use black ink on white by default. With a reference, match colors by object, including signal names, component values, wire segments, junctions, and frame strokes. An explicit instruction overrides the reference for the named objects. For example, “make the wires blue” colors just the external conductors. Preserve the colors of the pin stubs, junction dots, ground symbols, and labels. Keep these styles independently editable within their layers.
+
+## Export and check
+
+Save a self-contained SVG with physical page dimensions, live text, selectable paths, and unique IDs. From the figure's working directory, export the SVG page at native size with the [layered circuit PDF exporter](../../scripts/export_circuit_pdf.py).
+
+```sh
+python3 /path/to/scientific-plotting/scripts/export_circuit_pdf.py amplifier.svg amplifier.pdf
+pdftoppm -r 600 -png -singlefile amplifier.pdf amplifier_proof
+```
+
+Check the named layers and component groups in the saved SVG. Trace wire ends, branch dots, crossings, and feedback returns against the supplied circuit. Verify that the PDF has one page matching the SVG, vector geometry, embedded fonts at the final sizes, and working visibility controls for each exported layer. Inspect the PDF proof for readable polarity signs, clearance around designators, and the intended colors at component-to-wire boundaries. The [editor compatibility checks](scientific-diagrams.md#editor-compatibility-checks) apply when a user requests a specific editor check or reports an editing problem.

@@ -1,6 +1,6 @@
 # Scientific Diagrams
 
-Draw an editable flowchart, architecture diagram, or explanatory illustration from the user's text, sketch, or confirmed relationships. Author the SVG directly using the guidance here and the selected placement. The SVG is the editable master. Export the publication PDF from that saved master.
+Draw an editable flowchart, architecture diagram, or explanatory illustration from the user's text, sketch, or confirmed relationships. Author the SVG directly using the guidance here and the selected placement. The SVG is the editable master. Export the publication PDF from that saved master. For electrical circuits, use the [circuit schematic instructions](circuit-schematics.md) for symbol selection, wiring, layers, and PDF export.
 
 ## From source to drawing
 
@@ -14,6 +14,8 @@ Draw an editable flowchart, architecture diagram, or explanatory illustration fr
 - When a schematic accompanies a quantitative result, link the relevant feature and data panel with a consistent variable name, symbol, or panel reference. For example, label a circuit node $V_m$ and its membrane potential trace $V_m(t)$. Prepare the data panel separately, using the supplied data and the existing rules for its quantitative plot type. If the source describes only the circuit, the schematic stands on its own.
 
 ## Size the canvas
+
+For a circuit, apply the [circuit width decision](circuit-schematics.md#choose-the-page-width) to the complete layout at final print size.
 
 - Use each explicitly requested figure dimension for both the SVG page and the exported PDF. For example, “make it 170 mm wide” sets the page width. If only the width is specified, derive the height from the drawing.
 - Lay out the artwork and labels at their final publication size. Set each unspecified page dimension from the full extent of the artwork, text, leaders, and arrowheads, with enough margin to keep them clear of the page edge.
@@ -59,7 +61,7 @@ Open the [research flowchart](../../assets/examples/research_flowchart.svg) to i
   ```
 
 - Inspect the saved SVG source. Check that layer names describe their contents, IDs are unique, and local references resolve. Follow the group hierarchy to confirm that each component owns the parts that should move together, including its labels. Verify that labels use `<text>` (with `<tspan>` as needed) and that contours and connectors are individually selectable native vector elements.
-- Confirm a single PDF page, its physical dimensions (within `0.1 mm` of explicit targets), vector paths, and fonts. Inspect the actual PDF fonts and objects, then inspect a rendering from that PDF at 600 dpi or higher. Trace every branch and callout, compare the SVG and PDF, and check line ends, glyphs, clipping, overlaps, and legibility at intended size. Correct the master and regenerate the PDF if a change is needed. Report the final page width and height in millimeters along with source mappings, placement, overrides, output paths, and checks completed.
+- Confirm a single PDF page, its physical dimensions (within `0.1 mm` of explicit targets), vector paths, and fonts. Inspect the actual PDF fonts and objects, then inspect a rendering from that PDF at 600 dpi or higher. Trace every branch and callout, compare the SVG and PDF, and check line ends, glyphs, clipping, overlaps, and legibility at intended size. Correct the master and regenerate the PDF if a change is needed. Report the final page width and height in millimeters along with source mappings, placement, overrides, output paths, and checks completed. For a circuit that fits one column directly, record the dimensions in the files and omit a separate size notice.
 
 ### Editor compatibility checks
 
