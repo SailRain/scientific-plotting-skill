@@ -71,12 +71,12 @@
     <text x="75" y="54" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#000000">Transistor, no arrow</text>
   </g>
   <g transform="translate(462 72)">
-    <g transform="translate(57.75199 24.00304)">
-      <g id="dc-voltage-cell" data-name="DC voltage cell" data-pins="{&quot;negative&quot;:[0.0,0.0],&quot;positive&quot;:[34.496,0.0]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="DC voltage cell">
-        <path fill="none" stroke="#000000" d="M0 0 L14.065 0 L14.065 -4.593 L14.065 4.542"/>
-        <path fill="none" stroke="#000000" d="M34.496 0 L19.728 0 L19.73 -9.554 L19.73 9.548"/>
-        <path fill="none" stroke="#000000" stroke-linecap="round" d="M23.368 -4.884 L28.593 -4.884"/>
-        <path fill="none" stroke="#000000" stroke-linecap="round" d="M25.981 -7.312 L25.981 -2.511"/>
+    <g transform="translate(64.453 23.99977)">
+      <g id="dc-voltage-cell" data-name="DC voltage cell" data-pins="{&quot;negative&quot;:[0.0,0.0],&quot;positive&quot;:[21.094,0.00073]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="DC voltage cell">
+        <path fill="none" stroke="#000000" stroke-miterlimit="13.3333" d="M0 0 L8.504 0"/>
+        <path fill="none" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-miterlimit="5.3333" d="M8.504 3.094 L8.504 -3.093"/>
+        <path fill="none" stroke="#000000" stroke-miterlimit="13.3333" d="M12.59 0.00073 L21.094 0.00073"/>
+        <path fill="none" stroke="#000000" stroke-linecap="round" stroke-miterlimit="5.3333" d="M12.59 5.58473 L12.59 -5.58427"/>
       </g>
     </g>
     <text x="75" y="54" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#000000">DC voltage cell</text>
@@ -469,5 +469,18 @@
       </g>
     </g>
     <text x="75" y="155" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#000000">16-pin package</text>
+  </g>
+  <g transform="translate(12 685)">
+    <g transform="translate(63 17.4)">
+      <g id="mosfet" data-name="MOSFET" data-pins="{&quot;drain&quot;:[0,0],&quot;source&quot;:[24,0],&quot;gate&quot;:[19.2,13.2]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="MOSFET">
+        <desc>Segmented channel with a source-tied body. The gate exits on the lower right.</desc>
+        <path d="M0 0 H4.8 V10" stroke="#000000" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M24 0 H12 V10 M19.2 0 V10" stroke="#000000" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M2.6 10 H7 M9.8 10 H14.2 M17 10 H21.4" stroke="#000000" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+        <polygon points="9.35,2.9 14.65,2.9 12,7.3" fill="#000000"/>
+        <path d="M4.8 13.2 H19.2" stroke="#000000" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+      </g>
+    </g>
+    <text x="75" y="54" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#000000">MOSFET</text>
   </g>
 </svg>
