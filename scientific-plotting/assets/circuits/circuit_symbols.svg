@@ -264,67 +264,70 @@
     <text x="75" y="54" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#000000">Three-input function block</text>
   </g>
   <g transform="translate(462 328)">
-    <g transform="translate(41.21951 17.65594)">
-      <g id="gate-and" data-name="AND gate" data-pins="{&quot;upper&quot;:[0.0,0.0],&quot;lower&quot;:[0.0,12.999],&quot;out&quot;:[67.561,6.303]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="AND gate">
-        <path fill="none" stroke="#000000" d="M67.561 6.303 L51.643 6.303"/>
-        <path fill="none" stroke="#000000" d="M15.986 -7.126 L15.986 19.833 C62.129 22.252 63.204 -9.718 15.986 -7.126 Z"/>
-        <path fill="none" stroke="#000000" d="M0 0 L15.09 0"/>
-        <path fill="none" stroke="#000000" d="M0 12.999 L15.09 12.999"/>
+    <g transform="translate(53.8871875 19.9378125)">
+      <g id="gate-and" data-name="AND gate" data-pins="{&quot;upper&quot;:[0,0],&quot;lower&quot;:[0,8.124375],&quot;out&quot;:[42.225625,4.0621875]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="AND gate">
+        <path fill="none" stroke="#000000" stroke-linecap="round" d="M0 8.124375 H9.99125"/>
+        <path fill="none" stroke="#000000" stroke-linecap="round" d="M0 0 H9.99125"/>
+        <path fill="none" stroke="#000000" stroke-linecap="round" d="M31.90625 4.0621875 H42.225625"/>
+        <path fill="none" stroke="#000000" d="M9.99125 -4.3309375 L9.99125 12.5184375 C38.830625 14.0303125 39.5025 -5.9509375 9.99125 -4.3309375 Z"/>
       </g>
     </g>
     <text x="75" y="54" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#000000">AND gate</text>
   </g>
   <g transform="translate(12 392)">
-    <g transform="translate(38.41901 16.92496)">
-      <g id="gate-nand" data-name="NAND gate" data-pins="{&quot;upper&quot;:[0.0,0.0],&quot;lower&quot;:[0.0,12.999],&quot;out&quot;:[73.162,6.628]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="NAND gate">
-        <path fill="none" stroke="#000000" stroke-miterlimit="3.2499" d="M56.716 6.628 C56.718 8.323 55.346 9.7 53.65 9.702 C51.955 9.704 50.578 8.332 50.576 6.636 C50.576 6.633 50.576 6.63 50.576 6.628 C50.574 4.933 51.946 3.556 53.642 3.554 C55.337 3.552 56.714 4.924 56.716 6.62 C56.716 6.622 56.716 6.625 56.716 6.628 Z"/>
-        <path fill="none" stroke="#000000" d="M73.162 6.628 L57.244 6.628"/>
-        <path fill="none" stroke="#000000" d="M15.58 -6.395 L15.58 20.564 C61.723 22.983 62.798 -8.987 15.58 -6.395 Z"/>
-        <path fill="none" stroke="#000000" d="M0 0 L15.09 0"/>
-        <path fill="none" stroke="#000000" d="M0 12.999 L15.09 12.999"/>
+    <g transform="translate(52.136875 19.9378125)">
+      <g id="gate-nand" data-name="NAND gate" data-pins="{&quot;upper&quot;:[0,0],&quot;lower&quot;:[0,8.124375],&quot;out&quot;:[45.72625,4.0621875]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="NAND gate">
+        <path fill="none" stroke="#000000" stroke-linecap="round" d="M0 8.124375 H9.7375"/>
+        <path fill="none" stroke="#000000" stroke-linecap="round" d="M0 0 H9.7375"/>
+        <path fill="none" stroke="#000000" stroke-linecap="round" d="M35.4475 4.0621875 H45.72625"/>
+        <path fill="none" stroke="#000000" stroke-miterlimit="3.2499" d="M35.4475 4.0621875 C35.44875 5.1215625 34.59125 5.9821875 33.53125 5.9834375 C32.471875 5.9846875 31.61125 5.1271875 31.61 4.0671875 C31.61 4.0653125 31.61 4.0634375 31.61 4.0621875 C31.60875 3.0028125 32.46625 2.1421875 33.52625 2.1409375 C34.585625 2.1396875 35.44625 2.9971875 35.4475 4.0571875 C35.4475 4.0584375 35.4475 4.0603125 35.4475 4.0621875 Z"/>
+        <path fill="none" stroke="#000000" d="M9.7375 -4.0771875 L9.7375 12.7721875 C38.576875 14.2840625 39.24875 -5.6971875 9.7375 -4.0771875 Z"/>
       </g>
     </g>
     <text x="75" y="54" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#000000">NAND gate</text>
   </g>
   <g transform="translate(162 392)">
-    <g transform="translate(44.493 18.20696)">
-      <g id="gate-or" data-name="OR gate" data-pins="{&quot;upper&quot;:[0.0,0.0],&quot;lower&quot;:[0.0,13.0],&quot;out&quot;:[61.014,5.757]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="OR gate">
-        <path fill="none" stroke="#000000" d="M10.713 -8.096 C41.392 -8.096 44.769 5.757 44.769 5.757 L61.014 5.757 L44.687 5.757 C40.295 22.147 10.631 19.528 10.631 19.528 C24.814 5.675 10.713 -8.096 10.713 -8.096 Z"/>
-        <path fill="none" stroke="#000000" d="M0 0 L15.09 0"/>
-        <path fill="none" stroke="#000000" d="M0 13 L15.09 13"/>
+    <g transform="translate(55.933125 19.9375)">
+      <g id="gate-or" data-name="OR gate" data-pins="{&quot;upper&quot;:[0,0],&quot;lower&quot;:[0,8.125],&quot;out&quot;:[38.13375,4.0625]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="OR gate">
+        <path fill="none" stroke="#000000" stroke-linecap="round" d="M0 8.125 H9.83645875"/>
+        <path fill="none" stroke="#000000" stroke-linecap="round" d="M0 0 H9.69720375"/>
+        <path fill="none" stroke="#000000" stroke-linecap="round" d="M27.980625 4.0625 H38.13375"/>
+        <path fill="none" stroke="#000000" d="M6.695625 -4.595625 C25.87 -4.595625 27.980625 4.0625 27.980625 4.0625 L27.929375 4.0625 C25.184375 14.30625 6.644375 12.669375 6.644375 12.669375 C15.50875 4.01125 6.695625 -4.595625 6.695625 -4.595625 Z"/>
       </g>
     </g>
     <text x="75" y="54" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#000000">OR gate</text>
   </g>
   <g transform="translate(312 392)">
-    <g transform="translate(41.20849 18.07399)">
-      <g id="gate-nor" data-name="NOR gate" data-pins="{&quot;upper&quot;:[0.0,0.0],&quot;lower&quot;:[0.0,13.0],&quot;out&quot;:[67.583,6.058]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="NOR gate">
-        <path fill="none" stroke="#000000" d="M10.628 -7.963 C41.307 -7.963 44.684 5.89 44.684 5.89 L44.602 5.89 C40.21 22.28 10.546 19.661 10.546 19.661 C24.729 5.808 10.628 -7.963 10.628 -7.963 Z"/>
-        <path fill="none" stroke="#000000" d="M0 0 L15.09 0"/>
-        <path fill="none" stroke="#000000" d="M0 13 L15.09 13"/>
-        <path fill="none" stroke="#000000" stroke-miterlimit="3.2499" d="M51.137 6.058 C51.139 7.753 49.767 9.13 48.071 9.132 C46.376 9.134 44.999 7.762 44.997 6.066 C44.997 6.063 44.997 6.06 44.997 6.058 C44.995 4.363 46.367 2.986 48.063 2.984 C49.758 2.982 51.135 4.354 51.137 6.05 C51.137 6.053 51.137 6.056 51.137 6.058 Z"/>
-        <path fill="none" stroke="#000000" d="M67.583 6.058 L51.665 6.058"/>
+    <g transform="translate(53.8803125 19.9375)">
+      <g id="gate-nor" data-name="NOR gate" data-pins="{&quot;upper&quot;:[0,0],&quot;lower&quot;:[0,8.125],&quot;out&quot;:[42.239375,4.0625]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="NOR gate">
+        <path fill="none" stroke="#000000" stroke-linecap="round" d="M0 8.125 H9.739575625"/>
+        <path fill="none" stroke="#000000" stroke-linecap="round" d="M0 0 H9.68693"/>
+        <path fill="none" stroke="#000000" stroke-linecap="round" d="M31.960625 4.0625 H42.239375"/>
+        <path fill="none" stroke="#000000" d="M6.6425 -4.700625 C25.816875 -4.700625 27.9275 3.9575 27.9275 3.9575 L27.87625 3.9575 C25.13125 14.20125 6.59125 12.564375 6.59125 12.564375 C15.455625 3.90625 6.6425 -4.700625 6.6425 -4.700625 Z"/>
+        <path fill="none" stroke="#000000" stroke-miterlimit="3.2499" d="M31.960625 4.0625 C31.961875 5.121875 31.104375 5.9825 30.044375 5.98375 C28.985 5.985 28.124375 5.1275 28.123125 4.0675 C28.123125 4.065625 28.123125 4.06375 28.123125 4.0625 C28.121875 3.003125 28.979375 2.1425 30.039375 2.14125 C31.09875 2.14 31.959375 2.9975 31.960625 4.0575 C31.960625 4.059375 31.960625 4.06125 31.960625 4.0625 Z"/>
       </g>
     </g>
     <text x="75" y="54" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#000000">NOR gate</text>
   </g>
   <g transform="translate(462 392)">
-    <g transform="translate(41.23249 17.44999)">
-      <g id="gate-xor" data-name="XOR gate" data-pins="{&quot;upper&quot;:[0.0,0.0],&quot;lower&quot;:[0.0,12.999],&quot;out&quot;:[67.535,6.514]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="XOR gate">
-        <path fill="none" stroke="#000000" d="M0 0 L15.09 0"/>
-        <path fill="none" stroke="#000000" d="M0 12.999 L15.09 12.999"/>
-        <path fill="none" stroke="#000000" d="M11.874 -6.267 C22.182 6.679 11.874 19.378 11.874 19.378"/>
-        <path fill="none" stroke="#000000" d="M17.234 -7.339 C47.913 -7.339 51.29 6.514 51.29 6.514 L67.535 6.514 L51.208 6.514 C46.816 22.904 17.152 20.285 17.152 20.285 C31.335 6.432 17.234 -7.339 17.234 -7.339 Z"/>
+    <g transform="translate(53.8953125 19.9378125)">
+      <g id="gate-xor" data-name="XOR gate" data-pins="{&quot;upper&quot;:[0,0],&quot;lower&quot;:[0,8.124375],&quot;out&quot;:[42.209375,4.0621875]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="XOR gate">
+        <path fill="none" stroke="#000000" stroke-linecap="round" d="M0 8.124375 H9.527536875"/>
+        <path fill="none" stroke="#000000" stroke-linecap="round" d="M0 0 H9.63368875"/>
+        <path fill="none" stroke="#000000" stroke-linecap="round" d="M32.05625 4.0621875 H42.209375"/>
+        <path fill="none" stroke="#000000" d="M7.42125 -3.9259375 C13.86375 4.1653125 7.42125 12.1021875 7.42125 12.1021875"/>
+        <path fill="none" stroke="#000000" d="M10.77125 -4.5959375 C29.945625 -4.5959375 32.05625 4.0621875 32.05625 4.0621875 L32.005 4.0621875 C29.26 14.3059375 10.72 12.6690625 10.72 12.6690625 C19.584375 4.0109375 10.77125 -4.5959375 10.77125 -4.5959375 Z"/>
       </g>
     </g>
     <text x="75" y="54" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#000000">XOR gate</text>
   </g>
   <g transform="translate(12 456)">
-    <g transform="translate(41.19049 24.56993)">
-      <g id="gate-not" data-name="Inverter" data-pins="{&quot;in&quot;:[0.0,0.0],&quot;out&quot;:[67.619,-0.571]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="Inverter">
-        <path fill="none" stroke="#000000" d="M0 0 L16.467 0 L16.467 -14.503 L40.518 -0.617 L16.48 13.36 L16.48 0.016"/>
-        <path fill="none" stroke="#000000" stroke-miterlimit="5" d="M50.826 -0.571 C50.83 2.037 48.718 4.155 46.109 4.158 C43.501 4.162 41.383 2.05 41.38 -0.559 C41.38 -0.563 41.38 -0.568 41.38 -0.572 C41.376 -3.18 43.488 -5.298 46.097 -5.301 S50.823 -3.193 50.826 -0.584 C50.826 -0.58 50.826 -0.575 50.826 -0.571 Z"/>
-        <path fill="none" stroke="#000000" d="M67.619 -0.571 L51.701 -0.571"/>
+    <g transform="translate(53.8690625 24)">
+      <g id="gate-not" data-name="Inverter" data-pins="{&quot;in&quot;:[0,0],&quot;out&quot;:[42.261875,0]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="Inverter">
+        <path fill="none" stroke="#000000" stroke-linecap="round" d="M0 0 H10.2959375"/>
+        <path fill="none" stroke="#000000" stroke-linecap="round" d="M31.76625 0 H42.261875"/>
+        <path fill="none" stroke="#000000" d="M10.291875 -8.7075 L25.32375 -0.02875 L10.3 8.706875 Z"/>
+        <path fill="none" stroke="#000000" stroke-miterlimit="5" d="M31.76625 0 C31.76875 1.63 30.44875 2.95375 28.818125 2.955625 C27.188125 2.958125 25.864375 1.638125 25.8625 0.0075 C25.8625 0.005 25.8625 0.001875 25.8625 -0.000625 C25.86 -1.630625 27.18 -2.954375 28.810625 -2.95625 S31.764375 -1.63875 31.76625 -0.008125 C31.76625 -0.005625 31.76625 -0.0025 31.76625 0 Z"/>
       </g>
     </g>
     <text x="75" y="54" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#000000">Inverter</text>
