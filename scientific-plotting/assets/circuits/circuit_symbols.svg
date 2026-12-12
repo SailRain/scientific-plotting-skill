@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="624pt" height="766pt" viewBox="0 0 624 766" data-base-font-pt="10">
   <title>Circuit symbol library</title>
-  <desc>Template geometry in points at a nominal 10 pt publication size. Each named symbol group carries local attachment coordinates in data-pins. Copy its native geometry and transform its anchors by the same scale and rotation.</desc>
+  <desc>Template geometry in points at a nominal 10 pt publication size. Apply each component's transform to its local anchors in data-pins. For current direction, copy only the arrowhead polygon and route the wire to fit the circuit.</desc>
   <g transform="translate(12 8)">
     <g transform="translate(61.68701 23.99948)">
       <g id="resistor" data-name="Resistor" data-pins="{&quot;left&quot;:[0.0,0.0],&quot;right&quot;:[26.626,0.001]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="Resistor">
@@ -335,7 +335,9 @@
         <path fill="none" stroke="#000000" d="M0 0 L8.504 0"/>
         <path fill="none" stroke="#000000" d="M8.504 5.229 L8.504 -5.229 L34.65 -5.229 L34.65 5.229 L8.504 5.229 Z"/>
         <path fill="none" stroke="#000000" d="M8.504 0 L13.268 0 L13.268 -2.615 L18.032 -2.615 L18.032 2.614 L22.796 2.614 L22.796 -2.615 L27.56 -2.615 L27.56 0 L32.324 0"/>
-        <rect stroke="#000000" x="32.036" y="-5.23" width="2.615" height="10.459"/>
+        <rect stroke="#000000" x="32.036" y="-5.23" width="2.615" height="10.459">
+          <desc>When polarity matters, the thin end is positive and this thick band marks the negative end. Polarity follows the symbol through rotation or reflection.</desc>
+        </rect>
         <path fill="none" stroke="#000000" d="M34.651 0 L43.155 0"/>
       </g>
     </g>
@@ -346,7 +348,9 @@
       <g id="memcapacitor" data-name="Memcapacitor" data-pins="{&quot;left&quot;:[0.0,0.0],&quot;right&quot;:[43.155,0.0]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="Memcapacitor">
         <path fill="none" stroke="#000000" d="M0 0 L8.504 0"/>
         <path fill="none" stroke="#000000" d="M8.504 5.229 L8.504 -5.23 L34.65 -5.23 L34.65 5.229 L8.504 5.229 Z"/>
-        <rect stroke="#000000" x="32.037" y="-5.23" width="2.615" height="10.459"/>
+        <rect stroke="#000000" x="32.037" y="-5.23" width="2.615" height="10.459">
+          <desc>When polarity matters, the thin end is positive and this thick band marks the negative end. Polarity follows the symbol through rotation or reflection.</desc>
+        </rect>
         <path fill="none" stroke="#000000" d="M34.651 0 L43.155 0"/>
         <path fill="none" stroke="#000000" d="M8.504 0.048 L17.924 0.048 L17.924 -5.092 L17.924 5.092"/>
         <path fill="none" stroke="#000000" d="M32.036 0.048 L22.324 0.048 L22.324 -5.092 L22.324 5.092"/>
@@ -359,7 +363,9 @@
       <g id="meminductor" data-name="Meminductor" data-pins="{&quot;left&quot;:[0.0,0.0],&quot;right&quot;:[43.155,0.0]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="Meminductor">
         <path fill="none" stroke="#000000" d="M0 0 L8.504 0"/>
         <path fill="none" stroke="#000000" d="M8.504 5.229 L8.504 -5.229 L34.65 -5.229 L34.65 5.229 L8.504 5.229 Z"/>
-        <rect stroke="#000000" x="32.037" y="-5.23" width="2.615" height="10.459"/>
+        <rect stroke="#000000" x="32.037" y="-5.23" width="2.615" height="10.459">
+          <desc>When polarity matters, the thin end is positive and this thick band marks the negative end. Polarity follows the symbol through rotation or reflection.</desc>
+        </rect>
         <path fill="none" stroke="#000000" d="M34.651 0 L43.155 0"/>
         <path fill="none" stroke="#000000" d="M8.504 2.456 L13.596 2.456 C13.596 2.456 10.919 -3.288 14.779 -3.379 C18.351 -3.463 17.945 2.456 16.814 2.456 C15.683 2.456 15.728 -3.334 18.668 -3.334 S22.06 2.456 20.432 2.456 C18.804 2.456 19.437 -3.334 22.332 -3.334 S25.815 2.456 24.006 2.456 C22.197 2.456 23.192 -3.334 26.041 -3.334 S28.529 2.456 27.579 2.456 C26.629 2.456 32.916 2.456 32.916 2.456"/>
       </g>
@@ -368,15 +374,17 @@
   </g>
   <g transform="translate(12 520)">
     <g transform="translate(53.42299 24)">
-      <g id="sine-module" data-name="Sine-function module" data-pins="{&quot;left&quot;:[0.0,0.0],&quot;right&quot;:[43.154,0.0]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="Sine-function module">
+      <g id="sine-module" data-name="Function module" data-pins="{&quot;left&quot;:[0.0,0.0],&quot;right&quot;:[43.154,0.0]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="Function module">
         <path fill="none" stroke="#000000" d="M0 0 L8.504 0"/>
         <path fill="none" stroke="#000000" d="M8.503 5.229 L8.503 -5.23 L34.649 -5.23 L34.649 5.229 L8.503 5.229 L8.503 5.229 Z"/>
-        <rect stroke="#000000" x="32.035" y="-5.229" width="2.615" height="10.459"/>
+        <rect stroke="#000000" x="32.035" y="-5.229" width="2.615" height="10.459">
+          <desc>The thin end receives the input and this thick band marks the output, even after rotation or reflection. Replace the editable sin(·) example with the circuit's function.</desc>
+        </rect>
         <path fill="none" stroke="#000000" d="M34.65 0 L43.154 0"/>
         <text font-family="Times New Roman" font-size="8" x="12.3837" y="2.027">sin(·)</text>
       </g>
     </g>
-    <text x="75" y="54" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#000000">Sine-function module</text>
+    <text x="75" y="54" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#000000">Function module</text>
   </g>
   <g transform="translate(162 520)">
     <g transform="translate(67.91351 24)">
@@ -390,7 +398,9 @@
     <g transform="translate(59.034 24.0005)">
       <g id="current-direction" data-name="Current direction" data-pins="{&quot;left&quot;:[0.0,0.0],&quot;right&quot;:[31.932,0.0]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="Current direction">
         <line fill="none" stroke="#000000" x1="0" y1="0" x2="13.475" y2="0"/>
-        <polygon points="11.228,2.962 12.487,0 11.228,-2.963 18.251,0"/>
+        <polygon points="11.228,2.962 12.487,0 11.228,-2.963 18.251,0">
+          <desc>Copy this arrowhead at the publication scale. The sample lines and their endpoints illustrate placement only. Adjust the wire length independently.</desc>
+        </polygon>
         <line fill="none" stroke="#000000" x1="15.626" y1="0" x2="31.932" y2="0"/>
       </g>
     </g>

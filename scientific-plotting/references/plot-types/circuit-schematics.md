@@ -8,10 +8,19 @@ For a request such as “redraw this circuit,” use the reference to identify t
 
 Use the user's specified template when provided. Otherwise, use the [bundled circuit symbol library](../../assets/circuits/circuit_symbols.svg). Its nominal main-text size is **10 pt**, and one local coordinate unit is one point. Each component group has an SVG `id` and a `data-pins` attribute containing a JSON object that maps pin names to local `[x, y]` coordinates.
 
-1. When the library contains a matching symbol, copy its SVG group with a unique instance ID and omit its catalog placement. Preserve its outline, pin stubs, relative stroke widths, and internal markings. If the pins occupy different positions in the reference, route each wire by pin name and function. For example, an AD844 labeled Q keeps the template's `+`, `−`, `Z`, and `W`. For a function module, set the formula to the one in the circuit, such as `tanh(4·)`, and retain the template's leads and end band.
+1. When the library contains a matching component, copy its SVG group with a unique instance ID and omit its catalog placement. Preserve its outline, pin stubs, relative stroke widths, and internal markings. If the pins occupy different positions in the reference, route each wire by pin name and function. For example, an AD844 labeled Q keeps the template's `+`, `−`, `Z`, and `W`.
 2. Set the scale to **final main-text size / template main-text size**. With the default **8 pt Times New Roman** main text, a symbol from the bundled library uses `scale(0.8)`. At 10 pt it uses its native size. For example, `translate(40 25) scale(0.8)` places a copy in page coordinates measured in points. Apply the same transform to pin coordinates when attaching wires. This scales the body, original strokes, pin stubs, and junction diameters together. Match external wire widths to the scaled template wiring.
 3. Group the scaled symbol and its live instance labels together. Set newly added labels in page points outside the symbol's scale transform so an 8 pt label prints at 8 pt. Keep labels legible when rotating a symbol. Use [Scientific Diagrams typography](../typography.md#subscript-placement-by-rendering-backend) for mathematical signs and subscripts.
 4. Put each **op-amp designator inside its triangle**. Position the visible glyphs between the polarity marks and sloping edges, and check two-digit subscripts at print size. Put a function block's designator below its body so its pin names remain identifiable.
+
+For the four symbols below, the thin end corresponds to the template's local `left` pin and the thick band to its local `right` pin. After rotation or mirroring, follow the end markings when connecting the pins. By default, the markings alone indicate polarity or signal direction.
+
+| Component | Thin end | Thick band |
+|---|---|---|
+| Memristor, memcapacitor, or meminductor, when polarity matters | Positive | Negative |
+| Function module (`sine-module`) | Input | Output |
+
+The function module shows `sin(·)` as an editable example. An input of `V` at the thin end gives `sin(V)` at the band. Replace the formula with the function in the supplied circuit, such as `tanh(·)`, `abs(·)`, or `cos(·)`. Retain both leads and center the text between the thin edge and the band. Keep the formula readable when mirroring the symbol.
 
 ## Choose the page width
 
@@ -32,12 +41,14 @@ An 86 mm circuit fits a known 90 mm column directly. For a circuit measuring 108
 
 Trace each input, output, and feedback path to the actual component pins. Preserve input polarity, terminal names, connection dots, and crossing conventions. Repeated signal or ground labels can establish electrical continuity across separate parts of the page. Resolve a source ambiguity with the user when it changes which pins connect.
 
+For a current arrow, route the wire between the actual connection points. Copy only the `<polygon>` from `current-direction` at the same uniform scale as the components (0.8 at 8 pt). The sample lines and their `data-pins` show one possible wire length. Point the arrowhead along the indicated current on a straight segment clear of junctions, bends, and labels. To shorten or lengthen the wire, edit its path and reposition the arrowhead, preserving its size and shape.
+
 Build the top-level groups in back-to-front order using the [SVG layer attributes](scientific-diagrams.md#build-the-editable-svg).
 
 | Layer | Contents |
 |---|---|
 | `Frames` (when present) | Module backgrounds, outlines, dividers, and frame captions. Group each module's frame and caption together. |
-| `Wires` | External conductors and solid junction dots. Keep the paths selectable, and place the dots above their conductors. |
+| `Wires` | Place current arrowheads and solid junction dots above the external conductors. Keep each wire path and arrowhead separately selectable. |
 | `Components` | Symbols, attached pin stubs, hollow terminals, and their labels. Group each instance with its own labels for copying or moving. |
 
 Use black ink on white by default. With a reference, match colors by object, including signal names, component values, wire segments, junctions, and frame strokes. An explicit instruction overrides the reference for the named objects. For example, “make the wires blue” colors just the external conductors. Preserve the colors of the pin stubs, junction dots, ground symbols, and labels. Keep these styles independently editable within their layers.
