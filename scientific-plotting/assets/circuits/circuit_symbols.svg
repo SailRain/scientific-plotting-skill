@@ -31,30 +31,30 @@
   </g>
   <g transform="translate(462 8)">
     <g transform="translate(54.99701 23.99738)">
-      <g id="diode" data-name="Diode" data-pins="{&quot;anode&quot;:[0.0,0.0],&quot;cathode&quot;:[40.006,0.0]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="Diode">
-        <path fill="none" stroke="#000000" d="M0 0 L13.239 0 L13.239 -10.37 L26.742 -0.044 L13.239 10.37 L13.238 0"/>
-        <path fill="none" stroke="#000000" d="M27.721 0 L40.006 0"/>
-        <rect stroke="#000000" stroke-width="0.75" stroke-linejoin="round" x="25.762" y="-8.062" width="1.959" height="16.125"/>
+      <g id="diode" data-name="Diode" data-pins="{&quot;anode&quot;:[0.0,0.0],&quot;cathode&quot;:[34.117,0.0]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="Diode">
+        <path fill="none" stroke="#000000" stroke-linejoin="round" d="M0 0 h10.808 v-7.584 l11.024 7.552 l-11.024 7.617 l-0.001 -7.585"/>
+        <path fill="none" stroke="#000000" d="M21.832 0 h12.285"/>
+        <path d="M21.832 -7.646 L21.832 -7.646 c0.391 0 0.708 0.317 0.708 0.708 V6.938 c0 0.391 -0.317 0.708 -0.708 0.708 h0 c-0.391 0 -0.708 -0.317 -0.708 -0.708 V-6.939 C21.124 -7.329 21.441 -7.646 21.832 -7.646 z"/>
       </g>
     </g>
     <text x="75" y="54" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#000000">Diode</text>
   </g>
   <g transform="translate(12 72)">
     <g transform="translate(55.13051 31.20457)">
-      <g id="resistor-wiper" data-name="Wiper resistor" data-pins="{&quot;left&quot;:[0.0,0.0],&quot;right&quot;:[39.739,0.001],&quot;wiper&quot;:[22.79,-19.944]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="Wiper resistor">
-        <path fill="none" stroke="#000000" stroke-miterlimit="5" d="M0 0 L11.452 0 L12.948 -4.25 L15.523 4.363 L18.384 -4.362 L20.888 4.251 L23.606 -4.25 L26.324 4.307 L28.376 0.001 L39.739 0.001"/>
-        <line fill="none" stroke="#000000" stroke-linecap="round" stroke-miterlimit="10" x1="22.79" y1="-19.944" x2="22.79" y2="-8.84"/>
-        <polygon points="20.012,-10.946 22.79,-9.767 25.567,-10.946 22.79,-4.363"/>
+      <g id="resistor-wiper" data-name="Wiper resistor" data-pins="{&quot;left&quot;:[0.0,0.0],&quot;right&quot;:[26.626,0.001],&quot;wiper&quot;:[16.113,-16]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="Wiper resistor">
+        <path fill="none" stroke="#000000" stroke-linejoin="round" stroke-miterlimit="5" d="M0 0 L4.775 0 L6.271 -4.25 L8.846 4.363 L11.707 -4.362 L14.211 4.251 L16.929 -4.25 L19.647 4.307 L21.699 0.001 L26.626 0.001"/>
+        <line fill="none" stroke="#000000" stroke-linecap="round" stroke-miterlimit="10" x1="16.113" y1="-16" x2="16.113" y2="-8.84"/>
+        <polygon points="13.335,-10.946 16.113,-9.767 18.89,-10.946 16.113,-4.363"/>
       </g>
     </g>
     <text x="75" y="54" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#000000">Wiper resistor</text>
   </g>
   <g transform="translate(162 72)">
     <g transform="translate(55.131 24.65002)">
-      <g id="resistor-variable" data-name="Variable resistor" data-pins="{&quot;left&quot;:[0.0,0.0],&quot;right&quot;:[39.738,0.0]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="Variable resistor">
-        <path fill="none" stroke="#000000" stroke-miterlimit="5" d="M0 0 L11.373 0 L12.947 -4.474 L15.522 4.139 L18.383 -4.586 L20.887 4.027 L23.605 -4.474 L26.323 4.083 L28.293 0 L39.738 0"/>
-        <line fill="none" stroke="#000000" stroke-linecap="round" stroke-miterlimit="10" x1="8.513" y1="5.876" x2="28.582" y2="-5.472"/>
-        <polygon points="28.115,-2.018 27.775,-5.016 25.381,-6.853 32.479,-7.676"/>
+      <g id="resistor-variable" data-name="Variable resistor" data-pins="{&quot;left&quot;:[0.0,0.0],&quot;right&quot;:[26.626,0.001]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="Variable resistor">
+        <path fill="none" stroke="#000000" stroke-linejoin="round" stroke-miterlimit="5" d="M0 0 L4.775 0 L6.271 -4.25 L8.846 4.363 L11.707 -4.362 L14.211 4.251 L16.929 -4.25 L19.647 4.307 L21.699 0.001 L26.626 0.001"/>
+        <line fill="none" stroke="#000000" stroke-linecap="round" stroke-miterlimit="10" x1="1.837" y1="6.1" x2="21.906" y2="-5.248"/>
+        <polygon points="21.439,-1.794 21.099,-4.792 18.705,-6.629 25.803,-7.452"/>
       </g>
     </g>
     <text x="75" y="54" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#000000">Variable resistor</text>
