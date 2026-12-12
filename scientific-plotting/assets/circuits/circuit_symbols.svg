@@ -496,4 +496,28 @@
     </g>
     <text x="75" y="54" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#000000">T-shaped pin stub</text>
   </g>
+  <g transform="translate(262 685)">
+    <g transform="translate(71.52846 23.99996)">
+      <g id="transistor-npn" data-name="NPN transistor" data-pins="{&quot;base&quot;:[0,0],&quot;collector&quot;:[7.66,-8.5255],&quot;emitter&quot;:[7.66,8.4555]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="NPN transistor">
+        <desc>The emitter arrow points away from the base along the lower-right lead.</desc>
+        <line fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-miterlimit="10" x1="0" y1="-8.2545" x2="0" y2="8.2545"/>
+        <line fill="none" stroke="#000000" stroke-miterlimit="10" x1="7.66" y1="-8.5255" x2="0" y2="-3.2645"/>
+        <line fill="none" stroke="#000000" stroke-miterlimit="10" x1="7.66" y1="8.4555" x2="0" y2="3.1945"/>
+        <polygon fill="#000000" points="0,0 -5.25,-2.1 -5.25,2.1" transform="translate(7.66 8.4555) rotate(34.4818488)" inkscape:label="Emitter arrow"/>
+      </g>
+    </g>
+    <text x="75" y="54" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#000000">NPN transistor</text>
+  </g>
+  <g transform="translate(362 685)">
+    <g transform="translate(71.52846 23.99996)">
+      <g id="transistor-pnp" data-name="PNP transistor" data-pins="{&quot;base&quot;:[0,0],&quot;collector&quot;:[7.66,-8.5255],&quot;emitter&quot;:[7.66,8.4555]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="PNP transistor">
+        <desc>The emitter arrow points toward the base along the lower-right lead.</desc>
+        <line fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-miterlimit="10" x1="0" y1="-8.2545" x2="0" y2="8.2545"/>
+        <line fill="none" stroke="#000000" stroke-miterlimit="10" x1="7.66" y1="-8.5255" x2="0" y2="-3.2645"/>
+        <line fill="none" stroke="#000000" stroke-miterlimit="10" x1="7.66" y1="8.4555" x2="0" y2="3.1945"/>
+        <polygon fill="#000000" points="0,0 -5.25,-2.1 -5.25,2.1" transform="translate(2.060764 4.6098628) rotate(214.4818488)" inkscape:label="Emitter arrow"/>
+      </g>
+    </g>
+    <text x="75" y="54" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#000000">PNP transistor</text>
+  </g>
 </svg>
