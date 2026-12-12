@@ -4,8 +4,8 @@
   <desc>Template geometry in points at a nominal 10 pt publication size. Apply each component's transform to its local anchors in data-pins. For current direction, copy only the arrowhead polygon and route the wire to fit the circuit.</desc>
   <g transform="translate(12 8)">
     <g transform="translate(61.68701 23.99948)">
-      <g id="resistor" data-name="Resistor" data-pins="{&quot;left&quot;:[0.0,0.0],&quot;right&quot;:[26.626,0.001]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="Resistor">
-        <path fill="none" stroke="#000000" stroke-linejoin="round" stroke-miterlimit="5" d="M0 0 L4.775 0 L6.271 -4.25 L8.846 4.363 L11.707 -4.362 L14.211 4.251 L16.929 -4.25 L19.647 4.307 L21.699 0.001 L26.626 0.001"/>
+      <g id="resistor" data-name="Resistor" data-pins="{&quot;left&quot;:[0.0,0.0],&quot;right&quot;:[26.626,-0.001]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="Resistor">
+        <path fill="none" stroke="#000000" stroke-linejoin="round" stroke-miterlimit="5" d="M0 0 L4.775 0 L6.271 -3.452 L8.846 3.543 L11.707 -3.544 L14.211 3.451 L16.929 -3.453 L19.647 3.497 L21.699 -0.001 L26.626 -0.001"/>
       </g>
     </g>
     <text x="75" y="54" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#000000">Resistor</text>
@@ -24,7 +24,7 @@
   <g transform="translate(312 8)">
     <g transform="translate(59.6805 27.66199)">
       <g id="inductor" data-name="Inductor" data-pins="{&quot;left&quot;:[0.0,0.0],&quot;right&quot;:[30.639,0.0]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="Inductor">
-        <path fill="none" stroke="#000000" d="M0 0 L6.391 0 C6.391 0 3.031 -7.21 7.876 -7.323 C12.359 -7.428 11.85 0 10.431 0 C9.012 0 9.069 -7.266 12.758 -7.266 S17.015 0 14.972 0 S13.723 -7.266 17.356 -7.266 C20.989 -7.266 21.727 0 19.456 0 S18.435 -7.266 22.011 -7.266 C25.587 -7.266 25.133 0 23.941 0 C22.749 0 30.639 0 30.639 0"/>
+        <path fill="none" stroke="#000000" d="M0 0 L6.391 0 C6.391 0 3.031 -6.419 7.876 -6.519 C12.359 -6.612 11.85 0 10.431 0 C9.012 0 9.069 -6.468 12.758 -6.468 S17.015 0 14.972 0 S13.723 -6.468 17.356 -6.468 C20.989 -6.468 21.727 0 19.456 0 S18.435 -6.468 22.011 -6.468 C25.587 -6.468 25.133 0 23.941 0 C22.749 0 30.639 0 30.639 0"/>
       </g>
     </g>
     <text x="75" y="54" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#000000">Inductor</text>
@@ -41,18 +41,18 @@
   </g>
   <g transform="translate(12 72)">
     <g transform="translate(55.13051 31.20457)">
-      <g id="resistor-wiper" data-name="Wiper resistor" data-pins="{&quot;left&quot;:[0.0,0.0],&quot;right&quot;:[26.626,0.001],&quot;wiper&quot;:[16.113,-16]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="Wiper resistor">
-        <path fill="none" stroke="#000000" stroke-linejoin="round" stroke-miterlimit="5" d="M0 0 L4.775 0 L6.271 -4.25 L8.846 4.363 L11.707 -4.362 L14.211 4.251 L16.929 -4.25 L19.647 4.307 L21.699 0.001 L26.626 0.001"/>
-        <line fill="none" stroke="#000000" stroke-linecap="round" stroke-miterlimit="10" x1="16.113" y1="-16" x2="16.113" y2="-8.84"/>
-        <polygon points="13.335,-10.946 16.113,-9.767 18.89,-10.946 16.113,-4.363"/>
+      <g id="resistor-wiper" data-name="Wiper resistor" data-pins="{&quot;left&quot;:[0.0,0.0],&quot;right&quot;:[26.626,-0.001],&quot;wiper&quot;:[16.113,-15.203]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="Wiper resistor">
+        <path fill="none" stroke="#000000" stroke-linejoin="round" stroke-miterlimit="5" d="M0 0 L4.775 0 L6.271 -3.452 L8.846 3.543 L11.707 -3.544 L14.211 3.451 L16.929 -3.453 L19.647 3.497 L21.699 -0.001 L26.626 -0.001"/>
+        <line fill="none" stroke="#000000" stroke-linecap="round" stroke-miterlimit="10" x1="16.113" y1="-15.203" x2="16.113" y2="-8.043"/>
+        <polygon points="13.335,-10.149 16.113,-8.97 18.89,-10.149 16.113,-3.566"/>
       </g>
     </g>
     <text x="75" y="54" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#000000">Wiper resistor</text>
   </g>
   <g transform="translate(162 72)">
     <g transform="translate(55.131 24.65002)">
-      <g id="resistor-variable" data-name="Variable resistor" data-pins="{&quot;left&quot;:[0.0,0.0],&quot;right&quot;:[26.626,0.001]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="Variable resistor">
-        <path fill="none" stroke="#000000" stroke-linejoin="round" stroke-miterlimit="5" d="M0 0 L4.775 0 L6.271 -4.25 L8.846 4.363 L11.707 -4.362 L14.211 4.251 L16.929 -4.25 L19.647 4.307 L21.699 0.001 L26.626 0.001"/>
+      <g id="resistor-variable" data-name="Variable resistor" data-pins="{&quot;left&quot;:[0.0,0.0],&quot;right&quot;:[26.626,-0.001]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="Variable resistor">
+        <path fill="none" stroke="#000000" stroke-linejoin="round" stroke-miterlimit="5" d="M0 0 L4.775 0 L6.271 -3.452 L8.846 3.543 L11.707 -3.544 L14.211 3.451 L16.929 -3.453 L19.647 3.497 L21.699 -0.001 L26.626 -0.001"/>
         <line fill="none" stroke="#000000" stroke-linecap="round" stroke-miterlimit="10" x1="1.837" y1="6.1" x2="21.906" y2="-5.248"/>
         <polygon points="21.439,-1.794 21.099,-4.792 18.705,-6.629 25.803,-7.452"/>
       </g>
