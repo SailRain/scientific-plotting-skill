@@ -15,16 +15,18 @@ Use the user's specified template when provided. Otherwise, use the [bundled cir
 
 ## Choose the page width
 
-First lay out the circuit at its final type size. Measure the entire drawing, including strokes, terminal labels, routing, frames, and necessary margins. This gives the natural page width. For a one-column fit in a two-column article, use the template's actual column width when known. Otherwise use **82.5 mm** as the decision threshold for this circuit workflow. A drawing smaller than the available space keeps its natural width.
+Use the supplied layout when redrawing a circuit, even from a hand-drawn sketch or rough mockup. Preserve the relative positions of the panels, the order of components, the direction of signal flow, and continuous feedback paths. Adjust spacing, local wire bends, and label positions for clarity. Split a row, rearrange modules, or replace a continuous wire with matching signal labels across rows only when the user authorizes that change.
+
+Lay out the circuit at its final type size and template scale. Trim excess space, then measure the entire drawing, including strokes, terminal labels, wiring, frames, and the margins needed for legibility. This is its compact natural width. For a one-column fit in a two-column article, use the template's actual column width when known. Otherwise use **82.5 mm** as the decision threshold for this circuit workflow.
 
 | User's placement or width | Action |
 |---|---|
 | Explicit figure width | Set both output pages to that width and derive any unspecified height from the layout. Ask only if that width conflicts with another explicit placement requirement. |
-| One-column article, or permission to span both columns | Draw directly at natural width within the known text width. Adjust the layout at final type size if necessary. |
-| Unspecified placement, or two-column article with spanning unspecified | If the natural width is at or below the column limit, deliver directly, without a sizing question or a separate width notice. If wider, tell the user the estimated width and **wait for confirmation** before producing the figure. |
-| Explicitly confined to one column of a two-column article | Fit the circuit by adjusting spacing, rerouting wires, or rearranging modules at the requested type size. If it still exceeds the limit, report the width needed and ask whether to change the arrangement or span columns. |
+| One-column article, or permission to span both columns | Use the compact natural width, with the full text width as the upper limit when known. If the layout still exceeds that limit, report the width needed and ask which layout change is acceptable. |
+| Placement unspecified, or a two-column article with spanning undecided (including a preference for one column) | If the layout fits one column, deliver directly without a sizing question or a separate width notice. If it is wider, give the estimated width, ask whether the figure may span both columns, and wait for the user's answer. |
+| Spanning explicitly ruled out | Deliver directly if the layout fits one column. If it is wider, report the width needed and ask which layout change the user permits before reworking the circuit. |
 
-An 86 mm circuit fits a known 90 mm column directly. For a circuit measuring 108 mm with unspecified placement and template, ask “At 8 pt, this circuit is about 108 mm wide. May I use that width?” Once the user agrees, proceed at that width.
+An 86 mm circuit fits a known 90 mm column directly. For a circuit measuring 108 mm with unspecified placement and template, ask “At 8 pt, the original layout needs about 108 mm. May the figure span both columns?” If the user agrees, deliver it at 108 mm.
 
 ## Connect, layer, and color the circuit
 
