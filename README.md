@@ -61,8 +61,7 @@ The first four examples use numerical data from the [symmetric map of Field and 
       <td>Show how parts fit together or how a process unfolds. Explore the editable <a href="scientific-plotting/assets/examples/neuron_synapse.svg">neuron schematic</a> and <a href="scientific-plotting/assets/examples/research_flowchart.svg">decision flowchart</a>, or draw a <a href="scientific-plotting/references/plot-types/circuit-schematics.md">layered circuit schematic</a>.</td>
       <td align="center">
         <p><a href="docs/gallery/scientific_diagrams.png"><img src="docs/gallery/scientific_diagrams.png" width="290" alt="A neuron with a callout from the axon terminal to an enlarged synapse." /></a></p>
-        <p><a href="docs/gallery/feedback_diode_circuit.png"><img src="docs/gallery/feedback_diode_circuit.png" width="290" alt="Two left-facing diodes and an op-amp connected by blue wires, with a feedback resistor across the top." /></a><br />
-        <a href="scientific-plotting/references/plot-types/circuit-schematics.md">Diode feedback circuit</a></p>
+        <p><a href="docs/gallery/feedback_diode_circuit.png"><img src="docs/gallery/feedback_diode_circuit.png" width="290" alt="Two left-facing diodes and an op-amp connected by blue wires, with a feedback resistor across the top." /></a></p>
       </td>
     </tr>
   </tbody>
