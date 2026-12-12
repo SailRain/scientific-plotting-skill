@@ -22,6 +22,25 @@ For the four symbols below, the thin end corresponds to the template's local `le
 
 The function module shows `sin(·)` as an editable example. An input of `V` at the thin end gives `sin(V)` at the band. Replace the formula with the function in the supplied circuit, such as `tanh(·)`, `abs(·)`, or `cos(·)`. Retain both leads and center the text between the thin edge and the band. Keep the formula readable when mirroring the symbol.
 
+### Custom rectangular components
+
+If the selected library has no matching symbol, use **AD844** or **AD844 Wide** as a guide to body proportions, pin spacing, stroke width, and clearance around labels. Take the pin names, order, and functions from the circuit. The following dimensions are starting points at 8 pt, measured between stroke centerlines.
+
+| Reference | Body width | Body height | Pin row spacing |
+|---|---:|---:|---:|
+| AD844 | 14.13 pt | 19.29 pt | 10.50 pt |
+| AD844 Wide | 17.45 pt | 21.54 pt | 13.44 pt |
+
+Set the height from the number of pin rows and the width from the labels and designator at print size. Leave enough clearance around the text and trim excess space. For example, an RS trigger can use the AD844 Wide body with Q centered opposite R and S. A four-row device can use the AD844 row spacing and a wider body to fit longer labels.
+
+Use a consistent body size for each component type. Where possible, align connected pins on neighboring components so a straight wire can replace short, unnecessary bends.
+
+### T-shaped pin stub
+
+To add the optional `t-shaped-pin-stub` symbol, place its `base` anchor at the component pin and rotate or mirror the stub about that anchor to point outward. Group it with the component in the `Components` layer and match the component color by default.
+
+At the 10 pt template size, the lead is 6.5 pt long, the crossbar spans 4.125 pt, and the stroke is 1 pt wide. At 8 pt, these dimensions scale to 5.2 pt, 3.3 pt, and 0.8 pt, respectively.
+
 ## Choose the page width
 
 Use the supplied layout when redrawing a circuit, even from a hand-drawn sketch or rough mockup. Preserve the relative positions of the panels, the order of components, the direction of signal flow, and continuous feedback paths. Adjust spacing, local wire bends, and label positions for clarity. Split a row, rearrange modules, or replace a continuous wire with matching signal labels across rows only when the user authorizes that change.
