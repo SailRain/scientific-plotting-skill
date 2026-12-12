@@ -186,29 +186,7 @@ MATLAB raises mathematical subscripts by 2 pt from their native positions at eve
 
 ## Color Schemes
 
-Color schemes are shared configuration alongside the two workflow dimensions. The default and currently available scheme is **SailRain**, identified by `sailrain`. Its RGB definitions are maintained in one [scheme data file](scientific-plotting/assets/color-schemes/sailrain.json):
-
-| Plot role | SailRain colors |
-| --- | --- |
-| Numerical color maps | Pale green to deep blue for ordered magnitude. Blue through a light neutral to reddish brown for values on either side of a confirmed reference. |
-| Categorical maps and slices | A 13-color palette adapted from SailRain's two-dimensional bifurcation plots; choose distinguishable colors for the task rather than automatically taking the first N rows |
-| Time-domain waveforms | Red, blue, and black, in that priority order; keep each configured curve's color consistent across panels |
-| Independent 2D series | Reuse the ordered waveform palette for general series, without assigning time-domain meaning |
-| Bifurcation samples and Lyapunov exponent curves | Reuse the ordered waveform palette across confirmed bifurcation and exponent series, keeping each identity's color consistent across groups; the black zero reference line is separate from the series palette |
-| Phase trajectories | A darker cyan, defined separately from the categorical palette's bright cyan |
-| Diagram components and roles | Use distinguishable colors for confirmed roles. Circuits default to black on white and match the supplied circuit reference or requested colors by object. |
-
-Explicit user colors and confirmed task configuration take precedence. Without a specified color configuration, use SailRain. Record the selected palette rows and their mapping to the verified category display order or curve identities. The source category labels in the scheme are provenance only and must not be used to infer category meanings or numeric codes. If more distinct colors are needed than the relevant palette provides, confirm additional colors or another scheme; do not silently cycle, interpolate, or invent colors.
-
-After adding the skill's `scripts/` folder to the MATLAB path, load the scheme with:
-
-```matlab
-scheme = load_color_scheme(); % Equivalent to load_color_scheme('sailrain').
-selected_palette_rows = [1, 2, 12]; % Explicit selection used by the synthetic demo.
-categories.colors = scheme.categorical_colors(selected_palette_rows, :);
-```
-
-Supply the matching verified `categories.codes` and `categories.labels` before calling the renderer. The loader also returns `waveform_colors` and `phase_trajectory_color` for task-specific PDF plot scripts. The slice renderer continues to accept explicit RGB arrays and does not load a scheme itself. Fonts, line widths, axes, colorbar placement, and export settings retain their existing rules. See the [color-scheme reference](scientific-plotting/references/color-schemes.md) for the interface, selection rules, and instructions for adding a scheme.
+Choose a scheme by name from the [color scheme directory](scientific-plotting/assets/color-schemes/), or ask the skill which schemes are available. Each JSON file describes its palettes and supported uses. See the [shared color guide](scientific-plotting/references/color-schemes.md) for selection and examples.
 
 ## Requirements
 
@@ -629,7 +607,7 @@ Extend the two dimensions independently:
 
 The current package supplies the seven plot types and three article placements listed above. Additional plot families and presentation-oriented placements remain future extensions.
 
-To add a color scheme, add its JSON definition and document it in the shared [color-scheme reference](scientific-plotting/references/color-schemes.md), with appropriate verification. Only SailRain is bundled; additional authors' schemes can be added when their colors are supplied.
+To add a color scheme, place its JSON definition in the [color scheme directory](scientific-plotting/assets/color-schemes/). The [shared color guide](scientific-plotting/references/color-schemes.md#add-a-scheme) includes a minimal example.
 
 ## Run the Regression Checks
 
@@ -639,7 +617,7 @@ For the Python runtime, typography, and renderer tests, run from the repository 
 python -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
-The MATLAB tests cover the shared color scheme, slice layouts and export, measured text, and [2D Color Maps](tests/test_2d_color_maps.m). Run the suite from the repository checkout.
+The MATLAB tests cover color scheme discovery and selection, slice layouts and export, measured text, and [2D Color Maps](tests/test_2d_color_maps.m). Run the suite from the repository checkout.
 
 ```matlab
 repo_root = '/absolute/path/to/scientific-plotting-skill';
@@ -670,7 +648,6 @@ Tests require Times New Roman and write outputs to new temporary directories. Th
     │   └── openai.yaml
     ├── assets/
     │   ├── color-schemes/
-    │   │   └── sailrain.json
     │   ├── default-three-slice-preview.png
     │   └── examples/
     │       ├── color_maps/
@@ -688,7 +665,9 @@ Tests require Times New Roman and write outputs to new temporary directories. Th
         ├── demo_2d_color_maps.m
         ├── demo_bifurcation_slices.m
         ├── draw_scientific_text.m
+        ├── list_color_schemes.m
         ├── load_color_scheme.m
+        ├── select_palette.m
         ├── render_2d_color_maps.m
         ├── render_bifurcation_slices.m
         ├── render_slice_plots.m

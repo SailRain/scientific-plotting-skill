@@ -1,11 +1,15 @@
 """Exercise the Python color-map entry point with the MATLAB demo and edge cases."""
 
 import csv
+import json
+import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from textwrap import dedent
 from xml.etree import ElementTree as ET
 
 import numpy as np
@@ -128,6 +132,110 @@ class ColorMapTests(unittest.TestCase):
                                      colors[(row+col) % 3])
             for i, color in enumerate(colors):
                 self.check_color(root, im, "panel-1-colorbar-frame", .5, 1-(i+.5)/3, color)
+
+    def test_default_and_named_categorical_palette_rows(self):
+        scheme = load_color_scheme("random_boat")
+        categories = dict(codes=[20, -4], labels=["First", "Second"], palette_indices=[11, 2])
+        panel = dict(geometry="grid", scale="categorical", values=[[20, -4]],
+                     x_edges=[0, 1, 2], y_edges=[0, 1], categories=categories)
+        other = {**panel, "categories": {**categories, "palette": "blue_yellow_categories"}}
+        output = self.render([panel, other], scheme_id="random_boat")
+        root, _ = svg_content(output)
+        with Image.open(output["preview"]) as image:
+            for i, name in enumerate(("warm_categories", "blue_yellow_categories"), start=1):
+                colors = scheme["named_palettes"][name]
+                for j, row in enumerate(categories["palette_indices"]):
+                    self.check_color(root, image, f"panel-{i}-frame", (j+.5)/2, .5, colors[row-1])
+                    self.check_color(root, image, f"panel-{i}-colorbar-frame", .5, 1-(j+.5)/2, colors[row-1])
+        for overrides in (dict(palette="ochre"), dict(palette_indices=[1, 12])):
+            with self.subTest(overrides=overrides), self.assertRaises(ValueError):
+                self.render({**panel, "categories": {**categories, **overrides}}, scheme_id="random_boat")
+        explicit = [[.1, .2, .3], [.4, .5, .6]]
+        output = self.render({**panel, "categories": {**categories, "palette": "unused", "colors": explicit}},
+                             scheme_id="random_boat")
+        root, _ = svg_content(output)
+        with Image.open(output["preview"]) as image:
+            self.check_color(root, image, "panel-1-frame", .25, .5, explicit[0])
+
+    def test_new_definitions_in_an_isolated_skill(self):
+        skill = self.prefix.parent / "skill"
+        scripts = skill / "scripts"
+        assets = skill / "assets" / "color-schemes"
+        scripts.mkdir(parents=True)
+        assets.mkdir(parents=True)
+        for filename in ("scientific_plotting.py", "render_2d_color_maps.py"):
+            shutil.copyfile(ROOT / "scientific-plotting" / "scripts" / filename, scripts / filename)
+
+        def install(scheme_id, display_name, **fields):
+            data = dict(id=scheme_id, display_name=display_name, author="Synthetic", source_note="Test colors",
+                        **fields)
+            (assets / (scheme_id + ".json")).write_text(json.dumps(data), encoding="utf-8")
+
+        ramp = [[0, .2, 0], [.8, .4, .2]]
+        roles = [[.8, 0, .5], [0, .7, .5]]
+        long = roles + [[1, 1, 0], [0, .5, 1]]
+        install("synthetic-ramp", "Blue / Amber", sequential_colors=ramp)
+        install("synthetic", "Synthetic Named", named_palettes=dict(short=roles, long=long, bands=roles),
+                palette_groups=dict(series=["short", "long"], categories=["bands"]),
+                palette_defaults=dict(series=["short", "long"], flat_categories="bands"))
+        for ignored in ("._hidden.json", ".hidden.json", "invalid!.json"):
+            (assets / ignored).write_text("not a definition", encoding="utf-8")
+
+        # Run from outside the skill with only the copied scripts on the import path.
+        env = {**os.environ, "PYTHONPATH": str(scripts)}
+        temp = self.prefix.parent
+        def run(code):
+            return subprocess.check_output([sys.executable, "-c", code], cwd=temp, env=env, text=True)
+
+        data = json.loads(run(dedent("""
+            import json
+            from pathlib import Path
+            from scientific_plotting import list_color_schemes, load_color_scheme, select_palette
+            from render_2d_color_maps import render_2d_color_maps
+            scheme = load_color_scheme("  SYNTHETIC NAMED ")
+            print(json.dumps([list_color_schemes(), select_palette(scheme, "series", 4)]), flush=True)
+            base = dict(geometry="grid", x_edges=[0, 1, 2], y_edges=[0, 1])
+            for name, panel, prefix in [
+                ("BLUE / AMBER", dict(scale="numeric", values=[[0, 1]]), "ramp"),
+                ("synthetic", dict(scale="categorical", values=[[8, 2]],
+                    categories=dict(codes=[8, 2], labels=["B", "A"], palette_indices=[2, 1])), "named"),
+            ]:
+                render_2d_color_maps({**base, **panel}, dict(output_prefix=Path(prefix), scheme_id=name))
+            """)))
+        self.assertEqual(data, [[dict(id="synthetic", display_name="Synthetic Named"),
+                                 dict(id="synthetic-ramp", display_name="Blue / Amber")], long])
+        for prefix, expected in (("ramp", ramp), ("named", roles[::-1])):
+            root = ET.parse(temp / (prefix + ".svg")).getroot()
+            with Image.open(temp / (prefix + "_preview.png")) as image:
+                for j, color in enumerate(expected):
+                    self.check_color(root, image, "panel-1-frame", (j+.5)/2, .5, color)
+
+        # Duplicate display names remain independently reachable by exact ID.
+        install("synthetic-ramp", "Synthetic Named", sequential_colors=ramp)
+        lookup = dedent("""
+            from scientific_plotting import load_color_scheme
+            assert load_color_scheme("synthetic-ramp")["id"] == "synthetic-ramp"
+            try:
+                load_color_scheme("Synthetic Named")
+            except ValueError as error:
+                assert "Ambiguous" in str(error) and "synthetic" in str(error)
+            else:
+                raise AssertionError("Expected ambiguous display name")
+            """)
+        run(lookup)
+
+    def test_explicit_numeric_ramp_for_scheme_without_scalar_colors(self):
+        panel = dict(geometry="grid", scale="numeric", values=[[0, 1]],
+                     x_edges=[0, 1, 2], y_edges=[0, 1])
+        for extra, field in [({}, "sequential_colors"), ({"reference": .5}, "diverging_colors")]:
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, field):
+                self.render({**panel, **extra}, scheme_id="random_boat")
+        colors = [[0, .2, .4], [.8, .6, .4]]
+        output = self.render({**panel, "colors": colors}, scheme_id="random_boat")
+        root, _ = svg_content(output)
+        with Image.open(output["preview"]) as image:
+            for i, color in enumerate(colors):
+                self.check_color(root, image, "panel-1-frame", (i+.5)/2, .5, color)
 
     def test_dense_numeric_pdf_keeps_gradient_and_boundary_cells_vector(self):
         n = 500

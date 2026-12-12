@@ -146,7 +146,8 @@ if present(s,'colors')
 elseif isfield(scheme,scheme_field)
     colors = rgb8(scheme.(scheme_field),scheme_field);
 else
-    error('ColorMap:MissingPalette','Provide panel colors or a scheme with %s.',scheme_field);
+    error('ColorMap:MissingPalette','Color scheme %s has no %s. Supply panel.colors or select a scheme with this ramp.', ...
+        scheme.id,scheme_field);
 end
 n = size(colors,1);
 if n < 2 || (has_ref && mod(n,2) == 0)
@@ -218,10 +219,11 @@ if present(c,'colors')
     colors = rgb8(c.colors,'categories.colors');
 elseif present(c,'palette_indices')
     ids = vector(c.palette_indices,'categories.palette_indices');
-    if any(ids ~= fix(ids) | ids < 1 | ids > size(scheme.categorical_colors,1))
+    palette = select_palette(scheme,'flat_categories',[],option(c,'palette',''));
+    if any(ids ~= fix(ids) | ids < 1 | ids > size(palette,1))
         error('ColorMap:InvalidCategories','categories.palette_indices must index rows of the selected scheme.');
     end
-    colors = rgb8(scheme.categorical_colors(ids,:), 'categorical_colors');
+    colors = rgb8(palette(ids,:), 'categorical_colors');
 else
     error('ColorMap:MissingPalette','Provide verified categories.colors or select scheme rows via categories.palette_indices.');
 end

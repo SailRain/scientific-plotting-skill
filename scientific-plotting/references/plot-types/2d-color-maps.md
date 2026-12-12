@@ -12,7 +12,9 @@ Inspect the supplied data, accompanying metadata, and relevant generating progra
 - **Category codes.** Supply a verified code, label, and color for each category, in the intended colorbar order. If the source stores text categories, map those strings to the verified category table in the adapter, preserving order and checking for unmatched entries. Paint each cell with its category color and center its label on the matching colorbar band. Numeric storage, grid density, and palette provenance do not establish category meanings.
 - **Missing values.** Carry a documented missing-value mask or convert a documented sentinel to a missing entry in the adapter. Keep zero as an observed value when the source defines it that way. Identify the missing-value treatment in the drawing or caption and keep it distinguishable from valid cells.
 
-Honor explicit colors and confirmed task mappings before choosing defaults from the [shared color scheme](../color-schemes.md). Preserve verified limits, ticks, and reference values for each panel.
+Use the [shared color guide](../color-schemes.md) to select the scale. Preserve verified limits, ticks, and reference values for each panel.
+
+Set `options.scheme_id` to the requested scheme for both panels. With `categories.palette_indices`, each categorical panel can select a named discrete table via `categories.palette`. Numerical panels use sequential or diverging RGB stops, depending on the presence of a reference value.
 
 ## Fit the figure to its placement
 

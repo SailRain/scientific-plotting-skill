@@ -16,7 +16,7 @@ from matplotlib.figure import Figure
 from matplotlib.font_manager import FontProperties
 import numpy as np
 
-from scientific_plotting import load_color_scheme, math_label, plotting_style, publish_outputs
+from scientific_plotting import load_color_scheme, math_label, plotting_style, publish_outputs, select_palette
 
 PT_PER_MM = 72 / 25.4
 SVG = "http://www.w3.org/2000/svg"
@@ -161,6 +161,8 @@ def _numeric(panel, data, scheme, compact):
     if ref is not None:
         ref = _vector(ref, "reference", 1)[0]
     key = "sequential_colors" if ref is None else "diverging_colors"
+    if "colors" not in panel and key not in scheme:
+        raise ValueError(f"Supply panel colors or select a scheme with {key}.")
     colors = _rgb(panel["colors"] if "colors" in panel else scheme[key], "colors")
     if len(colors) < 2 or (ref is not None and len(colors) % 2 != 1):
         raise ValueError("A ramp needs two stops or more, and an odd number around a reference")
@@ -204,7 +206,10 @@ def _categories(panel, data, scheme):
     if "colors" in category:
         colors = _rgb(category["colors"], "category colors")
     else:
-        palette = _rgb(scheme["categorical_colors"], "categorical palette")
+        palette = _rgb(select_palette(scheme, "flat_categories", palette=category.get("palette")),
+                       "categorical palette")
+        if "palette_indices" not in category:
+            raise ValueError("Provide category colors or select rows with palette_indices.")
         ids = _vector(category["palette_indices"], "palette_indices", len(codes))
         if not np.all((ids == ids.astype(int)) & (ids >= 1) & (ids <= len(palette))):
             raise ValueError("palette_indices must be valid one-based scheme rows")
@@ -520,7 +525,7 @@ def _svg(panels, options, target):
             w, h, _ = renderer.get_text_width_height_descent(s, prop, ismath=math)
             return w, h
 
-        scheme = load_color_scheme(options.get("scheme_id", "sailrain"))
+        scheme = load_color_scheme(options["scheme_id"]) if "scheme_id" in options else load_color_scheme()
         views = [_view(_prepare(panel, scheme, compact), fs, compact, width, measure) for panel in panels]
         extras = sum(v.left+v.right for v in views) + 2*pad + (count-1)*gutter
         min_frame = max(v.min_width for v in views)

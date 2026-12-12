@@ -77,6 +77,41 @@ opts = struct('output_prefix',fullfile(testCase.TestData.directory,'crowded'), .
 verifyError(testCase,@() render_2d_color_maps({p p},opts),'ColorMap:WidthConflict');
 end
 
+function testNamedCategoricalPalettesAndNumericOverride(testCase)
+scheme = load_color_scheme('random_boat');
+opts = struct('scheme_id',scheme.id, ...
+    'output_prefix',fullfile(testCase.TestData.directory,'named_categories'));
+p = numeric_grid();
+p.scale = 'categorical';
+p.color_label = 'Class';
+p.categories = struct('codes',[4 1 2],'labels',{{'C','A','B'}},'palette_indices',[11 1 6]);
+q = p;
+q.categories.palette = 'blue_yellow_categories';
+out = render_2d_color_maps({p,q},opts);
+img = imread(out.preview);
+palettes = {scheme.named_palettes.warm_categories,scheme.named_palettes.blue_yellow_categories};
+for i = 1:2
+    palette = palettes{i}(p.categories.palette_indices,:);
+    box = svg_box(out.svg,sprintf('panel-%d-colorbar-frame',i));
+    for k = 1:3
+        verify_pixel(testCase,img,box,.5,1-(k-.5)/3,255*palette(k,:));
+    end
+    box = svg_box(out.svg,sprintf('panel-%d-frame',i));
+    verify_pixel(testCase,img,box,.8,.98,255*palette(1,:)); % Last cell, first source row.
+end
+q.categories.palette = 'ochre';
+verifyError(testCase,@() render_2d_color_maps(q,opts),'ColorScheme:InvalidPalette');
+q.categories.colors = [1 0 0;0 1 0;0 0 1];
+n = numeric_grid();
+verifyError(testCase,@() render_2d_color_maps(n,opts),'ColorMap:MissingPalette');
+n.colors = [0 0 0;1 1 1];
+opts.output_prefix = fullfile(testCase.TestData.directory,'named_overrides');
+out = render_2d_color_maps({q,n},opts);
+img = imread(out.preview);
+box = svg_box(out.svg,'panel-1-colorbar-frame');
+verify_pixel(testCase,img,box,.5,5/6,[255 0 0]);
+end
+
 function testRejectedMetadata(testCase)
 p = numeric_grid();
 opts.output_prefix = fullfile(testCase.TestData.directory,'invalid');

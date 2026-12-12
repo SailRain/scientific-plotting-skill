@@ -3,6 +3,14 @@
   "display_name": "SailRain",
   "author": "SailRain",
   "source_note": "The categorical palette is adapted from SailRain's two-dimensional bifurcation plots. Source labels record provenance only and do not define categories in other datasets. Waveform and phase-trajectory colors follow SailRain's stated preferences. The sequential and diverging scales reproduce the approved 2D Color Maps examples.",
+  "usage_note": "Assign waveform colors in confirmed series order across panels. Independent 2D series, bifurcation samples, and exponent curves reuse the waveform palette. Phase trajectories have a separate color and may share it when distinct colors are unnecessary.",
+  "palette_notes": {
+    "waveform_colors": "Use red, blue, then black for distinct series identities. In a bifurcation and exponent comparison, assign the sample series first and then the exponent series.",
+    "phase_trajectory_color": "Use the single darker cyan for a phase trajectory, including the phase view paired with a waveform.",
+    "categorical_colors": "Choose distinguishable rows for the confirmed display order in flat maps, slices, or labeled diagram roles. Source labels record the origin of the colors.",
+    "sequential_colors": "Map increasing numerical magnitude from pale green to deep blue.",
+    "diverging_colors": "Map low values to blue, the reference value to the light middle stop, and high values to reddish brown."
+  },
   "categorical_source_labels": ["RS", "P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8", "P9", "MP", "CH", "UB"],
   "categorical_colors": [
     [0.45, 0.45, 0.45],

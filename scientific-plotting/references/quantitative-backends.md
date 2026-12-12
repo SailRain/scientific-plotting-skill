@@ -21,14 +21,15 @@ For the four coordinate-based workflows, write a task-specific script reading th
 
 ```python
 from matplotlib.figure import Figure
-from scientific_plotting import export_vector_pdf, load_color_scheme, math_label, plotting_style
+from scientific_plotting import export_vector_pdf, load_color_scheme, math_label, plotting_style, select_palette
 
 # The adapter has read t and signal, and computed canvas_mm and axes_rect
 # from the chosen placement and the actual labels.
 with plotting_style(font_size=8):
     fig = Figure(figsize=tuple(mm / 25.4 for mm in canvas_mm))
     ax = fig.add_axes(axes_rect)
-    ax.plot(t, signal, color=load_color_scheme()["waveform_colors"][0])
+    line_color = select_palette(load_color_scheme(), "series", 1)[0]
+    ax.plot(t, signal, color=line_color)
     ax.set_xlabel(math_label({"text": "t", "font_angle": "italic"}))
     ax.set_ylabel(math_label({"text": "x", "font_angle": "italic", "subscript": "1"}))
     proof = export_vector_pdf(fig, output_pdf)

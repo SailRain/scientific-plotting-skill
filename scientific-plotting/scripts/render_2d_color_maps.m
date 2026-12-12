@@ -15,7 +15,11 @@ function output = render_2d_color_maps(panels, options)
     if ~iscell(panels) || ~ismember(numel(panels),[1 2])
         error('ColorMap:PanelCount','Supply one or two panels in reading order.');
     end
-    scheme = load_color_scheme(option(options,'scheme_id','sailrain'));
+    if isfield(options,'scheme_id') && ~isempty(options.scheme_id)
+        scheme = load_color_scheme(options.scheme_id);
+    else
+        scheme = load_color_scheme();
+    end
     count = numel(panels);
     placement = validatestring(option(options,'placement','one-column-document-full-width'), ...
         {'one-column-document-full-width','two-column-document-single-column','two-column-document-spanning'});

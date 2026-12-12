@@ -1,20 +1,23 @@
 """Runtime selection, shared native typography, and paired output regressions."""
 
 from pathlib import Path
+import json
 import subprocess
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import mock_open, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scientific-plotting" / "scripts"))
 
 import matplotlib as mpl
+import numpy as np
+from PIL import Image
 from matplotlib.figure import Figure
 from matplotlib.font_manager import FontProperties
 from matplotlib.mathtext import MathTextParser
 
-from scientific_plotting import export_vector_pdf, load_color_scheme, math_label, plotting_style, publish_outputs
+from scientific_plotting import export_vector_pdf, list_color_schemes, load_color_scheme, math_label, plotting_style, publish_outputs, select_palette
 from select_plot_backend import select_backend
 
 
@@ -70,6 +73,113 @@ class PythonPlottingTest(unittest.TestCase):
                 self.assertGreater(visible[-1][3], visible[-3][3])
                 self.assertIn("−", [row[0] for row in visible])
                 self.assertEqual(mpl.rcParams["svg.fonttype"], "none")
+
+    def test_palette_selection(self):
+        current = load_color_scheme()
+        self.assertEqual(select_palette(current, "series", 3), current["waveform_colors"])
+        self.assertEqual(select_palette(current, "phase"), [current["phase_trajectory_color"]])
+        with self.assertRaisesRegex(ValueError, "contains 1"):
+            select_palette(current, "phase", 2)
+
+        scheme = load_color_scheme("random_boat")
+        palettes = scheme["named_palettes"]
+        self.assertEqual(scheme["waveform_colors"], palettes["navy_vermilion"])
+        self.assertEqual(scheme["phase_trajectory_color"], palettes["navy_vermilion"][0])
+        self.assertEqual(scheme["categorical_colors"], palettes["warm_categories"])
+        # Editing a task's resolved RGB must leave the source palette reusable.
+        custom = select_palette(scheme, "series", 1)
+        custom[0][0] = 1
+        self.assertNotEqual(custom[0], select_palette(scheme, "series", 1)[0])
+        scheme["waveform_colors"][0][0] = 1
+        scheme["phase_trajectory_color"][0] = 1
+        scheme["categorical_colors"][0][0] = 1
+        for role in ("series", "phase", "flat_categories"):
+            self.assertNotEqual(select_palette(scheme, role, 1)[0][0], 1)
+        for role in ("series", "phase"):
+            for n in (1, 2):
+                self.assertEqual(select_palette(scheme, role, n), palettes["navy_vermilion"][:n])
+            self.assertEqual(select_palette(scheme, role, 3), palettes["blue_orange_green"])
+        self.assertEqual(select_palette(scheme, "slice_categories"), palettes["multicolor_categories"])
+        self.assertEqual(select_palette(scheme, "objects", palette="peach_sky"), palettes["peach_sky"])
+        for role, count, pal in [("series", 4, None), ("phase", 12, None), ("series", 1, "other"),
+                                 ("phase", 2, "ochre"), ("objects", 1, None),
+                                 ("slice_categories", 2, "blue_pink"), ("series", 1, "peach_sky"),
+                                 ("series", 0, None), ("series", True, None), ("invalid", 1, None)]:
+            with self.subTest(role=role, count=count, palette=pal), self.assertRaises(ValueError):
+                select_palette(scheme, role, count, pal)
+
+    def test_named_palette_validation(self):
+        path = Path(__file__).resolve().parents[1] / "scientific-plotting/assets/color-schemes/random_boat.json"
+        for edit in (lambda data: data["named_palettes"].update(unassigned=[[0, 0, 0]]),
+                     lambda data: data.update(waveform_colors=[[0, 0, 0]]),
+                     lambda data: data["palette_defaults"].update(series="peach_sky"),
+                     lambda data: data["palette_defaults"].update(series=[]),
+                     lambda data: data["palette_defaults"].update(phase=["ochre", "ochre"]),
+                     lambda data: data["palette_defaults"].update(slice_categories=["warm_categories"]),
+                     lambda data: data["named_palettes"].update(blue_amber=[[0, 1.1, 0]])):
+            data = json.loads(path.read_text(encoding="utf-8"))
+            edit(data)
+            with patch.object(Path, "open", mock_open(read_data=json.dumps(data))), self.assertRaises(ValueError):
+                load_color_scheme("random_boat")
+
+    def test_discovered_bundled_definitions(self):
+        entries = list_color_schemes()
+        ids = [entry["id"] for entry in entries]
+        self.assertEqual(ids, sorted(set(ids)))
+        self.assertTrue({"sailrain", "random_boat"}.issubset(ids))
+        for entry in entries:
+            with self.subTest(scheme=entry["id"]):
+                scheme = load_color_scheme(entry["id"])
+                self.assertEqual(entry, {"id": scheme["id"], "display_name": scheme["display_name"]})
+                for role, group in (("series", "series"), ("objects", "objects"),
+                                    ("flat_categories", "categories"), ("phase", "series")):
+                    for name in scheme.get("palette_groups", {}).get(group, []):
+                        self.assertEqual(select_palette(scheme, role, palette=name),
+                                         scheme["named_palettes"][name])
+
+    def test_partial_definitions_and_legacy_thresholds(self):
+        metadata = dict(id="sailrain", display_name="Synthetic", author="Synthetic", source_note="Test colors")
+
+        def load(**fields):
+            with patch.object(Path, "open", mock_open(read_data=json.dumps({**metadata, **fields}))):
+                return load_color_scheme("sailrain")
+
+        red = [[1, 0, 0]]
+        rgb = red + [[0, 1, 0], [0, 0, 1]]
+        wave = load(waveform_colors=red)
+        self.assertEqual(select_palette(wave, "series"), red)
+        with self.assertRaisesRegex(ValueError, "phase"):
+            select_palette(wave, "phase")
+        with self.assertRaisesRegex(ValueError, "palette or numerical ramp"):
+            load()
+        with self.assertRaisesRegex(ValueError, "Source labels"):
+            load(waveform_colors=red, categorical_source_labels=["Class"])
+        fields = dict(named_palettes=dict(long=rgb, short=red, classes=red),
+                      palette_groups=dict(series=["long", "short"], categories=["classes"]))
+        manual = load(**fields)
+        self.assertEqual(select_palette(manual, "phase", palette="short"), red)
+        with self.assertRaisesRegex(ValueError, "No phase default"):
+            select_palette(manual, "phase")
+        legacy = load(**fields, palette_defaults=dict(
+            series_pair="long", series_triple="long", phase="short", flat_categories="classes",
+            slice_categories="classes"))
+        with self.assertRaisesRegex(ValueError, "contains 1"):
+            select_palette(legacy, "phase", 2)
+        self.assertEqual(select_palette(legacy, "phase", 3), rgb)
+
+    def test_named_series_colors_in_exported_pdf(self):
+        colors = select_palette(load_color_scheme("random_boat"), "series", 3)
+        with tempfile.TemporaryDirectory() as root, plotting_style():
+            fig = Figure(figsize=(2, 1))
+            ax = fig.add_axes([0, 0, 1, 1], xlim=(0, 1), ylim=(0, 1))
+            positions = [.25, .5, .75]
+            for y, color in zip(positions, colors):
+                ax.plot([.1, .9], [y, y], color=color, linewidth=1.)
+            proof = export_vector_pdf(fig, Path(root) / "lines.pdf")
+            with Image.open(proof) as image:
+                for y, rgb in zip(positions, colors):
+                    pixel = image.getpixel((image.width // 2, round(image.height * (1-y))))
+                    np.testing.assert_allclose(pixel[:3], np.asarray(rgb) * 255, atol=1)
 
     def test_publish_rollback(self):
         with tempfile.TemporaryDirectory() as root:

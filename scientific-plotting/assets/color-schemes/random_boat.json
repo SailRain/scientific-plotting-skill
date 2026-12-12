@@ -1,0 +1,125 @@
+{
+  "id": "random_boat",
+  "display_name": "Random Boat",
+  "author": "Random Boat",
+  "source_note": "Named palettes for series, categorical maps and slices, region shading, and selected diagram objects.",
+  "usage_note": "Count distinct series identities across the figure, including its phase and waveform views. Keep each identity the same color wherever it appears. Choose distinguishable categorical rows for the verified display order.",
+  "palette_notes": {
+    "navy_vermilion": "Navy followed by vermilion for one or two series or phase trajectories.",
+    "blue_amber": "Blue followed by amber for two series identities.",
+    "blue_brick": "Blue followed by brick red for two series identities.",
+    "blue_orange_green": "Blue, orange, then green for three series or phase trajectories.",
+    "purple_teal_rose": "Purple, teal, then rose for three series identities.",
+    "blue_pink": "Blue followed by pink for two bifurcation sample series when requested.",
+    "red_blue": "Red followed by blue for two exponent series when requested. The zero reference uses its own annotation style.",
+    "ochre": "Ochre for one waveform when requested.",
+    "warm_categories": "The eleven discrete rows progress from dark neutrals through mauve, coral, and yellow to orange and red. Use selected rows in flat categorical maps.",
+    "multicolor_categories": "The eleven discrete hues distinguish labeled categories in slices.",
+    "blue_yellow_categories": "The eleven discrete category colors progress from deep blue through gray to yellow.",
+    "peach_sky": "Use pale peach for the first confirmed background region and pale sky blue for the second. Record the two region meanings.",
+    "circuit_accents": "The four rows color a wire red, paired device fills green, a coupling-device fill rose, and an input arrow blue. Apply colors to the requested objects.",
+    "diagram_fills": "Select pale blue, pale green, pale peach, lavender, and pink, in row order, for explicitly labeled diagram roles."
+  },
+  "palette_defaults": {
+    "series": ["navy_vermilion", "blue_orange_green"],
+    "phase": ["navy_vermilion", "blue_orange_green"],
+    "flat_categories": "warm_categories",
+    "slice_categories": "multicolor_categories"
+  },
+  "palette_groups": {
+    "series": ["navy_vermilion", "blue_amber", "blue_brick", "blue_orange_green", "purple_teal_rose", "blue_pink", "red_blue", "ochre"],
+    "categories": ["warm_categories", "multicolor_categories", "blue_yellow_categories"],
+    "objects": ["peach_sky", "circuit_accents", "diagram_fills"]
+  },
+  "named_palettes": {
+    "navy_vermilion": [
+      [0.121568627, 0.22745098, 0.576470588],
+      [0.835294118, 0.368627451, 0]
+    ],
+    "blue_amber": [
+      [0.231372549, 0.470588235, 0.764705882],
+      [0.878431373, 0.509803922, 0.078431373]
+    ],
+    "blue_brick": [
+      [0.121568627, 0.360784314, 0.580392157],
+      [0.858823529, 0.258823529, 0.129411765]
+    ],
+    "blue_orange_green": [
+      [0, 0.447058824, 0.698039216],
+      [0.835294118, 0.368627451, 0],
+      [0, 0.619607843, 0.450980392]
+    ],
+    "purple_teal_rose": [
+      [0.549019608, 0.250980392, 0.650980392],
+      [0, 0.580392157, 0.658823529],
+      [0.8, 0.239215686, 0.431372549]
+    ],
+    "blue_pink": [
+      [0.066666667, 0.443137255, 0.745098039],
+      [0.949019608, 0.403921569, 0.77254902]
+    ],
+    "red_blue": [
+      [1, 0, 0],
+      [0, 0, 1]
+    ],
+    "ochre": [
+      [0.823529412, 0.588235294, 0.219607843]
+    ],
+    "warm_categories": [
+      [0.105882353, 0.105882353, 0.117647059],
+      [0.215686275, 0.247058824, 0.317647059],
+      [0.364705882, 0.341176471, 0.419607843],
+      [0.556862745, 0.333333333, 0.447058824],
+      [0.709803922, 0.396078431, 0.462745098],
+      [0.898039216, 0.419607843, 0.435294118],
+      [0.956862745, 0.635294118, 0.380392157],
+      [0.91372549, 0.768627451, 0.415686275],
+      [0.964705882, 0.88627451, 0.498039216],
+      [1, 0.478431373, 0],
+      [0.878431373, 0, 0]
+    ],
+    "multicolor_categories": [
+      [0.133333333, 0.133333333, 0.133333333],
+      [0, 0.533333333, 0.337254902],
+      [0.529411765, 0.337254902, 0.57254902],
+      [0.952941176, 0.764705882, 0],
+      [0, 0.403921569, 0.647058824],
+      [0.552941176, 0.71372549, 0],
+      [0.901960784, 0.560784314, 0.674509804],
+      [0.396078431, 0.270588235, 0.133333333],
+      [0.631372549, 0.792156863, 0.945098039],
+      [0.952941176, 0.517647059, 0],
+      [0.745098039, 0, 0.196078431]
+    ],
+    "blue_yellow_categories": [
+      [0, 0.164705882, 0.37254902],
+      [0.109803922, 0.223529412, 0.435294118],
+      [0.235294118, 0.290196078, 0.423529412],
+      [0.325490196, 0.352941176, 0.42745098],
+      [0.407843137, 0.415686275, 0.443137255],
+      [0.48627451, 0.482352941, 0.470588235],
+      [0.57254902, 0.552941176, 0.470588235],
+      [0.666666667, 0.62745098, 0.450980392],
+      [0.760784314, 0.701960784, 0.411764706],
+      [0.862745098, 0.784313725, 0.349019608],
+      [0.964705882, 0.866666667, 0.247058824]
+    ],
+    "peach_sky": [
+      [1, 0.937254902, 0.870588235],
+      [0.819607843, 0.917647059, 1]
+    ],
+    "circuit_accents": [
+      [0.8, 0, 0],
+      [0.376470588, 0.662745098, 0.090196078],
+      [0.8, 0, 0.4],
+      [0, 0, 1]
+    ],
+    "diagram_fills": [
+      [0.960784314, 0.97254902, 0.988235294],
+      [0.956862745, 0.968627451, 0.956862745],
+      [0.988235294, 0.968627451, 0.956862745],
+      [0.97254902, 0.956862745, 0.988235294],
+      [1, 0.909803922, 0.925490196]
+    ]
+  }
+}

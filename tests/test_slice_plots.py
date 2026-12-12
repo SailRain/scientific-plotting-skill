@@ -11,7 +11,7 @@ from PIL import Image
 SCRIPTS = Path(__file__).resolve().parents[1] / "scientific-plotting" / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 from render_slice_plots import render_slice_plots
-from scientific_plotting import load_color_scheme, plotting_style
+from scientific_plotting import load_color_scheme, plotting_style, select_palette
 
 
 def fixture(count):
@@ -71,6 +71,23 @@ class SlicePlotTests(unittest.TestCase):
                              ["y_label_1", "y_label_4"])
             with Image.open(Path(tmp)/"slice_preview.png") as preview:
                 self.assertAlmostEqual(preview.width, 500, delta=1)
+
+    def test_named_palette_in_exported_slice(self):
+        planes, categories, options = fixture(1)
+        scheme = load_color_scheme("random_boat")
+        colors = np.asarray(select_palette(scheme, "slice_categories"))[[10, 0, 4]]
+        with tempfile.TemporaryDirectory() as tmp:
+            prefix = Path(tmp) / "slice"
+            _, ax, cb = render_slice_plots(planes, {**categories, "colors": colors}, NARROW,
+                                             options={**options, "output_prefix": prefix})
+            mesh = ax.collections[0]
+            centers = (mesh.get_coordinates()[1:, 1:] + mesh.get_coordinates()[:-1, :-1]) / 2
+            with Image.open(prefix.with_suffix(".png")) as image:
+                for axes, points, rgb in [(ax, centers.reshape(-1, 2), colors[mesh.get_array().ravel()]),
+                                          (cb.ax, [[.5, i] for i in range(len(colors))], colors)]:
+                    xy = np.rint(axes.transData.transform(points)).astype(int)
+                    samples = [image.getpixel((int(x), image.height-1-int(y)))[:3] for x, y in xy]
+                    np.testing.assert_allclose(samples, rgb*255, atol=1)
 
     def test_placements(self):
         for placement, count, width, columns in [(NARROW, 1, None, 1), (NARROW, 3, None, 3),

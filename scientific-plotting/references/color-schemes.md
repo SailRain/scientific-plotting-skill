@@ -1,97 +1,61 @@
 # Shared Color Schemes
 
-Color schemes provide reusable color choices across plot types and placements. They do not add a third routing dimension or change fonts, line widths, plot-box dimensions, colorbar placement, axis styles, time windows, or export requirements. Continue to apply the [main workflow](../SKILL.md), selected plot-type reference, and selected placement.
+The [color scheme directory](../assets/color-schemes/) contains one JSON file per scheme. To answer “Which schemes are available?”, read the directory or call `list_color_schemes()` in MATLAB or Python. Report the display names and IDs found there. Read the selected definition for its supported roles, defaults, palette notes, and RGB values.
 
-## 1. Available Schemes and Precedence
+## Choose colors for a figure
 
-| ID | Display name and author | Status | Definition |
-| --- | --- | --- | --- |
-| `sailrain` | SailRain | Default; currently the only bundled scheme | [SailRain color data](../assets/color-schemes/sailrain.json) |
+1. Apply the user's explicit colors and confirmed task mappings first. If the user specifies only one curve color, use it for all curves in every panel, including both views of a phase/waveform pair.
+2. Load the requested scheme by ID or display name. With no request, `load_color_scheme()` selects SailRain. If display names match more than one scheme, use the ID to disambiguate.
+3. Select the palette for the plot role. A named palette overrides the role's default. If the scheme lacks the requested role or has too few distinct colors, use explicit task colors when available. Otherwise ask for colors or another scheme. Deliberate reuse is allowed when requested.
+4. Record the scheme ID, palette, selected rows, identity-to-RGB mapping, and overrides in the task configuration. Use the verified task and dataset to interpret variables, classes, and regions. The plot type and placement govern typography, axes, geometry, and export.
 
-- Explicit user colors and a confirmed task configuration take precedence over scheme defaults. Preserve a verified dataset color mapping when it is part of that confirmed configuration. If the user specifies only one curve color, apply it to all curves in the task, including both views of a phase/waveform composite.
-- Otherwise, use the user's selected scheme; when no scheme is specified, use SailRain. An unknown scheme is an error, not a reason to fall back silently to SailRain.
-- Do not infer category meanings, physical variables, or units from a palette, its source labels, or a reference image. Scheme selection changes colors only. Reference images supplied for the SailRain scheme establish curve colors; their colored annotations or axis labels do not override the existing black axes, ticks, and text rules.
-- Record the scheme ID, selected palette rows where applicable, and the actual identity-to-RGB mapping in the reproducible task configuration. Record explicit color overrides there as well.
+| Role | Assignment |
+| --- | --- |
+| Series and phase trajectories | Count distinct identities across the complete figure, in confirmed order. Keep each assignment wherever that identity appears. For paired phase and waveform views, follow the scheme's usage note for shared or separate colors. Multiple trajectories can share a single phase color when distinct colors are unnecessary. |
+| Flat categorical maps and slices | Choose distinguishable rows from the corresponding table. Keep codes, labels, and RGB rows together in verified display order, including when reordering. Optional source labels describe the palette's history only. |
+| Numerical maps | Use sequential stops for ordered magnitude and diverging stops around a meaningful reference. The middle diverging stop aligns with that value, including for asymmetric limits. The renderer interpolates colors between stops and retains the original cells. Missing cells have a separate distinguishable key. |
+| Regions and diagrams | Use a white canvas with dark text and connectors by default. For confirmed roles, use the scheme's object colors or select a small, distinguishable subset from its categorical table. Follow the palette's row notes and keep roles recognizable in grayscale with labels, shapes, or line styles. Circuits default to black on white and honor the supplied reference and explicit object colors. |
 
-## 2. SailRain Defaults
+## Use the scheme in a task script
 
-The [JSON definition](../assets/color-schemes/sailrain.json) is the single production source for RGB values. Load it rather than copying RGB tables into scripts or examples.
-
-### Categorical Plots
-
-SailRain supplies the complete ordered 13-color palette originating in SailRain's two-dimensional bifurcation plots. `categorical_source_labels` records RS, P1–P9, MP, CH, and UB as provenance only. These labels are not a category lookup table and must not be matched automatically to new data.
-
-Confirm category definitions and display order independently. Choose a distinguishable subset from the full palette; do not require the first N rows. Map the selected rows to the confirmed display order and record both row indices and resulting RGB values. Reordering categories requires moving codes, labels, and colors together. Palette selection must not reorder categories or change their meanings.
-
-The slice demo explicitly selects rows `[1, 2, 12]` to retain its gray, bright cyan, and magenta example colors. This subset is not a default for every three-category dataset.
-
-### Numeric 2D Color Maps
-
-The approved 2D Color Maps examples provide two sets of sRGB stops. Use `sequential_colors` for an ordered magnitude such as firing rate. A meaningful reference supplied with the data or task selects `diverging_colors`. The middle color falls at the reference value on a linear colorbar, including when the distances from the reference to the two limits differ. The renderer interpolates RGB between color stops while retaining the original sample cells. The low and high ends are blue and brown, with a light reference color.
-
-An explicit panel ramp takes precedence over the selected scheme. For a flat categorical grid, use the verified code, label, and RGB mapping or explicitly select rows from `categorical_colors`. Missing cells have a separate color key. The renderer chooses another neutral if the default gray coincides with a data color. An explicitly chosen missing color must remain distinguishable from those data colors.
-
-### Scientific Diagrams
-
-For a [circuit schematic](plot-types/circuit-schematics.md#connect-layer-and-color-the-circuit), use black ink on white. A supplied circuit reference establishes colors by object, and explicit user instructions override those assignments for the named objects.
-
-For other diagrams, use a white canvas with dark text and connectors by default. If color distinguishes confirmed stages, components, or groups, select a small distinguishable subset of the scheme's `categorical_colors` directly from the JSON definition. Apply each color consistently to that role and record the mapping. Preserve user-specified colors. Pair meaningful colors with labels, shapes, or line styles so that the relationships also read in grayscale.
-
-### Waveforms
-
-The waveform palette has three rows in red, blue, then black priority. Assign the first required curve identity red, the next distinct identity blue, and the next black, using the task's confirmed curve order. Configure identities explicitly and retain their colors across panels, including panels where only some identities appear. Do not restart the palette for each panel or bind a color to a fixed physical variable name.
-
-This rule applies to both pure time series and the waveform side of phase/waveform composites. Independent 2D coordinate plots also reuse `waveform_colors` as their default ordered series palette, without implying that their coordinates represent time-domain waveforms. An explicit single-color request still applies to all curves as described above.
-
-### Bifurcation and Lyapunov Exponent Comparisons
-
-Reuse `waveform_colors` for this plot type as an ordered general series palette. Configure the bifurcation sample series first and then the confirmed exponent identities in their specified order. Keep the identity-to-color mapping across upper/lower panels and side-by-side groups, without restarting the palette for each panel or assigning colors from variable names. Explicit user colors and the existing palette-capacity rules still apply. The black zero reference is an annotation, not a measured series, and does not consume a palette row or enter the legend.
-
-### Phase Trajectories
-
-Use `phase_trajectory_color` for phase trajectories unless overridden. SailRain defines this separately from the categorical palette's bright cyan; do not replace it with MATLAB's shorthand cyan color. Multiple trajectories may use this same default color when distinct colors are not required.
-
-### Additional Distinct Colors
-
-When the task requires more mutually distinct colors than the applicable palette supplies—13 categorical colors, three waveform colors, or one phase-trajectory color—confirm extra explicit colors or another scheme with sufficient colors before rendering. Do not invent, interpolate, or cycle colors to fill the gap. Deliberate color reuse under an explicit user instruction is allowed and must be recorded.
-
-## 3. MATLAB Loader and Task Configuration
-
-Add this skill's `scripts` directory to the MATLAB path, then call the [loader](../scripts/load_color_scheme.m):
+Both backends expose `list_color_schemes()`, `load_color_scheme(name)`, and `select_palette(scheme, role, count, palette)`. Discovery returns records with `id` and `display_name` sorted by ID. Add the skill's scripts directory to the MATLAB path or the Python import path. [MATLAB selector](../scripts/select_palette.m) · [Python helpers](../scripts/scientific_plotting.py)
 
 ```matlab
-scheme = load_color_scheme();
-% Equivalent explicit selection:
-scheme = load_color_scheme('sailrain');
-
-palette_indices = [1, 2, 12];
-categories.colors = scheme.categorical_colors(palette_indices, :);
-waveform_color = scheme.waveform_colors(1, :);
-phase_color = scheme.phase_trajectory_color;
+scheme = load_color_scheme(requested_name);
+line_colors = select_palette(scheme, 'series', series_count);
 ```
 
-The example palette indices are the synthetic demo's selection, not a semantic rule. Configure the actual category and curve identities before assigning colors. The slice renderer's interface remains unchanged: pass `categories.colors` explicitly to the slice renderer. The adapter selects the scheme.
+```python
+from scientific_plotting import list_color_schemes, load_color_scheme, select_palette
 
-The loader returns a scalar struct with these fields:
+available = list_color_schemes()
+scheme = load_color_scheme(requested_name)
+line_colors = select_palette(scheme, "series", series_count)
+```
 
-| Field | Contents |
-| --- | --- |
-| `id` | Scheme ID matching the definition filename |
-| `display_name`, `author`, `source_note` | Display name, attribution, and source description |
-| `categorical_source_labels` | Optional source labels in palette-row order, retained only as provenance; supplied for SailRain |
-| `categorical_colors` | Categorical RGB table, one color per row |
-| `sequential_colors`, `diverging_colors` | Optional ordered RGB stops for numeric color maps. Sequential ramps require at least two stops. Diverging ramps require an odd number of at least three stops. |
-| `waveform_colors` | Ordered waveform RGB table, one color per row |
-| `phase_trajectory_color` | One phase-trajectory RGB row |
+Use `series` and `phase` for curves, `flat_categories` and `slice_categories` for discrete RGB tables, and `objects` with a palette name for region or diagram colors. Omit the count to get the full table, or supply a count to select that many leading rows. To select a whole named table, use `select_palette(scheme, role, [], palette_name)` in MATLAB or `select_palette(scheme, role, palette=palette_name)` in Python.
 
-The loader accepts a character row or string scalar identifying a scheme. IDs start with a lowercase letter and contain only lowercase letters, digits, underscores, or hyphens. It resolves the asset relative to its own file location, independently of MATLAB's current working directory. Keep the skill's `scripts` and `assets` directories together. It reports unknown schemes, invalid JSON, missing required metadata or color fields, and invalid RGB arrays instead of substituting defaults. MATLAB R2020a or later is the compatibility target; distinguish that target from the releases actually used for verification, as documented in the repository README.
+For slices, take the desired rows from the selected table and pass them as `categories.colors`. For flat maps, set `options.scheme_id` and pass one-based `categories.palette_indices` with an optional `categories.palette`. These row numbers start at one in both renderers, even though ordinary Python lists index from zero. Explicit `categories.colors` takes precedence. For numerical panels, `panel.colors` overrides the scheme's ramp.
 
-### Python loader
+## Add a scheme
 
-Use [`load_color_scheme`](../scripts/scientific_plotting.py) with the same lowercase ID. It reads the same JSON and returns a dictionary. Palette row numbers in the documentation start at one. Python list indices start at zero. For example, `scheme["categorical_colors"][11]` selects documented row 12. Pass the confirmed identity-to-color mapping to the renderer. Line scripts can use `scheme["waveform_colors"]` and `scheme["phase_trajectory_color"]` directly.
+Add one JSON file to the [color scheme directory](../assets/color-schemes/). Set its filename to its ID followed by `.json`. IDs begin with a lowercase letter and can include lowercase letters, digits, underscores, and hyphens. Use a distinct display name for easy selection. Both backends discover new files directly.
 
-## 4. Adding Another Scheme
+The required metadata is `id`, `display_name`, `author`, and `source_note` (a brief description of the scheme). Include only the colors the scheme supplies. RGB channels are finite numbers between 0 and 1. This complete synthetic example provides a curve palette.
 
-Add a JSON definition under `assets/color-schemes/` with its own ID and the same required metadata and color fields as SailRain. Preserve meaningful attribution and source notes. Use finite RGB values in the inclusive range `[0, 1]`. If source labels are supplied, match them to categorical palette rows. Palette sizes may differ between schemes; the loader and task configuration must validate their actual capacities.
+```json
+{
+  "id": "synthetic_pair",
+  "display_name": "Synthetic Pair",
+  "author": "Example",
+  "source_note": "Two colors for synthetic comparison curves.",
+  "waveform_colors": [[0.1, 0.3, 0.6], [0.8, 0.4, 0.2]]
+}
+```
 
-Register the scheme in the catalog above, document its intended color choices, and add loader and color-assignment checks. Verify explicit overrides, capacity handling, and the final exported colors for affected plot types. Do not copy RGB definitions into MATLAB production scripts or add placeholder schemes for contributors whose colors have not been supplied.
+- **Direct tables.** Supply any of `waveform_colors`, `phase_trajectory_color` (one RGB row), or `categorical_colors` (a shared table for flat maps and slices). Optional `categorical_source_labels` align with the flat categorical rows.
+- **Numerical ramps.** A scheme can consist solely of `sequential_colors` (at least two stops) or `diverging_colors` (an odd number of at least three stops). Either ramp can also accompany discrete palettes. Each ramp supports its own numerical role.
+- **Named tables.** For multiple alternatives, store the RGB tables in `named_palettes` and list their IDs under the applicable `palette_groups` keys (`series`, `categories`, `objects`). Set `palette_defaults` only for roles with a default. A role can name one palette. For `series` and `phase`, an ordered list selects the first table large enough for the requested count. Without a count the first table is used. Object palettes are selected by name.
+- **Scheme-specific instructions.** Put any paired-view assignment rule in `usage_note`. Use `palette_notes` to explain the purpose of a palette or the order of object colors. Keep the RGB values in their tables.
+
+To verify a new file, list the directory through both backends, load the scheme by display name, and render synthetic data for each role it supplies. Check the exported colors against the definition and the behavior when a requested role or color count is unavailable.

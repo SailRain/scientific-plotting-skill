@@ -62,21 +62,22 @@ The returned `fig` is an editable figure, `ax` is one shared physical drawing ax
 
 ## 4. Category Mapping and Shared Colorbar
 
-- Determine category counts, names, and order from the user's requirements and verified data. Do not prescribe specific categories or a maximum period. Resolve colors through the [shared color-scheme rules](../color-schemes.md): preserve explicit user colors and confirmed mappings; otherwise, select distinguishable colors from the selected scheme, with SailRain as the default. Do not require the first N colors or match scheme provenance labels to data categories. Record the selected palette indices and actual RGB values against the confirmed category display order.
+- Determine category counts, names, and display order from the verified data and user requirements. Use the `slice_categories` role in the [shared color guide](../color-schemes.md) and record the selected rows and RGB values against that order.
 - The colorbar may retain the complete verified category definition or list only the categories actually present in the current data. When the user does not specify, retain complete category metadata if available to support comparison; otherwise, use the verified categories actually present. Both approaches must cover every plotted sample.
 - `codes`, `labels`, and `colors` correspond one to one, with their order determining the colorbar order from bottom to top. MATLAB assigns consecutive display indices from 1 to N, and Python uses 0 through N−1. Both place the colorbar boundaries half an index from the centers and retain the category order and source codes in the adapter.
 - When the user specifies display aliases, retain source names for data verification and change only `labels`. Reorder codes, labels, and colors together.
 - A shared colorbar is appropriate only when category semantics and color mappings are consistent across slices. Equivalent meanings with different codes may be explicitly mapped in the adapter. Do not force different meanings into one definition to share a colorbar.
 - By default, place the colorbar on the right, center labels on the color blocks, omit short tick marks, and fix `AxisLocation = 'out'`. For many categories or long labels, increase colorbar space, margins, or canvas height without reducing the default font size.
 
-The following illustrates the interface only and assigns no universal meaning to the codes or colors. It loads the default SailRain scheme and explicitly selects the demo's three colors; another dataset may use a different subset:
+The synthetic demo selects three palette rows for its own category codes and labels.
 
 ```matlab
 scheme = load_color_scheme();
 palette_indices = [1, 2, 12];
 categories.codes = [-4, 7, 42];
 categories.labels = {'A', 'B', 'C'};
-categories.colors = scheme.categorical_colors(palette_indices, :);
+palette = select_palette(scheme, 'slice_categories');
+categories.colors = palette(palette_indices, :);
 ```
 
 The adapter selects colors and passes the explicit RGB array to the renderer. The renderer still requires `categories.colors`; it does not select a scheme or infer category semantics.
