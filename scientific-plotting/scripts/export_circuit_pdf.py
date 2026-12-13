@@ -32,8 +32,14 @@ def circuit_layers(document):
         name = child.getAttributeNS(INKSCAPE, "label") or child.getAttribute("data-name") or layer_id
         layers.append((child, name))
     names = [name for _, name in layers]
-    if names not in (["Wires", "Components"], ["Frames", "Wires", "Components"]):
-        raise ValueError("Expected Wires and Components in that order, with optional Frames below them.")
+    expected = ["Wires", "Components"]
+    if "Frames" in names:
+        expected.insert(0, "Frames")
+    if "Labels" in names:
+        expected.append("Labels")
+    if names != expected:
+        raise ValueError("Expected Wires and Components in that order, "
+                         "with optional Frames below and optional Labels above.")
     if len({group.getAttribute("id") for group, _ in layers}) != len(layers):
         raise ValueError("Each circuit layer needs a unique SVG id.")
     return layers
@@ -64,7 +70,9 @@ def export_circuit_pdf(source, output, inkscape):
     with TemporaryDirectory(dir=output.parent) as directory, pymupdf.open() as result:
         stage = Path(directory)
         art = stage / "art.svg"
-        layer_states = [reveal_layer(group) for group, _ in layers]
+        # List controls from top to bottom, then paint in SVG order from back to front.
+        controls = {name: result.add_ocg(name, on=reveal_layer(group))
+                    for group, name in reversed(layers)}
         art.write_bytes(document.toxml(encoding="utf-8"))
         page = None
         for index, (group, name) in enumerate(layers):
@@ -82,9 +90,8 @@ def export_circuit_pdf(source, output, inkscape):
                     page = result.new_page(width=bounds.width, height=bounds.height)
                 elif abs(page.rect - bounds) > 0.001:
                     raise ValueError("The exported layers have different page bounds.")
-                visibility = result.add_ocg(name, on=layer_states[index])
                 if part[0].get_contents():
-                    page.show_pdf_page(page.rect, part, oc=visibility)
+                    page.show_pdf_page(page.rect, part, oc=controls[name])
         finished = stage / "circuit.pdf"
         result.save(finished, garbage=4, deflate=True)
         finished.replace(output)
