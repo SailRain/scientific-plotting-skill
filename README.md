@@ -67,6 +67,8 @@ The first four examples use numerical data from the [symmetric map of Field and 
   </tbody>
 </table>
 
+💡 **Need to add complex equations to your figures?** Convert them to vector graphics with the [**Formula Studio** online converter](https://sailrain.github.io/formula-studio/) ([source code](https://github.com/SailRain/formula-studio)).
+
 ## Quick Start
 
 [Install the skill in Codex](#use-as-a-codex-skill), then attach the [sample connection weights](scientific-plotting/assets/examples/color_maps/synthetic_connection_weights.csv) and try this prompt.
