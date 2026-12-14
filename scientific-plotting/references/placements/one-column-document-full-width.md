@@ -2,7 +2,7 @@
 
 This file applies to full-width figures in a one-column document and is the default choice when the user does not specify a placement. These values are this skill's bundled defaults, not universal standards for all one-column journals; dimensions explicitly provided by the user in the current turn override the corresponding preset fields.
 
-Pure time-series plots, independent coordinate plots, and bifurcation and Lyapunov exponent comparisons use the `65 mm` default frame widths below. This placement has no automatic `60 mm` fallback when a canvas is too wide. An explicit user width of `60 mm` or another value still overrides the corresponding default.
+Pure time-series plots, independent coordinate plots in standard single or paired layouts, and bifurcation and Lyapunov exponent comparisons use the `65 mm` default frame widths below. This placement has no automatic `60 mm` fallback when a canvas is too wide. An explicit user width of `60 mm` or another value still overrides the corresponding default.
 
 ## 1. Pure Time-Series Plots
 
@@ -45,11 +45,18 @@ Applies to [Slice Plots](../plot-types/slice-plots.md). Pass `one-column-documen
 
 Applies to the [independent two-dimensional coordinate-plot workflow](../plot-types/independent-2d.md), without imposing a particular scientific plot family.
 
-- Each internal plot box defaults to `65 mm × 45 mm`, excluding tick text, axis labels, legends, panel labels, and other surrounding text. Dimensions explicitly specified by the user override the corresponding fields. Fix the inner axes rectangle (MATLAB `PositionConstraint = 'innerposition'` or Matplotlib `Figure.add_axes`) and verify the actual box in the final PDF by measuring between the frame-line centers; each dimension must be within `0.1 mm` of its configured value. Aspect-ratio constraints must not silently reduce the actual drawing box.
-- Default to one independent plot. When two plots are requested, arrange them from left to right in the specified input order. Each box retains its configured dimensions, and equal-sized boxes have aligned top and bottom borders. Keep each plot's complete coordinate labels and independently configured ranges; do not suppress labels or impose shared ranges merely because the plots are adjacent. More plots or another arrangement require an explicit task configuration.
-- Measure all visible text in its final font, including negative tick values, subscripts, and any requested outside legends or annotations. Derive the four margins, the gap between two plots, and the complete canvas from those measured extents plus explicitly configured padding. Record the resulting dimensions in the task script and set the final PDF page size explicitly. Retain the common `Times New Roman`, `8 pt` main-text default; this preset has no fixed total width or height, and neither an approximately `70 mm` screenshot width nor the other workflows' `148 mm` canvas is its default.
-- Preserve the internal boxes and font size when more surrounding space is needed. Check the complete canvas against any known available article width. If the content and required padding exceed that limit, report the required and available widths and resolve the conflicting requirements with the user; do not shrink the boxes, reduce the font, clip text, or silently scale the exported figure to fit.
-- All physical dimensions and font sizes refer to the exported file at its native size. Enlarging surrounding whitespace or placing two plots side by side does not enlarge the individual plot boxes.
+- Default to one plot. Use `65 mm × 45 mm` inner frames for a single plot or a requested side-by-side pair. Use the 1×3 preset below when the user requests three plots in one row. Other counts or arrangements require an explicit task configuration.
+- Arrange plots from left to right in input order. Align the top and bottom edges of equal-sized frames. Keep each plot's complete axis labels, ticks, and independently configured ranges.
+- Frame dimensions exclude surrounding text. Explicit user dimensions override only the corresponding fields. Fix the inner rectangle with MATLAB `PositionConstraint = 'innerposition'` or Matplotlib `Figure.add_axes`. Measure between frame-line centers in the final PDF, within `0.1 mm` of each configured dimension. Aspect-ratio constraints must not silently reduce the drawing area.
+- Measure all visible text at its final size (default `8 pt Times New Roman`). Derive the four margins, gaps, and complete canvas from the measured extents and configured padding. Keep the configured frame dimensions and font size at native export size. Record the dimensions in the task script and set the PDF page size explicitly. Do not infer a fixed canvas from a screenshot or another workflow.
+- Check the native PDF page against any known available article width. If the content and padding do not fit, report the required and available widths and resolve the conflict with the user. Do not shrink frames, reduce the font, clip text, or silently scale the exported figure.
+
+### Three Independent Plots in One Row (1×3)
+
+- Use three equal `30 mm × 21 mm` inner frames for left-only, dual, or mixed y-axes. Keep both gaps equal. A user-specified frame width or height changes only that dimension for all three plots.
+- Let `Li` and `Ri` be the distances that visible content extends beyond the left and right edges of frame `i`. Set both frame gaps to `max(R1 + L2, R2 + L3) + 2.4 mm`. The extra `2.4 mm` separates neighboring text. Honor an explicit gap or clearance and check for overlap.
+- Add `0.7 mm` of safety padding to the left, right, and bottom of the measured content and `1.0 mm` above it. Center the complete figure at native size without spreading the frames to fill the page. Use any explicit canvas dimensions and report a conflict if the required content and padding cannot fit.
+- There is no default width limit or automatic size fallback. If the available width is unknown, export and report the native canvas dimensions without asking for a reference width. If a known width is insufficient, keep the configured spacing and all labels while awaiting the user's decision.
 
 ## 5. One-Dimensional Bifurcation and Lyapunov Exponent Comparisons
 

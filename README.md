@@ -98,9 +98,9 @@ The default placement is full width in a one-column document. For a circuit with
 
 | Placement | Available presets |
 | --- | --- |
-| [One-column document, full width](scientific-plotting/references/placements/one-column-document-full-width.md) | Pure time series: 65 × 12 mm for one panel with one waveform; otherwise every frame is 65 × 15 mm. One vertical plot column by default, or two on request. Independent plots with a 65 × 45 mm internal box each: one plot by default, or two side by side when requested. Bifurcation/Lyapunov comparisons with a 65 × 30 mm upper box and 65 × 15 mm lower box per group: one group by default, or two groups side by side when requested. These workflows use a text-derived canvas. Four phase/waveform pairs with shared vertical axes within each pair on a 148 × 55 mm canvas. Slice Plots fit the fewest rows within the available full text width. |
+| [One-column document, full width](scientific-plotting/references/placements/one-column-document-full-width.md) | Pure time series: 65 × 12 mm for one panel with one waveform; otherwise every frame is 65 × 15 mm. One vertical plot column by default, or two on request. Independent 2D plots use 65 × 45 mm frames for one plot (default) or a requested pair. A requested 1×3 row uses 30 × 21 mm per frame. Bifurcation/Lyapunov comparisons with a 65 × 30 mm upper box and 65 × 15 mm lower box per group: one group by default, or two groups side by side when requested. These workflows use a text-derived canvas. Four phase/waveform pairs with shared vertical axes within each pair on a 148 × 55 mm canvas. Slice Plots fit the fewest rows within the available full text width. |
 | [Two-column document, one column](scientific-plotting/references/placements/two-column-document-single-column.md) | Standard layout: 65 × 12 mm for one time-series panel with one waveform, or 65 × 15 mm per frame otherwise; one 65 × 45 mm independent plot; or one comparison group with 65 × 30 mm and 65 × 15 mm frames. Standard widths may fall back to 60 mm. On request, a compact 1×2 layout places two plots, two time-series panels, or two comparison groups side by side at 7 pt. Slice Plots allow up to three slices per row within 89 mm or the specified column width. Quantitative plot types without a preset require explicit layout dimensions. |
-| [Two-column document, spanning both columns](scientific-plotting/references/placements/two-column-document-spanning.md) | Pure time series: 65 × 12 mm for one panel with one waveform; otherwise every frame is 65 × 15 mm. One vertical plot column by default, or two on request. Independent plots with a 65 × 45 mm internal box each: one plot by default, or two side by side when requested. Bifurcation/Lyapunov comparisons with a 65 × 30 mm upper box and 65 × 15 mm lower box per group: one group by default, or two groups side by side when requested. These workflows use a text-derived canvas. Slice Plots fit the fewest rows within the available width across both columns. Quantitative plot types without a preset require explicit layout dimensions. |
+| [Two-column document, spanning both columns](scientific-plotting/references/placements/two-column-document-spanning.md) | Pure time series: 65 × 12 mm for one panel with one waveform; otherwise every frame is 65 × 15 mm. One vertical plot column by default, or two on request. Independent 2D plots use 65 × 45 mm frames for one plot (default) or a requested pair. A requested 1×3 row uses 30 × 21 mm per frame. Bifurcation/Lyapunov comparisons with a 65 × 30 mm upper box and 65 × 15 mm lower box per group: one group by default, or two groups side by side when requested. These workflows use a text-derived canvas. Slice Plots fit the fewest rows within the available width across both columns. Quantitative plot types without a preset require explicit layout dimensions. |
 
 For [2D Color Maps](scientific-plotting/references/plot-types/2d-color-maps.md), the starting widths include axes, labels, and each panel’s right-side colorbar. Set an explicit figure width or supply the available width from the template.
 
@@ -133,7 +133,11 @@ Explicit user widths remain fixed and do not automatically fall back; a height-o
 
 For standard pure time series, dimensions refer only to the internal coordinate frame measured at the box-line centerlines, excluding tick numbers, axis labels, legends, and external annotations. Select the default height from the entire figure: exactly one panel and one waveform uses 12 mm; multiple data waveforms or multiple panels make every frame 15 mm high. Reference lines, legend samples, and annotations do not count as waveforms. All three placements default to a vertical stack; one-column and spanning placements permit two plot columns on request. Fill the left column top to bottom with `ceil(N/2)` panels before filling the right, unless the user specifies another order. Align corresponding rows and omit empty frames. When horizontal axes can be shared, show complete horizontal text on the last actual panel in each column. Calculate margins, gaps, and the complete canvas from actual text and configured safety padding; apply only the selected placement's permitted width fallback. Do not stretch frames to fill the article, reduce text, or automatically switch placement. The phase/waveform workflow retains its separate fixed-canvas presets.
 
-For independent plots, the internal box excludes tick text, axis labels, legends, and surrounding annotations. Its standard 65 × 45 mm dimensions, the nonspanning placement's permitted width fallback, and the selected Times New Roman text size are distinct from the surrounding canvas. Calculate margins and any interplot gap from actual text. The complete canvas is not fixed at an illustrative overall width such as 70 mm or at another plot type's preset width. Apply the selected placement's width check and report unresolved conflicts without further resizing. A single independent plot may remain compact even when the placement allows the full document width.
+For independent plots, the standard 65 × 45 mm frame applies to one plot or a full-width pair. It excludes tick text, axis labels, legends, and surrounding annotations. Measure this text to set the margins, gap, and canvas size. A single plot can remain compact even when the full text width is available. Follow the selected placement's width check and report unresolved conflicts without further resizing.
+
+Request **three independent 2D plots in one row (1×3)** in a one-column article or across both columns of a two-column article. Each inner frame defaults to **30 × 21 mm** with **8 pt Times New Roman**. Keep the plots in input order with complete, independent axes. Any plot can use a left y-axis alone or a second y-axis on the right.
+
+Use the larger of the two space requirements between neighboring frames, then add **2.4 mm** of text clearance to set both gaps. Allow **0.7 mm** beyond the visible content on the left, right, and bottom and **1.0 mm** on top. Center the native figure without widening the gaps. This preset has no default width limit or automatic fallback. Report the actual size when the available width is unknown. If a known width is insufficient, report both widths and ask the user how to adjust the layout.
 
 For bifurcation/Lyapunov comparisons, each group aligns the left and right edges of its upper and lower internal boxes. These boxes exclude external text and retain their configured heights and text size while the placement selects their width and the measured text determines vertical gaps, intergroup gaps, margins, and the canvas. Two requested groups align their corresponding boxes and retain independent ranges by default. Apply the selected placement's width policy and report unresolved conflicts without further resizing. For placements without a default threshold, report native canvas dimensions when no width limit is supplied rather than promising a fit.
 
@@ -333,6 +337,19 @@ columns. Keep complete axes and independent ranges on both plots.
 Use the default internal frame for each plot and calculate the canvas
 from the actual labels. Write the plotting script, vector PDF, and
 PDF-derived preview to results/independent_pair/.
+```
+
+**Three independent plots in one row with mixed y-axes**
+
+```text
+Use $scientific-plotting to arrange three independent 2D plots in a 1×3
+row across the full width of a one-column article. Read the synthetic
+files data/first.csv, data/second.csv, and data/third.csv in that order.
+In each panel, plot force_N against position_mm on the left axis. In
+the middle panel only, also plot torque_Nm against position_mm on the
+right axis. Preserve sample order and use the default frame sizes.
+Save the script, vector PDF, and 600 dpi preview rendered from that PDF
+to results/independent_row/. Report the native canvas dimensions.
 ```
 
 **High-density bifurcation scatter**
