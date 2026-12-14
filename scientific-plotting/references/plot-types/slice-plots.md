@@ -9,7 +9,7 @@ The current workflow focuses on faithfully displaying existing data. Do not run 
 - Inspect the user-specified data files, metadata, and applicable existing programs first. Do not infer categories, fields, units, parameters, figure count, or grids from reference examples.
 - Both renderers support numeric category codes and one shared discrete colorbar. Separate colorbars, continuous numerical planes, RGB images, legends, or missing-value masks require selecting or extending the implementation for the specific task. Do not treat each continuous value as a category or infer classifications from RGB colors.
 - Write a small data-adaptation entry point in the user's working directory and save results to an explicit output directory. Treat the original data files as read-only. Do not write real data or generated results into the skill directory, and preserve applicable existing program interfaces.
-- Before running, load only this skill's `scripts` directory or one explicitly selected tool directory, and verify the resolved path with MATLAB's `which render_slice_plots` or the Python module's `__file__`.
+- When using the provided renderer, load only this skill's `scripts` directory or one explicitly selected tool directory, and verify the resolved path with MATLAB's `which render_slice_plots` or the Python module's `__file__`.
 
 ## 2. Verify Data and Display Semantics
 

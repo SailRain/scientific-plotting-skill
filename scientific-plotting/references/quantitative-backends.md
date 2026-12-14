@@ -37,7 +37,7 @@ with plotting_style(font_size=8):
 
 Use `math_label` for declared text, subscripts and superscripts, including literal Unicode Greek letters and U+2212. A string is a literal label. A sequence of atoms selects the typeface and attachments for each fragment. Specified custom point sizes for individual runs need a task-specific native mathematical layout and an export check. Preserve native script positions for the selected sizes. See [scientific typography](typography.md).
 
-For [2D Color Maps](plot-types/2d-color-maps.md) and [Slice Plots](plot-types/slice-plots.md), use the selected language's reusable renderer and a task-specific data adapter. Both languages read the [shared colors](color-schemes.md). Supply the real input paths, verified mappings, plotting options, and destination in the adapter that is delivered.
+For [2D Color Maps](plot-types/2d-color-maps.md) and [Slice Plots](plot-types/slice-plots.md), use the selected language's reusable renderer and a task-specific data adapter by default. If the renderer cannot meet the user's requirements, use it as a reference, reuse relevant components, or write a custom plotting script as needed. All other applicable requirements remain unchanged. Both languages read the [shared colors](color-schemes.md). Supply the real input paths, verified mappings, plotting options, and destination in the delivered script.
 
 ## Export and inspect
 

@@ -28,7 +28,7 @@ Show matrix cell values when they can be read at publication size. Use light or 
 
 ## Render with the selected backend
 
-Write a reproducible task adapter that loads the original data and supplies the mappings to the [MATLAB renderer](../../scripts/render_2d_color_maps.m). Pass one panel, or two panels in display order. The following example assumes the task adapter already loaded a rate grid and its verified cell edges.
+Write a reproducible task script that loads the original data and applies the verified mappings. The provided [MATLAB renderer](../../scripts/render_2d_color_maps.m) supports one or two panels in display order. The following example assumes the task adapter already loaded a rate grid and its verified cell edges.
 
 ```matlab
 rate = struct('geometry', 'grid', 'scale', 'numeric', 'values', rate_hz);
@@ -73,6 +73,6 @@ Use `options.inkscape` or `options.pdftoppm` when the exporter or PDF rasterizer
 
 ## Export and verify
 
-- Deliver the task adapter for the selected backend, the saved SVG, the single-page vector PDF exported from that SVG, and the 600 dpi PNG preview rendered from the PDF. The renderer uses Inkscape for SVG-to-PDF export and Poppler's `pdftoppm` for PDF rasterization. The MATLAB result uses structure fields and the Python result uses dictionary keys named `svg`, `pdf`, and `preview`.
+- Deliver the task script for the selected backend, the saved SVG, the single-page vector PDF exported from that SVG, and the 600 dpi PNG preview rendered from the PDF. The renderer uses Inkscape for SVG-to-PDF export and Poppler's `pdftoppm` for PDF rasterization. The MATLAB result uses structure fields and the Python result uses dictionary keys named `svg`, `pdf`, and `preview`.
 - Compare grid dimensions, orientation, edge coordinates, and outermost cells with the source. For a matrix, spot-check an off-diagonal pair in both directions and inspect any missing and zero-valued cells. Check numeric endpoint and reference colors or verify every category label against its band. Inspect dense grids at enough magnification to distinguish adjacent samples.
 - Verify the physical SVG and PDF sizes, one PDF page, vector data and colorbars, live text, and embedded fonts. Inspect the PDF-derived proof for edge seams, clipping, overlaps, and contrast. Check readability at the native manuscript placement and report the final width and height in millimeters, the color mapping, and any annotation choices.
