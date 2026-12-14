@@ -1,6 +1,6 @@
 # Single-Column Placement in a Two-Column Document
 
-This file applies to figures that occupy one column in a two-column document without spanning both columns. Exact dimensions or complete coordinate positions provided by the user take precedence over the corresponding defaults in this file. The presets below cover pure time series, independent coordinate plots, bifurcation and Lyapunov exponent comparisons, Slice Plots, and 2D Color Maps. Section 9 covers sizing for Scientific Diagrams. For other plot types, obtain the missing dimensions for this placement.
+This file applies to figures that occupy one column in a two-column document without spanning both columns. Exact dimensions or complete coordinate positions provided by the user take precedence over the corresponding defaults in this file. The presets below cover pure time series, independent coordinate plots, bifurcation and Lyapunov exponent comparisons, Slice Plots, and 2D Color Maps. Section 9 covers sizing for Scientific Diagrams. For other plot types, see Section 5.
 
 ## 1. Pure Time-Series Plots
 
@@ -49,11 +49,7 @@ This rule applies only to the standard layouts for pure time-series plots, indep
 
 ## 5. Other Plot Types
 
-For plot types without placement guidance in this file, the following information sufficient to determine the layout must be obtained from the user's current instructions or a confirmed configuration before plotting:
-
-- Canvas width and height;
-- Internal width and height of each type of plot box;
-- Arrangement of multiple plots and the necessary margins and gaps, or the complete position of each plot box.
+For plot types without a preset here, use the [main workflow](../../SKILL.md) to adapt the canvas, plot boxes, and spacing to this placement.
 
 ## 6. Slice Plots
 
@@ -67,7 +63,7 @@ Applies to [Slice Plots](../plot-types/slice-plots.md). Pass `two-column-documen
 
 ## 7. Dimension Overrides and Missing Information
 
-Ask only about fields that remain undetermined and affect the layout. When the user provides exact dimensions or complete coordinate positions, follow the user's current requirements; once the dimensions are obtained, apply both the main workflow and the selected plot-type file's rules. Unless otherwise specified, pure time-series plots, independent coordinate plots, and bifurcation and Lyapunov exponent comparisons use their respective standard presets in this file, with the remaining dimensions calculated from the actual text. Use the compact arrangement only on request. Use Section 6 for Slice Plots. Use Section 9 for Scientific Diagrams and Section 10 for 2D Color Maps. When dimensions for plot types without a preset are incomplete, do not borrow another placement's presets to proceed with plotting.
+Ask only about fields that remain undetermined and affect the layout. When the user provides exact dimensions or complete coordinate positions, follow the user's current requirements. Apply the main workflow and any applicable plot-type rules. Unless otherwise specified, pure time-series plots, independent coordinate plots, and bifurcation and Lyapunov exponent comparisons use their respective standard presets in this file, with the remaining dimensions calculated from the actual text. Use the compact arrangement only on request. Use Section 6 for Slice Plots. Use Section 9 for Scientific Diagrams and Section 10 for 2D Color Maps.
 
 ## 8. Compact Side-by-Side Arrangement
 

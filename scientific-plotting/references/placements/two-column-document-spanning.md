@@ -45,11 +45,7 @@ Applies to the [one-dimensional bifurcation and Lyapunov exponent comparison wor
 
 ## 4. Other Plot Types
 
-For plot types without placement guidance in this file, the following information sufficient to determine the layout must be obtained from the user's current instructions or a confirmed configuration before plotting:
-
-- Canvas width and height;
-- Internal width and height of each type of plot box;
-- Arrangement of multiple plots and the necessary margins and gaps, or the complete position of each plot box.
+For plot types without a preset here, use the [main workflow](../../SKILL.md) to adapt the canvas, plot boxes, and spacing to this placement.
 
 ## 5. Slice Plots
 
@@ -63,7 +59,7 @@ Applies to [Slice Plots](../plot-types/slice-plots.md). Pass `two-column-documen
 
 ## 6. Dimension Overrides and Missing Information
 
-Ask only about fields that remain undetermined and affect the layout. When the user provides complete coordinate positions, use those positions; once the dimensions are obtained, apply both the main workflow and the selected plot-type file's rules. Unless otherwise specified, pure time-series plots, independent coordinate plots, and bifurcation and Lyapunov exponent comparisons use their respective internal plot-box presets in this file, with the remaining dimensions calculated from the actual text. Use Section 5 for Slice Plots. Use Section 7 for Scientific Diagrams and Section 8 for 2D Color Maps. When dimensions for plot types without a preset are incomplete, do not borrow another placement's presets to proceed with plotting.
+Ask only about fields that remain undetermined and affect the layout. When the user provides complete coordinate positions, use those positions. Apply the main workflow and any applicable plot-type rules. Unless otherwise specified, pure time-series plots, independent coordinate plots, and bifurcation and Lyapunov exponent comparisons use their respective internal plot-box presets in this file, with the remaining dimensions calculated from the actual text. Use Section 5 for Slice Plots. Use Section 7 for Scientific Diagrams and Section 8 for 2D Color Maps.
 
 ## 7. Scientific Diagrams
 
