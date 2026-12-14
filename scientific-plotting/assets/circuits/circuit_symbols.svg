@@ -211,11 +211,14 @@
     <text x="75" y="54" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#000000">AD844, wide, + above −</text>
   </g>
   <g transform="translate(462 264)">
-    <g transform="translate(72.19067 17.60949)">
-      <g id="multiplier" data-name="Multiplier" data-pins="{&quot;upper&quot;:[0.0,0.0],&quot;left&quot;:[-5.7075,6.39],&quot;out&quot;:[11.1685,6.39]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="Multiplier">
-        <polygon fill="none" stroke="#000000" stroke-miterlimit="10" points="5.7075,0 -5.7075,0 -5.7075,12.781 5.7075,12.781 11.1685,6.39"/>
-        <line fill="none" stroke="#000000" stroke-miterlimit="10" x1="-5.7075" y1="0" x2="5.7075" y2="12.781"/>
-        <line fill="none" stroke="#000000" stroke-miterlimit="10" x1="5.7075" y1="0" x2="-5.7075" y2="12.781"/>
+    <g transform="translate(61.4545 15.443)">
+      <g id="multiplier" data-name="Multiplier" data-pins="{&quot;upper&quot;:[0.0,0.0],&quot;left&quot;:[0.0,10.723],&quot;out&quot;:[27.091,10.723]}" fill="#000000" stroke="none" stroke-width="1" font-family="Times New Roman" font-size="10" inkscape:label="Multiplier">
+        <polygon fill="none" stroke="#000000" stroke-miterlimit="10" points="16.529,4.333 5.113,4.333 5.113,17.114 16.529,17.114 21.989,10.723"/>
+        <line fill="none" stroke="#000000" stroke-miterlimit="10" x1="5.113" y1="4.333" x2="16.529" y2="17.114"/>
+        <line fill="none" stroke="#000000" stroke-miterlimit="10" x1="16.529" y1="4.333" x2="5.113" y2="17.114"/>
+        <line fill="none" stroke="#000000" stroke-miterlimit="10" x1="5.113" y1="10.723" x2="0" y2="10.723"/>
+        <polyline fill="none" stroke="#000000" stroke-miterlimit="10" points="10.821,4.333 10.821,0 0,0"/>
+        <line fill="none" stroke="#000000" stroke-miterlimit="10" x1="27.091" y1="10.723" x2="21.978" y2="10.723"/>
       </g>
     </g>
     <text x="75" y="54" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#000000">Multiplier</text>
