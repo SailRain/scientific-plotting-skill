@@ -19,15 +19,16 @@ Applies to the [pure time-series workflow](../plot-types/pure-time-series.md).
 
 Applies to the [independent two-dimensional coordinate-plot workflow](../plot-types/independent-2d.md), without imposing a particular scientific plot family.
 
-- Default to one plot. Use `65 mm × 45 mm` inner frames for a single plot or a requested side-by-side pair. Use the 1×3 preset below when the user requests three plots in one row. Other counts or arrangements require an explicit task configuration.
+- Default to one plot. For a single plot or a requested side-by-side pair, use a default inner width of `65 mm` and a starting height of `45 mm`. Use the 1×3 preset below when the user requests three plots in one row. Other counts or arrangements require an explicit task configuration.
+- For all three layouts, honor an explicit height. Otherwise, [choose the height](../plot-types/independent-2d.md#choose-the-frame-height) based on the content and the user's preferences. Use one height for the entire row.
 - Arrange plots from left to right in input order. Align the top and bottom edges of equal-sized frames. Keep each plot's complete axis labels, ticks, and independently configured ranges.
 - Frame dimensions exclude surrounding text. Explicit user dimensions override only the corresponding fields. Fix the inner rectangle with MATLAB `PositionConstraint = 'innerposition'` or Matplotlib `Figure.add_axes`. Measure between frame-line centers in the final PDF, within `0.1 mm` of each configured dimension. Aspect-ratio constraints must not silently reduce the drawing area.
 - Measure all visible text at its final size (default `8 pt Times New Roman`). Derive the four margins, gaps, and complete canvas from the measured extents and configured padding. Keep the configured frame dimensions and font size at native export size. Record the dimensions in the task script and set the PDF page size explicitly. Do not infer a fixed canvas from a screenshot or another workflow.
-- Check the native PDF page against any known available width across both columns. If the content and padding do not fit, report the required and available widths and resolve the conflict with the user. Do not shrink frames, reduce the font, clip text, or silently scale the exported figure.
+- Check the native PDF page against any known available width across both columns. If the content and padding do not fit, report the required and available widths and resolve the conflict with the user. Keep the chosen frame dimensions and font size during this width check. Do not clip text or scale the exported figure to fit.
 
 ### Three Independent Plots in One Row (1×3)
 
-- Use three equal `30 mm × 21 mm` inner frames for left-only, dual, or mixed y-axes. Keep both gaps equal. A user-specified frame width or height changes only that dimension for all three plots.
+- For left-only, dual, or mixed y-axes, use three equal inner frames with a default width of `30 mm` and a starting height of `21 mm`. Keep both gaps equal. A user-specified frame width or height changes only that dimension for all three plots.
 - Let `Li` and `Ri` be the distances that visible content extends beyond the left and right edges of frame `i`. Set both frame gaps to `max(R1 + L2, R2 + L3) + 2.4 mm`. The extra `2.4 mm` separates neighboring text. Honor an explicit gap or clearance and check for overlap.
 - Add `0.7 mm` of safety padding to the left, right, and bottom of the measured content and `1.0 mm` above it. Center the complete figure at native size without spreading the frames to fill the page. Use any explicit canvas dimensions and report a conflict if the required content and padding cannot fit.
 - There is no default width limit or automatic size fallback. If the available width is unknown, export and report the native canvas dimensions without asking for a reference width. If a known width is insufficient, keep the configured spacing and all labels while awaiting the user's decision.
