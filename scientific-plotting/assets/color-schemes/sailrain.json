@@ -2,14 +2,262 @@
   "id": "sailrain",
   "display_name": "SailRain",
   "author": "SailRain",
-  "source_note": "The categorical palette is adapted from SailRain's two-dimensional bifurcation plots. Source labels record provenance only and do not define categories in other datasets. Waveform and phase-trajectory colors follow SailRain's stated preferences. The sequential and diverging scales reproduce the approved 2D Color Maps examples.",
-  "usage_note": "Assign waveform colors in confirmed series order across panels. Independent 2D series, bifurcation samples, and exponent curves reuse the waveform palette. Phase trajectories have a separate color and may share it when distinct colors are unnecessary.",
+  "source_note": "Color combinations for quantitative plots, classified regions, and continuous measurements.",
+  "usage_note": "Honor explicit colors and mappings first. For a new figure, choose any suitable entry in alternatives by plot type and number of distinct series. Favor clear contrast and emphasize the main result. Record the choice by name and reuse it for the same identities across related panels. The top-level color tables preserve the defaults for existing scripts and demos.",
   "palette_notes": {
-    "waveform_colors": "Use red, blue, then black for distinct series identities. In a bifurcation and exponent comparison, assign the sample series first and then the exponent series.",
-    "phase_trajectory_color": "Use the single darker cyan for a phase trajectory, including the phase view paired with a waveform.",
-    "categorical_colors": "Choose distinguishable rows for the confirmed display order in flat maps, slices, or labeled diagram roles. Source labels record the origin of the colors.",
-    "sequential_colors": "Map increasing numerical magnitude from pale green to deep blue.",
-    "diverging_colors": "Map low values to blue, the reference value to the light middle stop, and high values to reddish brown."
+    "selection": "Match a palette by its descriptive name or short ID. For curves and categories, pass the alternatives object and the full palette name to select_palette, or read its named_palettes table directly. Use only the rows needed for the confirmed roles.",
+    "R": "Two bifurcation groups. Rows 1 and 2 color the left and right samples. Rows 3 through 6 color the first through fourth Lyapunov exponents in both groups.",
+    "P": "Paired views. Use row 1 for the phase trajectory and row 2 for the waveform.",
+    "T": "Time series. Assign up to three rows in confirmed series order across the entire figure.",
+    "F": "Bifurcation comparison. Use row 1 for samples and row 2 for the exponent curve.",
+    "L": "Closed curves. Assign up to three rows in confirmed series order. L11 and T11 share one table.",
+    "C": "Flat classification maps and categorical slices share the same five discrete palettes. Pass selected rows as categories.colors with the same code, label, and color mapping throughout. The top-level source labels apply only to the original categorical table.",
+    "H": "For one-sided numerical data, including values that reach zero, pass a full sequential ramp from alternatives.sequential as panel.colors.",
+    "D": "For a heatmap or matrix with both negative and positive values, pass a full ramp from alternatives.diverging as panel.colors and set panel.reference to zero. A specified reference takes priority. Align the middle stop with that reference even for asymmetric limits. Preserve the data units and verified limits."
+  },
+  "alternatives": {
+    "palette_groups": {
+      "series": [
+        "r01_cobalt_crimson", "r02_navy_wine", "r03_slate_brick",
+        "p01_navy_vermilion", "p03_pine_copper", "p07_graphite_crimson", "p09_russet_marine", "p14_wine_charcoal", "p15_blue_charcoal", "p17_cobalt_crimson", "p18_navy_wine", "p19_slate_brick",
+        "t01_terracotta_teal_indigo", "t06_cobalt_bronze_slate", "t11_l11_deep_red_blue_jade",
+        "f01_petrol_terracotta", "f03_slate_cobalt", "f10_cobalt_red", "f11_navy_crimson",
+        "l01_amber_plum_blue", "l10_red_blue_green", "l12_vermilion_blue_jade"
+      ],
+      "categories": ["c04_slate_copper", "c05_pine_jade", "c06_ocean_clay", "c08_ash_oxblood", "c09_frost_ember"]
+    },
+    "named_palettes": {
+      "r01_cobalt_crimson": [
+        [0.062745098, 0.305882353, 0.674509804],
+        [0.737254902, 0.152941176, 0.207843137],
+        [0.909803922, 0.141176471, 0.149019608],
+        [0.121568627, 0.364705882, 0.780392157],
+        [0.0, 0.545098039, 0.352941176],
+        [0.454901961, 0.298039216, 0.647058824]
+      ],
+      "r02_navy_wine": [
+        [0.098039216, 0.243137255, 0.458823529],
+        [0.588235294, 0.152941176, 0.207843137],
+        [0.796078431, 0.160784314, 0.192156863],
+        [0.125490196, 0.309803922, 0.619607843],
+        [0.0, 0.458823529, 0.321568627],
+        [0.407843137, 0.270588235, 0.533333333]
+      ],
+      "r03_slate_brick": [
+        [0.145098039, 0.262745098, 0.364705882],
+        [0.556862745, 0.223529412, 0.262745098],
+        [0.823529412, 0.258823529, 0.141176471],
+        [0.0, 0.411764706, 0.647058824],
+        [0.0, 0.517647059, 0.368627451],
+        [0.423529412, 0.270588235, 0.541176471]
+      ],
+      "p01_navy_vermilion": [
+        [0.082352941, 0.223529412, 0.37254902],
+        [0.745098039, 0.247058824, 0.149019608]
+      ],
+      "p03_pine_copper": [
+        [0.023529412, 0.294117647, 0.270588235],
+        [0.741176471, 0.356862745, 0.043137255]
+      ],
+      "p07_graphite_crimson": [
+        [0.203921569, 0.22745098, 0.250980392],
+        [0.705882353, 0.08627451, 0.188235294]
+      ],
+      "p09_russet_marine": [
+        [0.607843137, 0.270588235, 0.156862745],
+        [0.047058824, 0.258823529, 0.498039216]
+      ],
+      "p14_wine_charcoal": [
+        [0.631372549, 0.137254902, 0.247058824],
+        [0.160784314, 0.2, 0.239215686]
+      ],
+      "p15_blue_charcoal": [
+        [0.023529412, 0.37254902, 0.654901961],
+        [0.160784314, 0.2, 0.239215686]
+      ],
+      "p17_cobalt_crimson": [
+        [0.062745098, 0.305882353, 0.674509804],
+        [0.737254902, 0.152941176, 0.207843137]
+      ],
+      "p18_navy_wine": [
+        [0.098039216, 0.243137255, 0.458823529],
+        [0.588235294, 0.152941176, 0.207843137]
+      ],
+      "p19_slate_brick": [
+        [0.145098039, 0.262745098, 0.364705882],
+        [0.556862745, 0.223529412, 0.262745098]
+      ],
+      "t01_terracotta_teal_indigo": [
+        [0.760784314, 0.305882353, 0.196078431],
+        [0.0, 0.478431373, 0.501960784],
+        [0.274509804, 0.345098039, 0.639215686]
+      ],
+      "t06_cobalt_bronze_slate": [
+        [0.098039216, 0.294117647, 0.619607843],
+        [0.662745098, 0.329411765, 0.074509804],
+        [0.407843137, 0.462745098, 0.505882353]
+      ],
+      "t11_l11_deep_red_blue_jade": [
+        [0.796078431, 0.160784314, 0.192156863],
+        [0.125490196, 0.309803922, 0.619607843],
+        [0.0, 0.458823529, 0.321568627]
+      ],
+      "f01_petrol_terracotta": [
+        [0.11372549, 0.360784314, 0.439215686],
+        [0.760784314, 0.305882353, 0.196078431]
+      ],
+      "f03_slate_cobalt": [
+        [0.270588235, 0.337254902, 0.407843137],
+        [0.0, 0.333333333, 0.674509804]
+      ],
+      "f10_cobalt_red": [
+        [0.062745098, 0.305882353, 0.674509804],
+        [0.909803922, 0.141176471, 0.149019608]
+      ],
+      "f11_navy_crimson": [
+        [0.098039216, 0.243137255, 0.458823529],
+        [0.796078431, 0.160784314, 0.192156863]
+      ],
+      "l01_amber_plum_blue": [
+        [0.71372549, 0.380392157, 0.066666667],
+        [0.466666667, 0.262745098, 0.521568627],
+        [0.08627451, 0.431372549, 0.6]
+      ],
+      "l10_red_blue_green": [
+        [0.909803922, 0.141176471, 0.149019608],
+        [0.121568627, 0.364705882, 0.780392157],
+        [0.0, 0.545098039, 0.352941176]
+      ],
+      "l12_vermilion_blue_jade": [
+        [0.823529412, 0.258823529, 0.141176471],
+        [0.0, 0.411764706, 0.647058824],
+        [0.0, 0.517647059, 0.368627451]
+      ],
+      "c04_slate_copper": [
+        [0.929411765, 0.941176471, 0.941176471],
+        [0.756862745, 0.352941176, 0.180392157],
+        [0.898039216, 0.71372549, 0.407843137],
+        [0.407843137, 0.541176471, 0.643137255],
+        [0.219607843, 0.396078431, 0.462745098],
+        [0.68627451, 0.77254902, 0.843137255],
+        [0.329411765, 0.329411765, 0.443137255],
+        [0.596078431, 0.717647059, 0.658823529],
+        [0.125490196, 0.239215686, 0.337254902],
+        [0.662745098, 0.533333333, 0.533333333],
+        [0.490196078, 0.564705882, 0.368627451],
+        [0.596078431, 0.31372549, 0.278431373],
+        [0.188235294, 0.176470588, 0.207843137]
+      ],
+      "c05_pine_jade": [
+        [0.949019608, 0.945098039, 0.909803922],
+        [0.02745098, 0.345098039, 0.274509804],
+        [0.854901961, 0.639215686, 0.329411765],
+        [0.31372549, 0.560784314, 0.490196078],
+        [0.509803922, 0.317647059, 0.356862745],
+        [0.717647059, 0.784313725, 0.654901961],
+        [0.325490196, 0.431372549, 0.474509804],
+        [0.537254902, 0.776470588, 0.745098039],
+        [0.2, 0.239215686, 0.384313725],
+        [0.68627451, 0.509803922, 0.392156863],
+        [0.517647059, 0.549019608, 0.282352941],
+        [0.639215686, 0.196078431, 0.152941176],
+        [0.270588235, 0.2, 0.2]
+      ],
+      "c06_ocean_clay": [
+        [0.898039216, 0.929411765, 0.949019608],
+        [0.137254902, 0.301960784, 0.51372549],
+        [0.929411765, 0.733333333, 0.568627451],
+        [0.301960784, 0.556862745, 0.678431373],
+        [0.764705882, 0.364705882, 0.258823529],
+        [0.670588235, 0.729411765, 0.82745098],
+        [0.392156863, 0.37254902, 0.568627451],
+        [0.450980392, 0.721568627, 0.733333333],
+        [0.078431373, 0.31372549, 0.341176471],
+        [0.654901961, 0.490196078, 0.588235294],
+        [0.607843137, 0.556862745, 0.31372549],
+        [0.568627451, 0.211764706, 0.28627451],
+        [0.125490196, 0.133333333, 0.203921569]
+      ],
+      "c08_ash_oxblood": [
+        [0.945098039, 0.945098039, 0.941176471],
+        [0.525490196, 0.215686275, 0.28627451],
+        [0.792156863, 0.662745098, 0.466666667],
+        [0.533333333, 0.57254902, 0.666666667],
+        [0.266666667, 0.325490196, 0.415686275],
+        [0.82745098, 0.733333333, 0.709803922],
+        [0.407843137, 0.31372549, 0.470588235],
+        [0.654901961, 0.737254902, 0.784313725],
+        [0.141176471, 0.329411765, 0.349019608],
+        [0.650980392, 0.466666667, 0.470588235],
+        [0.501960784, 0.560784314, 0.509803922],
+        [0.584313725, 0.309803922, 0.164705882],
+        [0.121568627, 0.125490196, 0.156862745]
+      ],
+      "c09_frost_ember": [
+        [0.937254902, 0.952941176, 0.956862745],
+        [0.384313725, 0.533333333, 0.647058824],
+        [0.901960784, 0.752941176, 0.494117647],
+        [0.603921569, 0.737254902, 0.709803922],
+        [0.725490196, 0.235294118, 0.156862745],
+        [0.701960784, 0.784313725, 0.862745098],
+        [0.325490196, 0.309803922, 0.454901961],
+        [0.588235294, 0.603921569, 0.709803922],
+        [0.152941176, 0.337254902, 0.396078431],
+        [0.576470588, 0.407843137, 0.501960784],
+        [0.454901961, 0.556862745, 0.28627451],
+        [0.501960784, 0.2, 0.274509804],
+        [0.152941176, 0.156862745, 0.211764706]
+      ]
+    },
+    "sequential": {
+      "h01_teal_navy": [
+        [0.949019608, 0.968627451, 0.960784314],
+        [0.788235294, 0.905882353, 0.858823529],
+        [0.541176471, 0.815686275, 0.749019608],
+        [0.258823529, 0.670588235, 0.650980392],
+        [0.094117647, 0.494117647, 0.545098039],
+        [0.090196078, 0.317647059, 0.423529412],
+        [0.08627451, 0.17254902, 0.290196078]
+      ],
+      "h02_prussian_blue": [
+        [0.960784314, 0.976470588, 0.988235294],
+        [0.835294118, 0.901960784, 0.952941176],
+        [0.615686275, 0.77254902, 0.894117647],
+        [0.376470588, 0.615686275, 0.8],
+        [0.192156863, 0.435294118, 0.654901961],
+        [0.090196078, 0.274509804, 0.490196078],
+        [0.054901961, 0.133333333, 0.274509804]
+      ],
+      "h04_burgundy": [
+        [1.0, 0.97254902, 0.956862745],
+        [0.949019608, 0.862745098, 0.835294118],
+        [0.901960784, 0.68627451, 0.658823529],
+        [0.82745098, 0.48627451, 0.482352941],
+        [0.670588235, 0.282352941, 0.345098039],
+        [0.458823529, 0.149019608, 0.247058824],
+        [0.254901961, 0.082352941, 0.176470588]
+      ]
+    },
+    "diverging": {
+      "d01_tide_clay": [
+        [0.125490196, 0.294117647, 0.470588235],
+        [0.298039216, 0.529411765, 0.682352941],
+        [0.631372549, 0.792156863, 0.854901961],
+        [0.976470588, 0.97254902, 0.952941176],
+        [0.941176471, 0.752941176, 0.635294118],
+        [0.847058824, 0.466666667, 0.329411765],
+        [0.643137255, 0.211764706, 0.160784314]
+      ],
+      "d05_graphite_rust": [
+        [0.145098039, 0.184313725, 0.219607843],
+        [0.4, 0.454901961, 0.48627451],
+        [0.729411765, 0.77254902, 0.796078431],
+        [0.980392157, 0.976470588, 0.964705882],
+        [0.945098039, 0.752941176, 0.615686275],
+        [0.815686275, 0.419607843, 0.235294118],
+        [0.560784314, 0.176470588, 0.090196078]
+      ]
+    }
   },
   "categorical_source_labels": ["RS", "P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8", "P9", "MP", "CH", "UB"],
   "categorical_colors": [
